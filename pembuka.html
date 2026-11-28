@@ -232,10 +232,7 @@
                 line-height: 44px;
             }
 
-            .ticker-text {
-                font-size: 16.5px;
-            }
-
+            .ticker-text,
             .ticker-brand {
                 font-size: 16.5px;
             }
@@ -302,9 +299,10 @@
                 overflow-y: auto;
             }
 
+            /* Gambar atas diperbesar/diturunkan agar seimbang dengan 3 kotak */
             .top-banner-bg {
                 width: 100%;
-                height: 280px;
+                height: 325px;
                 background-size: 100% 100%;
                 background-position: top center;
             }
@@ -315,19 +313,16 @@
                 line-height: 44px;
             }
 
-            .ticker-text {
-                font-size: 16.5px;
-            }
-
+            .ticker-text,
             .ticker-brand {
                 font-size: 16.5px;
             }
 
             .boxes-container {
-                flex: none;
+                flex: 1;
                 width: 100%;
-                padding: 18px 20px 24px;
-                align-items: flex-start;
+                padding: 14px 18px 14px;
+                align-items: stretch;
             }
 
             .boxes-section {
@@ -336,7 +331,7 @@
                 height: auto;
                 max-height: none;
                 grid-template-columns: 1fr;
-                gap: 18px;
+                gap: 14px;
             }
 
             .box-card {
@@ -346,7 +341,7 @@
             .box-media {
                 flex: none;
                 width: 100%;
-                height: 240px;
+                height: 275px;
             }
 
             .box-media img {
@@ -356,7 +351,7 @@
             }
 
             .box-footer {
-                padding: 14px 16px;
+                padding: 13px 16px;
             }
 
             .box-title {
@@ -383,7 +378,7 @@
 
             .top-banner-bg {
                 width: 100%;
-                height: 190px;
+                height: 215px;
                 background-size: 100% 100%;
                 background-position: center;
             }
@@ -394,16 +389,13 @@
                 line-height: 40px;
             }
 
-            .ticker-text {
-                font-size: 15px;
-            }
-
+            .ticker-text,
             .ticker-brand {
                 font-size: 15px;
             }
 
             .boxes-container {
-                padding: 14px 16px 20px;
+                padding: 14px 16px 16px;
                 align-items: flex-start;
             }
 
@@ -411,7 +403,7 @@
                 grid-template-columns: 1fr;
                 height: auto;
                 max-height: none;
-                gap: 16px;
+                gap: 14px;
                 max-width: 100%;
             }
 
@@ -422,7 +414,7 @@
             .box-media {
                 flex: none;
                 width: 100%;
-                height: 205px;
+                height: 225px;
             }
 
             .box-media img {
@@ -459,74 +451,3 @@
             </span>
             <span class="ticker-separator"></span>
             <span class="ticker-item">
-                <span class="ticker-text">
-                    <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
-                </span>
-            </span>
-        </div>
-    </div>
-
-    <!-- 3 Kotak: Kiri, Tengah, Kanan -->
-    <main class="boxes-container">
-        <div class="boxes-section">
-            <!-- Kotak Kiri -->
-            <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
-                <div class="box-media">
-                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">PENGETAHUAN INFOTRINK</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
-
-            <!-- Kotak Tengah -->
-            <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
-                <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" onerror="this.style.display='none'">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">STRUKTUR INTI</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
-
-            <!-- Kotak Kanan -->
-            <div class="box-card" onclick="bukaIsi('kontak.html')">
-                <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" onerror="this.style.display='none'">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">KONTAK & KONFIRMASI</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script>
-        function bukaIsi(halaman) {
-            window.location.href = halaman;
-        }
-
-        function sesuaikanDurasiTicker() {
-            const wrapper = document.getElementById('tickerWrapper');
-            const track = document.getElementById('tickerTrack');
-            if (!wrapper || !track) return;
-
-            const lebarLayar = wrapper.getBoundingClientRect().width;
-            const lebarTeks = track.getBoundingClientRect().width;
-            const totalJarak = lebarLayar + lebarTeks;
-            const kecepatanPxPerDetik = 70;
-            const durasiDetik = totalJarak / kecepatanPxPerDetik;
-
-            track.style.setProperty('--ticker-start', lebarLayar + 'px');
-            track.style.setProperty('--ticker-width', lebarTeks + 'px');
-            track.style.setProperty('--ticker-duration', durasiDetik + 's');
-        }
-
-        window.addEventListener('load', sesuaikanDurasiTicker);
-        window.addEventListener('resize', sesuaikanDurasiTicker);
-    </script>
-</body>
-</html>
