@@ -19,31 +19,44 @@
             box-sizing: border-box;
         }
 
-        html, body {
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
             background-color: #eef3fa;
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
             flex-direction: column;
         }
 
-        /* 1. Banner Gambar Atas */
+        /* 1. Banner Gambar Atas Responsif Semua Perangkat */
         .top-banner-bg {
-            width: 100vw;
-            height: 265px;
+            width: 100%;
+            height: clamp(135px, 24vw, 275px);
             flex-shrink: 0;
+            background-color: #07193a;
             background-image: url('file_0000000005b0821198b8019f43a73116.webp');
-            background-size: 100% 100%;
-            background-position: top center;
+            background-size: cover;
+            background-position: center;
             background-repeat: no-repeat;
+        }
+
+        @media (min-width: 1024px) {
+            .top-banner-bg {
+                background-size: 100% 100%;
+                background-position: top center;
+            }
         }
 
         /* 2. Kalimat Berjalan */
         .ticker-wrapper {
-            width: 100vw;
-            height: 44px;
+            width: 100%;
+            height: clamp(40px, 5vw, 46px);
             flex-shrink: 0;
             background: linear-gradient(90deg, #05132e 0%, #0a285f 30%, #0e3b8c 50%, #0a285f 70%, #05132e 100%);
             border-top: 2px solid #38bdf8;
@@ -51,7 +64,8 @@
             box-shadow: 0 4px 14px rgba(5, 19, 46, 0.22);
             overflow: hidden;
             position: relative;
-            line-height: 40px;
+            display: flex;
+            align-items: center;
         }
 
         .ticker-wrapper::before {
@@ -91,21 +105,21 @@
 
         .ticker-separator {
             display: inline-block;
-            width: 120px;
+            width: clamp(64px, 10vw, 120px);
             flex-shrink: 0;
         }
 
         .ticker-text {
             color: #f8fafc;
-            font-size: 14.5px;
+            font-size: clamp(12.5px, 1.35vw, 14.5px);
             font-weight: 500;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.35px;
         }
 
         .ticker-brand {
             color: #38bdf8;
             font-weight: 700;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             margin-right: 6px;
         }
 
@@ -118,32 +132,27 @@
             }
         }
 
-        /* 3. Area 3 Kotak (Kiri, Tengah, Kanan) */
+        /* 3. Area Kotak Adaptif Semua Ukuran Layar */
         .boxes-container {
             flex: 1;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 20px;
-            min-height: 0;
+            padding: clamp(14px, 2.5vw, 28px) clamp(14px, 3vw, 32px);
         }
 
         .boxes-section {
             width: 100%;
             max-width: 1380px;
-            height: 100%;
-            max-height: 270px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+            gap: clamp(14px, 2vw, 24px);
             align-items: stretch;
         }
 
         .box-card {
             width: 100%;
-            height: 100%;
-            min-height: 0;
             background: #ffffff;
             border-radius: 12px;
             border: 1.5px solid #cbd5e1;
@@ -164,9 +173,8 @@
 
         /* Wadah Gambar di Dalam Kotak */
         .box-media {
-            flex: 1;
             width: 100%;
-            min-height: 0;
+            height: clamp(165px, 19vw, 220px);
             overflow: hidden;
             position: relative;
             background: linear-gradient(135deg, #07193a 0%, #0e3b8c 60%, #1d5bc2 100%);
@@ -185,29 +193,59 @@
             flex-shrink: 0;
             background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
             border-top: 2px solid #38bdf8;
-            padding: 12px 14px;
+            padding: clamp(10px, 1.2vw, 13px) 14px;
             text-align: center;
         }
 
         .box-title {
             color: #ffffff;
-            font-size: 16px;
+            font-size: clamp(13.5px, 1.45vw, 16px);
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             margin-bottom: 3px;
+            line-height: 1.25;
         }
 
         .box-action {
             color: #7dd3fc;
-            font-size: 13px;
+            font-size: clamp(11.5px, 1.15vw, 13px);
             font-weight: 600;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.35px;
             transition: color 0.2s ease;
+            line-height: 1.3;
         }
 
         .box-card:hover .box-action {
             color: #fde047;
+        }
+
+        /* Tablet (potret & lanskap kecil) */
+        @media (max-width: 1023px) and (min-width: 641px) {
+            .boxes-section {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .box-media {
+                height: 190px;
+            }
+        }
+
+        /* HP / layar sempit */
+        @media (max-width: 640px) {
+            .boxes-container {
+                align-items: flex-start;
+                padding: 14px 14px 24px;
+            }
+
+            .boxes-section {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .box-media {
+                height: 185px;
+            }
         }
     </style>
 </head>
