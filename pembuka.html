@@ -13,7 +13,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-        *, *::before, *::after {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -23,7 +23,6 @@
             width: 100%;
             min-height: 100dvh;
             overflow-x: hidden;
-            overflow-y: auto;
             background-color: #eef3fa;
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
@@ -33,19 +32,18 @@
         /* 1. Banner Gambar Atas */
         .top-banner-bg {
             width: 100%;
-            height: clamp(120px, 24vw, 265px);
+            height: 265px;
             flex-shrink: 0;
             background-image: url('file_0000000005b0821198b8019f43a73116.webp');
-            background-size: cover;
-            background-position: center;
+            background-size: 100% 100%;
+            background-position: top center;
             background-repeat: no-repeat;
-            background-color: #07193a;
         }
 
         /* 2. Kalimat Berjalan */
         .ticker-wrapper {
             width: 100%;
-            min-height: 42px;
+            height: 44px;
             flex-shrink: 0;
             background: linear-gradient(90deg, #05132e 0%, #0a285f 30%, #0e3b8c 50%, #0a285f 70%, #05132e 100%);
             border-top: 2px solid #38bdf8;
@@ -53,8 +51,7 @@
             box-shadow: 0 4px 14px rgba(5, 19, 46, 0.22);
             overflow: hidden;
             position: relative;
-            display: flex;
-            align-items: center;
+            line-height: 40px;
         }
 
         .ticker-wrapper::before {
@@ -94,13 +91,13 @@
 
         .ticker-separator {
             display: inline-block;
-            width: clamp(60px, 8vw, 120px);
+            width: 120px;
             flex-shrink: 0;
         }
 
         .ticker-text {
             color: #f8fafc;
-            font-size: clamp(12.5px, 1.3vw, 14.5px);
+            font-size: 14.5px;
             font-weight: 500;
             letter-spacing: 0.4px;
         }
@@ -128,20 +125,25 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: clamp(14px, 2.2vw, 24px) clamp(14px, 2.5vw, 28px);
+            padding: 10px 20px;
+            min-height: 0;
         }
 
         .boxes-section {
             width: 100%;
             max-width: 1380px;
+            height: 100%;
+            max-height: 270px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(14px, 2vw, 22px);
+            gap: 20px;
             align-items: stretch;
         }
 
         .box-card {
             width: 100%;
+            height: 100%;
+            min-height: 0;
             background: #ffffff;
             border-radius: 12px;
             border: 1.5px solid #cbd5e1;
@@ -162,10 +164,9 @@
 
         /* Wadah Gambar di Dalam Kotak */
         .box-media {
+            flex: 1;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            min-height: 150px;
-            max-height: 240px;
+            min-height: 0;
             overflow: hidden;
             position: relative;
             background: linear-gradient(135deg, #07193a 0%, #0e3b8c 60%, #1d5bc2 100%);
@@ -184,25 +185,24 @@
             flex-shrink: 0;
             background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
             border-top: 2px solid #38bdf8;
-            padding: clamp(10px, 1.4vw, 14px) 12px;
+            padding: 12px 14px;
             text-align: center;
         }
 
         .box-title {
             color: #ffffff;
-            font-size: clamp(13.5px, 1.5vw, 16px);
+            font-size: 16px;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
             text-transform: uppercase;
             margin-bottom: 3px;
-            line-height: 1.25;
         }
 
         .box-action {
             color: #7dd3fc;
-            font-size: clamp(11.5px, 1.2vw, 13px);
+            font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             transition: color 0.2s ease;
         }
 
@@ -210,25 +210,66 @@
             color: #fde047;
         }
 
-        /* Tablet & Layar Menengah */
-        @media (max-width: 900px) {
-            .boxes-section {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Penyesuaian khusus Tablet & HP tanpa mengubah tampilan Laptop/PC */
+        @media (max-width: 1024px) {
+            .top-banner-bg {
+                height: clamp(165px, 28vw, 255px);
+                background-size: 100% 100%;
+                background-position: center;
             }
 
-            .boxes-section .box-card:last-child {
-                grid-column: 1 / -1;
-                max-width: 460px;
-                width: 100%;
-                justify-self: center;
+            .ticker-wrapper {
+                height: 40px;
+                line-height: 36px;
+            }
+
+            .ticker-text {
+                font-size: 13px;
+            }
+
+            .boxes-container {
+                align-items: center;
+                padding: 16px 12px 20px;
+            }
+
+            .boxes-section {
+                max-width: 100%;
+                height: auto;
+                max-height: none;
+                gap: 12px;
+            }
+
+            .box-card {
+                height: auto;
+            }
+
+            .box-media {
+                flex: none;
+                height: clamp(120px, 19vw, 195px);
+            }
+
+            .box-footer {
+                padding: 9px 8px;
+            }
+
+            .box-title {
+                font-size: clamp(11px, 1.65vw, 15px);
+                letter-spacing: 0.4px;
+            }
+
+            .box-action {
+                font-size: clamp(10px, 1.3vw, 12.5px);
             }
         }
 
-        /* HP / Layar Sempit */
         @media (max-width: 600px) {
+            .top-banner-bg {
+                height: clamp(135px, 26vw, 175px);
+            }
+
             .boxes-container {
                 align-items: flex-start;
-                padding: 14px;
+                padding: 14px 12px 22px;
             }
 
             .boxes-section {
@@ -236,26 +277,16 @@
                 gap: 14px;
             }
 
-            .boxes-section .box-card:last-child {
-                grid-column: auto;
-                max-width: none;
-            }
-
             .box-media {
-                aspect-ratio: 16 / 10;
-                max-height: 200px;
-            }
-        }
-
-        /* Mode Lanskap Pendek (HP / Tablet Rotasi) */
-        @media (max-height: 520px) and (orientation: landscape) {
-            .top-banner-bg {
-                height: 95px;
+                height: 175px;
             }
 
-            .box-media {
-                min-height: 110px;
-                max-height: 150px;
+            .box-title {
+                font-size: 14px;
+            }
+
+            .box-action {
+                font-size: 12px;
             }
         }
     </style>
@@ -329,9 +360,6 @@
             const track = document.getElementById('tickerTrack');
             if (!wrapper || !track) return;
 
-            track.style.animation = 'none';
-            void track.offsetWidth;
-
             const lebarLayar = wrapper.getBoundingClientRect().width;
             const lebarTeks = track.getBoundingClientRect().width;
             const totalJarak = lebarLayar + lebarTeks;
@@ -341,18 +369,10 @@
             track.style.setProperty('--ticker-start', lebarLayar + 'px');
             track.style.setProperty('--ticker-width', lebarTeks + 'px');
             track.style.setProperty('--ticker-duration', durasiDetik + 's');
-            track.style.animation = '';
         }
 
-        let resizeTimer;
         window.addEventListener('load', sesuaikanDurasiTicker);
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(sesuaikanDurasiTicker, 120);
-        });
-        window.addEventListener('orientationchange', () => {
-            setTimeout(sesuaikanDurasiTicker, 200);
-        });
+        window.addEventListener('resize', sesuaikanDurasiTicker);
     </script>
 </body>
 </html>
