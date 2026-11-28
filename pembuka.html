@@ -209,9 +209,9 @@
         }
 
         /* =========================================================
-           KHUSUS TABLET (Landscape & Portrait) — PAS SAMPAI BAWAH
+           KHUSUS TABLET LANDSCAPE (Mendatar)
            ========================================================= */
-        @media (hover: none) and (pointer: coarse) and (min-width: 700px) {
+        @media (hover: none) and (pointer: coarse) and (min-width: 700px) and (orientation: landscape) {
             html, body {
                 width: 100%;
                 height: 100dvh;
@@ -219,7 +219,6 @@
                 overflow: hidden;
             }
 
-            /* Banner utama lebih besar dan pas tanpa terpotong */
             .top-banner-bg {
                 width: 100%;
                 height: 275px;
@@ -232,7 +231,6 @@
                 height: 44px;
             }
 
-            /* 3 kotak mengisi ruang ke bawah sampai pojok bawah dengan rapi */
             .boxes-container {
                 flex: 1;
                 width: 100%;
@@ -246,6 +244,7 @@
                 max-width: 100%;
                 height: 100%;
                 max-height: none;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 18px;
                 align-items: stretch;
             }
@@ -259,19 +258,15 @@
                 flex: 1;
                 min-height: 0;
                 height: auto;
+                padding: 10px;
             }
 
             .box-media img {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            /* Logo kotak tengah tetap utuh tanpa terpotong */
-            .boxes-section .box-card:nth-child(2) .box-media img {
                 object-fit: contain;
-                padding: 10px;
+                object-position: center;
+                border-radius: 6px;
             }
 
             .box-footer {
@@ -288,9 +283,80 @@
         }
 
         /* =========================================================
+           KHUSUS TABLET PORTRAIT (Tegak: Atas - Tengah - Bawah)
+           ========================================================= */
+        @media (hover: none) and (pointer: coarse) and (min-width: 600px) and (orientation: portrait) {
+            html, body {
+                width: 100%;
+                min-height: 100dvh;
+                height: auto;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .top-banner-bg {
+                width: 100%;
+                height: 230px;
+                background-size: 100% 100%;
+                background-position: top center;
+            }
+
+            .ticker-wrapper {
+                width: 100%;
+                height: 44px;
+            }
+
+            .boxes-container {
+                flex: none;
+                width: 100%;
+                padding: 20px 24px 28px;
+                align-items: flex-start;
+            }
+
+            .boxes-section {
+                width: 100%;
+                max-width: 620px;
+                height: auto;
+                max-height: none;
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .box-card {
+                height: auto;
+            }
+
+            .box-media {
+                flex: none;
+                height: 220px;
+                padding: 10px;
+            }
+
+            .box-media img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center;
+                border-radius: 6px;
+            }
+
+            .box-footer {
+                padding: 12px 14px;
+            }
+
+            .box-title {
+                font-size: 15.5px;
+            }
+
+            .box-action {
+                font-size: 13px;
+            }
+        }
+
+        /* =========================================================
            KHUSUS HP / LAYAR KECIL
            ========================================================= */
-        @media (max-width: 699px) {
+        @media (max-width: 599px) {
             html, body {
                 width: 100%;
                 min-height: 100dvh;
@@ -335,17 +401,14 @@
 
             .box-media {
                 flex: none;
-                height: 210px;
+                height: 205px;
+                padding: 8px;
             }
 
             .box-media img {
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
                 object-fit: contain;
-                padding: 8px;
+                object-position: center;
+                border-radius: 6px;
             }
         }
     </style>
