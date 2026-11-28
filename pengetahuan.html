@@ -11,16 +11,16 @@
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         :root {
-            --navy-deep: #071629;
+            --navy-dark: #071629;
             --navy-main: #0F2942;
-            --navy-soft: #173B5E;
-            --gold-main: #C9A227;
-            --gold-light: #E8C96A;
-            --ivory-bg: #FAF8F3;
-            --white-pure: #FFFFFF;
-            --text-dark: #162436;
-            --text-body: #33445C;
-            --border-subtle: rgba(15, 41, 66, 0.12);
+            --navy-accent: #14375A;
+            --gold: #C9A227;
+            --gold-bright: #E8C96A;
+            --cream-light: #FCFBF7;
+            --cream-mid: #F4EFE4;
+            --white: #FFFFFF;
+            --ink: #172638;
+            --ink-soft: #2D3E54;
         }
 
         *, *::before, *::after {
@@ -36,27 +36,25 @@
         html, body {
             width: 100%;
             min-height: 100vh;
-            background-color: var(--ivory-bg);
-            color: var(--text-dark);
+            background: var(--cream-light);
+            color: var(--ink);
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
-            line-height: 1.75;
         }
 
         ::selection {
-            background: var(--gold-main);
-            color: var(--navy-deep);
+            background: var(--gold);
+            color: var(--navy-dark);
         }
 
-        /* ===== 1. TOPBAR NAVIGASI ===== */
+        /* ===== TOPBAR PENUH LEBAR ===== */
         .topbar {
             width: 100%;
-            height: 68px;
-            padding: 0 48px;
-            background: rgba(8, 24, 44, 0.96);
-            backdrop-filter: blur(10px);
-            border-bottom: 1.5px solid var(--gold-main);
-            box-shadow: 0 8px 28px rgba(7, 22, 41, 0.18);
+            height: 64px;
+            padding: 0 36px;
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-accent) 100%);
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 6px 24px rgba(7, 22, 41, 0.22);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -66,13 +64,13 @@
         }
 
         .brand {
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 800;
-            letter-spacing: 0.34em;
+            letter-spacing: 0.32em;
             color: #F4E9C8;
             text-decoration: none;
             text-transform: uppercase;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
         }
@@ -81,9 +79,8 @@
             content: "";
             width: 8px;
             height: 8px;
-            background: var(--gold-main);
+            background: var(--gold);
             transform: rotate(45deg);
-            display: inline-block;
         }
 
         .back-btn {
@@ -93,330 +90,377 @@
             color: #F4E9C8;
             text-decoration: none;
             text-transform: uppercase;
-            border: 1px solid rgba(212, 175, 55, 0.75);
-            padding: 9px 24px;
-            border-radius: 4px;
+            border: 1.5px solid rgba(212, 175, 55, 0.85);
+            padding: 8px 22px;
+            border-radius: 999px;
             transition: all 0.25s ease;
         }
 
         .back-btn:hover {
-            background: var(--gold-main);
-            color: var(--navy-deep);
-            box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+            background: var(--gold);
+            color: var(--navy-dark);
+            box-shadow: 0 4px 16px rgba(201, 162, 39, 0.4);
         }
 
-        /* ===== KONTAINER UTAMA ===== */
-        .container {
+        /* ===== VARIASI 1: PEMBUKA FULL-BLEED SPLIT ===== */
+        .band-hero {
             width: 100%;
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 0 36px;
-        }
-
-        /* ===== 2. HERO EDITORIAL SHOWCASE ===== */
-        .hero-section {
-            padding: 76px 0 84px;
-            background:
-                radial-gradient(circle at 88% 18%, rgba(201, 162, 39, 0.09) 0%, transparent 45%),
-                linear-gradient(180deg, #FFFFFF 0%, var(--ivory-bg) 100%);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .hero-grid {
             display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 56px;
-            align-items: center;
+            grid-template-columns: 1.25fr 0.75fr;
+            border-bottom: 2px solid var(--gold);
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-mid) 100%);
         }
 
-        .eyebrow-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+        .hero-left {
+            width: 100%;
+            padding: 52px 44px;
+            border-right: 1.5px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .hero-left::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--gold), var(--navy-main));
+        }
+
+        .tag-line {
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.24em;
             text-transform: uppercase;
             color: var(--navy-main);
-            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .eyebrow-tag::before {
+        .tag-line::after {
             content: "";
-            width: 28px;
-            height: 2px;
-            background: var(--gold-main);
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), transparent);
         }
 
-        .hero-content h1 {
+        .hero-left h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(42px, 5vw, 66px);
+            font-size: clamp(40px, 4.8vw, 64px);
             font-weight: 700;
-            line-height: 1.04;
+            line-height: 1.03;
             color: var(--navy-main);
-            letter-spacing: -0.01em;
-            margin-bottom: 24px;
+            text-transform: uppercase;
         }
 
-        .hero-lead {
-            font-size: 16.5px;
-            line-height: 1.88;
-            color: var(--text-body);
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-
-        .hero-sublead {
-            font-size: 15.5px;
-            line-height: 1.85;
-            color: var(--text-body);
-            text-align: justify;
-            padding-left: 18px;
-            border-left: 3px solid var(--gold-main);
-        }
-
-        .hero-visual-wrap {
-            position: relative;
-            padding: 18px;
-        }
-
-        .hero-visual-wrap::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 78%;
-            height: 82%;
-            border: 1.5px solid var(--gold-main);
-            z-index: 1;
-        }
-
-        .hero-visual-wrap::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 65%;
-            height: 60%;
-            background: var(--navy-main);
-            z-index: 1;
-        }
-
-        .hero-image-card {
-            position: relative;
-            z-index: 2;
-            background: var(--navy-deep);
-            padding: 12px;
-            box-shadow: 0 24px 50px rgba(8, 24, 44, 0.22);
-        }
-
-        .hero-image-card img {
+        .hero-left p {
             width: 100%;
-            height: 360px;
+            font-size: 16px;
+            line-height: 1.88;
+            color: var(--ink-soft);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .hero-right {
+            width: 100%;
+            padding: 36px;
+            background: linear-gradient(180deg, rgba(15, 41, 66, 0.04) 0%, rgba(15, 41, 66, 0.12) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-frame {
+            width: 100%;
+            height: 100%;
+            min-height: 330px;
+            background: var(--navy-main);
+            border: 2px solid var(--gold);
+            padding: 12px;
+            box-shadow: 0 22px 48px rgba(15, 41, 66, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            max-height: 380px;
             object-fit: cover;
             display: block;
         }
 
-        /* ===== 3. PITA PERNYATAAN FILOSOFIS ===== */
-        .philosophy-banner {
-            background: linear-gradient(125deg, var(--navy-deep) 0%, var(--navy-main) 55%, var(--navy-soft) 100%);
-            padding: 64px 0;
-            border-top: 2px solid var(--gold-main);
-            border-bottom: 2px solid var(--gold-main);
+        /* ===== VARIASI 2: PITA PERNYATAAN MELEBAR PENUH ===== */
+        .band-quote {
+            width: 100%;
+            padding: 44px 44px;
+            background: linear-gradient(110deg, var(--navy-dark) 0%, var(--navy-main) 52%, var(--navy-accent) 100%);
+            border-bottom: 2px solid var(--gold);
             position: relative;
         }
 
-        .philosophy-inner {
-            max-width: 960px;
-            margin: 0 auto;
-            text-align: center;
+        .band-quote::before {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.7), transparent);
         }
 
-        .quote-mark {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 56px;
-            line-height: 0.6;
-            color: var(--gold-main);
-            margin-bottom: 14px;
-            display: block;
+        .band-quote::after {
+            content: "";
+            position: absolute;
+            bottom: 7px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.7), transparent);
         }
 
-        .philosophy-inner blockquote {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: clamp(26px, 3.1vw, 38px);
-            line-height: 1.38;
-            color: #F7EED3;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-
-        .philosophy-caption {
-            font-size: 12px;
-            font-weight: 700;
+        .quote-header {
+            width: 100%;
+            font-size: 11px;
+            font-weight: 800;
             letter-spacing: 0.25em;
             text-transform: uppercase;
-            color: var(--gold-light);
+            color: var(--gold-bright);
+            margin-bottom: 12px;
         }
 
-        /* ===== 4. DUA KOLOM NARASI MENDALAM (LATAR BELAKANG & PROSES) ===== */
-        .narrative-section {
-            padding: 84px 0;
-            background: var(--white-pure);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .section-header-center {
-            text-align: center;
-            max-width: 760px;
-            margin: 0 auto 56px;
-        }
-
-        .section-header-center h2 {
+        .band-quote blockquote {
+            width: 100%;
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(32px, 3.8vw, 46px);
-            font-weight: 700;
-            color: var(--navy-main);
-            line-height: 1.15;
-            margin-bottom: 14px;
+            font-style: italic;
+            font-size: clamp(24px, 2.8vw, 35px);
+            line-height: 1.38;
+            font-weight: 600;
+            color: #F7EED3;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
-        .section-header-center p {
-            font-size: 15.5px;
-            color: var(--text-body);
+        .band-quote blockquote::before {
+            content: "\201C";
+            font-style: normal;
+            color: var(--gold);
+            margin-right: 10px;
         }
 
-        .dual-column-grid {
+        /* ===== VARIASI 3: DUA KOLOM BERTINGKAT PENUH LEBAR ===== */
+        .band-dual {
+            width: 100%;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: stretch;
+            border-bottom: 2px solid var(--gold);
+            background: var(--white);
         }
 
-        .narrative-block {
-            background: var(--ivory-bg);
-            padding: 40px 38px;
-            border: 1px solid rgba(15, 41, 66, 0.1);
-            border-top: 3px solid var(--navy-main);
+        .dual-panel {
+            width: 100%;
+            padding: 48px 44px;
             display: flex;
             flex-direction: column;
             gap: 18px;
         }
 
-        .block-number {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            color: var(--gold-main);
+        .dual-panel:first-child {
+            border-right: 1.5px solid rgba(201, 162, 39, 0.65);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
         }
 
-        .narrative-block h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--navy-main);
-            line-height: 1.2;
+        .dual-panel:last-child {
+            background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
         }
 
-        .narrative-block p {
-            font-size: 15.5px;
-            line-height: 1.85;
-            color: var(--text-body);
-            text-align: justify;
-        }
-
-        /* ===== 5. ARSITEKTUR 4 PILAR UTAMA (GRID 2x2 SIMETRIS) ===== */
-        .pillars-section {
-            padding: 84px 0;
-            background: var(--ivory-bg);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 32px;
-        }
-
-        .pillar-card {
-            background: var(--white-pure);
-            padding: 38px 36px;
-            border: 1px solid rgba(201, 162, 39, 0.35);
-            box-shadow: 0 12px 32px rgba(15, 41, 66, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            position: relative;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 40px rgba(15, 41, 66, 0.10);
-        }
-
-        .pillar-top {
+        .panel-meta {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(15, 41, 66, 0.08);
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid var(--gold);
         }
 
-        .pillar-title {
+        .panel-num {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 26px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.14em;
+        }
+
+        .panel-sub {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--navy-main);
+        }
+
+        .dual-panel h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--navy-main);
+        }
+
+        .dual-panel p {
+            width: 100%;
+            font-size: 15.8px;
+            line-height: 1.88;
+            color: var(--ink-soft);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* ===== VARIASI 4: EMPAT PILAR FULL-BLEED GRID ===== */
+        .band-pillars {
+            width: 100%;
+            border-bottom: 2px solid var(--gold);
+            background: var(--cream-light);
+        }
+
+        .pillars-banner-head {
+            width: 100%;
+            padding: 34px 44px;
+            background: linear-gradient(90deg, #EFE9DC 0%, #F9F6EE 50%, #EFE9DC 100%);
+            border-bottom: 1.5px solid rgba(201, 162, 39, 0.65);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pillars-banner-head h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 3.4vw, 42px);
+            font-weight: 700;
+            color: var(--navy-main);
+            text-transform: uppercase;
+        }
+
+        .pillars-banner-head p {
+            width: 100%;
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: var(--ink-soft);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .pillars-full-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pillar-cell {
+            width: 100%;
+            padding: 40px 44px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+            border-right: 1px solid rgba(201, 162, 39, 0.45);
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: background 0.25s ease;
+        }
+
+        .pillar-cell:nth-child(even) {
+            border-right: none;
+            background: #FCFBF7;
+        }
+
+        .pillar-cell:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .pillar-cell:hover {
+            background: #F7F2E6;
+        }
+
+        .pillar-cell-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pillar-cell h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
             font-weight: 700;
             color: var(--navy-main);
         }
 
-        .pillar-badge {
+        .pillar-tag {
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.16em;
             color: var(--navy-main);
-            background: rgba(201, 162, 39, 0.18);
+            background: rgba(201, 162, 39, 0.22);
+            border: 1px solid rgba(201, 162, 39, 0.6);
             padding: 5px 12px;
-            border-radius: 3px;
+            white-space: nowrap;
         }
 
-        .pillar-card p {
-            font-size: 15px;
-            line-height: 1.82;
-            color: var(--text-body);
+        .pillar-cell p {
+            width: 100%;
+            font-size: 15.5px;
+            line-height: 1.86;
+            color: var(--ink-soft);
             text-align: justify;
+            text-justify: inter-word;
         }
 
-        /* ===== 6. RUANG GAGASAN & IDENTITAS EMBLEM ===== */
-        .identity-section {
-            padding: 84px 0;
-            background: var(--white-pure);
-        }
-
-        .identity-grid {
+        /* ===== VARIASI 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS ===== */
+        .band-identity {
+            width: 100%;
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 56px;
-            align-items: center;
+            grid-template-columns: 1.32fr 0.68fr;
+            border-bottom: 2px solid var(--gold);
+            background: var(--white);
         }
 
-        .identity-text h2 {
+        .identity-main {
+            width: 100%;
+            padding: 48px 44px;
+            border-right: 1.5px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .identity-main h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(32px, 3.6vw, 44px);
+            font-size: clamp(30px, 3.4vw, 42px);
             font-weight: 700;
-            color: var(--navy-main);
             line-height: 1.15;
-            margin-bottom: 22px;
+            color: var(--navy-main);
         }
 
-        .identity-text p {
-            font-size: 15.8px;
+        .identity-main p {
+            width: 100%;
+            font-size: 16px;
             line-height: 1.88;
-            color: var(--text-body);
+            color: var(--ink-soft);
             text-align: justify;
-            margin-bottom: 20px;
+            text-justify: inter-word;
         }
 
-        .identity-text p:first-of-type::first-letter {
+        .identity-main p:first-of-type::first-letter {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 700;
             font-size: 56px;
@@ -426,32 +470,32 @@
             padding: 6px 14px 0 0;
         }
 
-        .emblem-showcase-card {
-            background: linear-gradient(180deg, #081C33 0%, #0F2942 100%);
-            padding: 44px 36px;
-            border: 1.5px solid var(--gold-main);
-            box-shadow: 0 22px 46px rgba(8, 24, 44, 0.18);
+        .identity-aside {
+            width: 100%;
+            padding: 42px 36px;
+            background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-main) 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-align: center;
+            justify-content: center;
+            gap: 24px;
         }
 
         .emblem-box {
-            width: 148px;
-            height: 148px;
-            background: var(--white-pure);
+            width: 152px;
+            height: 152px;
+            background: var(--white);
+            border: 2px solid var(--gold);
             padding: 16px;
-            border: 1.5px solid var(--gold-main);
-            margin-bottom: 26px;
             position: relative;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
         }
 
         .emblem-box::before {
             content: "";
             position: absolute;
             inset: 5px;
-            border: 1px solid rgba(15, 41, 66, 0.2);
+            border: 1px solid rgba(15, 41, 66, 0.25);
         }
 
         .emblem-box img {
@@ -460,16 +504,16 @@
             object-fit: contain;
         }
 
-        .emblem-card-title {
+        .aside-label {
             font-family: 'Cormorant Garamond', serif;
             font-size: 24px;
             font-weight: 700;
+            letter-spacing: 0.1em;
             color: #F4E9C8;
-            letter-spacing: 0.08em;
-            margin-bottom: 18px;
+            text-align: center;
         }
 
-        .principle-list {
+        .aside-pills {
             width: 100%;
             list-style: none;
             display: flex;
@@ -477,120 +521,140 @@
             gap: 10px;
         }
 
-        .principle-list li {
+        .aside-pills li {
+            width: 100%;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--gold-light);
-            padding: 11px 14px;
+            color: var(--gold-bright);
+            padding: 12px 16px;
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(201, 162, 39, 0.28);
+            border-left: 3px solid var(--gold);
+            border-top: 1px solid rgba(201, 162, 39, 0.25);
+            border-right: 1px solid rgba(201, 162, 39, 0.25);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.25);
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
         }
 
-        .principle-list li::before {
+        .aside-pills li::before {
             content: "";
             width: 6px;
             height: 6px;
-            background: var(--gold-main);
+            background: var(--gold);
             transform: rotate(45deg);
+            flex-shrink: 0;
         }
 
-        /* ===== 7. PENUTUP KESATUAN ===== */
-        .closing-strip {
-            background: var(--ivory-bg);
-            border-top: 1px solid rgba(201, 162, 39, 0.45);
-            padding: 52px 0;
+        /* ===== VARIASI 6: PENUTUP MELEBAR PENUH ===== */
+        .band-closing {
+            width: 100%;
+            padding: 40px 44px;
+            background: linear-gradient(90deg, #F6F1E6 0%, #FFFDF8 50%, #F6F1E6 100%);
+            border-top: 1.5px solid var(--gold);
         }
 
-        .closing-box {
-            max-width: 920px;
-            margin: 0 auto;
-            text-align: center;
+        .closing-tag {
+            width: 100%;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--navy-main);
+            margin-bottom: 10px;
         }
 
-        .closing-box p {
+        .band-closing p {
+            width: 100%;
             font-size: 16px;
             line-height: 1.88;
-            color: var(--navy-main);
             font-weight: 500;
+            color: var(--navy-main);
+            text-align: justify;
+            text-justify: inter-word;
         }
 
-        /* ===== 8. FOOTER HAK CIPTA ===== */
+        /* ===== FOOTER HAK CIPTA ===== */
         .copyright-bar {
             width: 100%;
-            padding: 20px 32px;
-            background: linear-gradient(90deg, #081C33 0%, #0F2942 50%, #123A66 100%);
-            border-top: 2px solid var(--gold-main);
+            padding: 19px 32px;
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-accent) 100%);
+            border-top: 2px solid var(--gold);
             font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: var(--gold-light);
+            color: var(--gold-bright);
             text-align: center;
         }
 
         /* ===== RESPONSIF TABLET & MOBILE ===== */
         @media (max-width: 960px) {
             .topbar {
-                padding: 0 24px;
-                height: 60px;
+                padding: 0 20px;
+                height: 56px;
             }
 
-            .container {
-                padding: 0 24px;
-            }
-
-            .hero-section,
-            .narrative-section,
-            .pillars-section,
-            .identity-section {
-                padding: 56px 0;
-            }
-
-            .hero-grid,
-            .dual-column-grid,
-            .pillars-grid,
-            .identity-grid {
+            .band-hero,
+            .band-dual,
+            .pillars-full-grid,
+            .band-identity {
                 grid-template-columns: 1fr;
-                gap: 32px;
             }
 
-            .hero-image-card img {
-                height: 280px;
+            .hero-left,
+            .dual-panel:first-child,
+            .identity-main {
+                border-right: none;
+                border-bottom: 1.5px solid var(--gold);
             }
 
-            .narrative-block,
-            .pillar-card {
-                padding: 28px 24px;
+            .hero-left,
+            .hero-right,
+            .band-quote,
+            .dual-panel,
+            .pillars-banner-head,
+            .pillar-cell,
+            .identity-main,
+            .identity-aside,
+            .band-closing {
+                padding: 32px 22px;
+            }
+
+            .pillar-cell,
+            .pillar-cell:nth-child(even) {
+                border-right: none;
+                border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+            }
+
+            .pillar-cell:last-child {
+                border-bottom: none;
             }
         }
 
         @media (max-width: 540px) {
-            .topbar {
-                padding: 0 16px;
-            }
-
             .brand {
-                font-size: 13px;
+                font-size: 12.5px;
                 letter-spacing: 0.22em;
             }
 
             .back-btn {
-                padding: 7px 14px;
-                font-size: 10.5px;
+                padding: 6px 14px;
+                font-size: 10px;
             }
 
-            .container {
-                padding: 0 18px;
-            }
-
-            .hero-image-card img {
-                height: 220px;
+            .hero-left,
+            .hero-right,
+            .band-quote,
+            .dual-panel,
+            .pillars-banner-head,
+            .pillar-cell,
+            .identity-main,
+            .identity-aside,
+            .band-closing {
+                padding: 24px 16px;
             }
         }
     </style>
@@ -602,174 +666,150 @@
     </header>
 
     <main>
-        <!-- BAGIAN 1: PENGENALAN UTAMA -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-content">
-                        <span class="eyebrow-tag">Wadah Digital Terpadu</span>
-                        <h1>APA ITU INFOTRINK?</h1>
-                        <p class="hero-lead">
-                            INFOTRINK merupakan sebuah wadah digital terpadu yang dibangun sebagai ruang keberadaan, penghimpunan, pengelolaan, pengembangan, serta penyampaian berbagai hal yang memiliki keterkaitan dengan aktivitas, gagasan, pemikiran, karya, identitas, dan perjalanan dalam satu kesatuan yang saling terhubung.
-                        </p>
-                        <p class="hero-sublead">
-                            Keberadaannya tidak hanya dimaksudkan sebagai tempat untuk menampilkan informasi atau menyajikan sejumlah konten, melainkan juga sebagai ruang yang menggambarkan keseluruhan proses, dinamika, serta arah perkembangan yang berlangsung secara utuh dari waktu ke waktu.
-                        </p>
-                    </div>
-                    <div class="hero-visual-wrap">
-                        <div class="hero-image-card">
-                            <img src="Modern Study Desk with Globe and Books.png" alt="Meja belajar dengan bola dunia dan buku">
-                        </div>
-                    </div>
+        <!-- BAGIAN 1: PEMBUKA FULL-BLEED SPLIT -->
+        <section class="band-hero">
+            <div class="hero-left">
+                <span class="tag-line">Wadah Digital Terpadu</span>
+                <h1>APA ITU INFOTRINK?</h1>
+                <p>
+                    INFOTRINK merupakan sebuah wadah digital terpadu yang dibangun sebagai ruang keberadaan, penghimpunan, pengelolaan, pengembangan, serta penyampaian berbagai hal yang memiliki keterkaitan dengan aktivitas, gagasan, pemikiran, karya, identitas, dan perjalanan dalam satu kesatuan yang saling terhubung.
+                </p>
+                <p>
+                    Keberadaannya tidak hanya dimaksudkan sebagai tempat untuk menampilkan informasi atau menyajikan sejumlah konten, melainkan juga sebagai ruang yang menggambarkan keseluruhan proses, dinamika, serta arah perkembangan yang berlangsung secara utuh dari waktu ke waktu.
+                </p>
+            </div>
+            <div class="hero-right">
+                <div class="hero-frame">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="Meja belajar dengan bola dunia dan buku">
                 </div>
             </div>
         </section>
 
-        <!-- BAGIAN 2: PITA PERNYATAAN FILOSOFIS -->
-        <section class="philosophy-banner">
-            <div class="container">
-                <div class="philosophy-inner">
-                    <span class="quote-mark">&ldquo;</span>
-                    <blockquote>
-                        Hal yang membuat sesuatu menarik untuk ditelusuri bukan banyaknya kata, melainkan ketajaman inti yang mengundang rasa ingin tahu serta keterhubungan makna di balik setiap perjalanan.
-                    </blockquote>
-                    <span class="philosophy-caption">Prinsip Dasar Ruang Pengetahuan INFOTRINK</span>
-                </div>
-            </div>
+        <!-- BAGIAN 2: PITA PERNYATAAN MELEBAR PENUH -->
+        <section class="band-quote">
+            <div class="quote-header">Prinsip Dasar Ruang Pengetahuan INFOTRINK</div>
+            <blockquote>
+                Hal yang membuat sesuatu menarik untuk ditelusuri bukan banyaknya kata, melainkan ketajaman inti yang mengundang rasa ingin tahu serta keterhubungan makna di balik setiap perjalanan.
+            </blockquote>
         </section>
 
-        <!-- BAGIAN 3: LATAR BELAKANG & PANDANGAN TERHADAP PROSES -->
-        <section class="narrative-section">
-            <div class="container">
-                <div class="section-header-center">
-                    <span class="eyebrow-tag">Landasan Pembentukan</span>
-                    <h2>Menyatukan Jejak yang Tersebar ke Dalam Satu Alur</h2>
+        <!-- BAGIAN 3: DUA KOLOM BERTINGKAT PENUH LEBAR -->
+        <section class="band-dual">
+            <article class="dual-panel">
+                <div class="panel-meta">
+                    <span class="panel-num">BAGIAN 01</span>
+                    <span class="panel-sub">Landasan Pembentukan</span>
+                </div>
+                <h2>Menjawab Keterpisahan Ruang Digital</h2>
+                <p>
+                    Perkembangan zaman menghadirkan semakin banyak sarana digital untuk menyampaikan informasi, mengembangkan gagasan, dan mendokumentasikan aktivitas. Namun, banyaknya ruang yang terpisah sering kali membuat sebuah perjalanan dan identitas menjadi kurang terhubung.
+                </p>
+                <p>
+                    INFOTRINK hadir untuk menghimpun berbagai keberadaan dan aktivitas tersebut dalam satu lingkungan yang terarah dan saling melengkapi, tanpa menghilangkan karakter maupun fungsi asli dari masing-masing bagian di dalamnya.
+                </p>
+            </article>
+
+            <article class="dual-panel">
+                <div class="panel-meta">
+                    <span class="panel-num">BAGIAN 02</span>
+                    <span class="panel-sub">Pandangan Proses</span>
+                </div>
+                <h2>Menghargai Proses, Bukan Hanya Hasil Akhir</h2>
+                <p>
+                    Suatu keberadaan tidak hanya dapat dilihat dari apa yang telah terbentuk pada saat ini, tetapi juga perlu dipahami melalui keseluruhan proses yang melatarbelakanginya. Setiap karya memiliki proses penciptaan, dan setiap perkembangan memiliki tahapan yang membentuk keadaannya sekarang.
+                </p>
+                <p>
+                    Oleh karena itu, INFOTRINK memberikan ruang bagi sesuatu yang sedang dirintis, direncanakan, dibangun, maupun yang telah mencapai hasil, sehingga pengunjung dapat memahami apa yang telah ada sekaligus apa yang sedang diupayakan untuk masa mendatang.
+                </p>
+            </article>
+        </section>
+
+        <!-- BAGIAN 4: EMPAT PILAR FULL-BLEED GRID -->
+        <section class="band-pillars">
+            <div class="pillars-banner-head">
+                <span class="tag-line">Kerangka Pengelolaan</span>
+                <h2>Empat Pilar Utama INFOTRINK</h2>
+                <p>
+                    Struktur yang menjaga agar ruang lingkup INFOTRINK tetap teratur, mudah dijelajahi, dan bertumbuh secara berkesinambungan.
+                </p>
+            </div>
+
+            <div class="pillars-full-grid">
+                <article class="pillar-cell">
+                    <div class="pillar-cell-top">
+                        <h3>Keterhubungan Satu Pintu</h3>
+                        <span class="pillar-tag">PILAR 01</span>
+                    </div>
                     <p>
-                        Setiap gagasan memiliki awal pemikiran, dan setiap pembangunan memiliki tahapan yang layak untuk dikenali secara menyeluruh.
+                        Menghadirkan pengalaman satu titik akses yang memungkinkan siapa saja mengenal berbagai identitas, karya, serta aktivitas yang saling bertautan. Setiap informasi disusun dengan konteks dan latar belakang yang jelas agar tidak berdiri sebagai potongan materi yang terpisah.
                     </p>
-                </div>
+                </article>
 
-                <div class="dual-column-grid">
-                    <article class="narrative-block">
-                        <span class="block-number">BAGIAN 01</span>
-                        <h3>Menjawab Keterpisahan Ruang Digital</h3>
-                        <p>
-                            Perkembangan zaman menghadirkan semakin banyak sarana digital untuk menyampaikan informasi, mengembangkan gagasan, dan mendokumentasikan aktivitas. Namun, banyaknya ruang yang terpisah sering kali membuat sebuah perjalanan dan identitas menjadi kurang terhubung.
-                        </p>
-                        <p>
-                            INFOTRINK hadir untuk menghimpun berbagai keberadaan dan aktivitas tersebut dalam satu lingkungan yang terarah dan saling melengkapi, tanpa menghilangkan karakter maupun fungsi asli dari masing-masing bagian di dalamnya.
-                        </p>
-                    </article>
-
-                    <article class="narrative-block">
-                        <span class="block-number">BAGIAN 02</span>
-                        <h3>Menghargai Proses, Bukan Hanya Hasil Akhir</h3>
-                        <p>
-                            Suatu keberadaan tidak hanya dapat dilihat dari apa yang telah terbentuk pada saat ini, tetapi juga perlu dipahami melalui keseluruhan proses yang melatarbelakanginya. Setiap karya memiliki proses penciptaan, dan setiap perkembangan memiliki tahapan yang membentuk keadaannya sekarang.
-                        </p>
-                        <p>
-                            Oleh karena itu, INFOTRINK memberikan ruang bagi sesuatu yang sedang dirintis, direncanakan, dibangun, maupun yang telah mencapai hasil, sehingga pengunjung dapat memahami apa yang telah ada sekaligus apa yang sedang diupayakan untuk masa mendatang.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 4: EMPAT PILAR ARSITEKTUR INFOTRINK -->
-        <section class="pillars-section">
-            <div class="container">
-                <div class="section-header-center">
-                    <span class="eyebrow-tag">Kerangka Pengelolaan</span>
-                    <h2>Empat Pilar Utama INFOTRINK</h2>
+                <article class="pillar-cell">
+                    <div class="pillar-cell-top">
+                        <h3>Dokumentasi Perjalanan</h3>
+                        <span class="pillar-tag">PILAR 02</span>
+                    </div>
                     <p>
-                        Struktur yang menjaga agar ruang lingkup INFOTRINK tetap teratur, mudah dijelajahi, dan bertumbuh secara berkesinambungan.
+                        Menghimpun catatan proses, perubahan, dan pencapaian dari waktu ke waktu secara teratur. Dokumentasi ini bukan sekadar arsip, melainkan cerminan bagaimana sesuatu dimulai dan menjadi bahan evaluasi yang bernilai bagi langkah pengembangan berikutnya.
                     </p>
-                </div>
+                </article>
 
-                <div class="pillars-grid">
-                    <div class="pillar-card">
-                        <div class="pillar-top">
-                            <h3 class="pillar-title">Keterhubungan Satu Pintu</h3>
-                            <span class="pillar-badge">PILAR 01</span>
-                        </div>
-                        <p>
-                            Menghadirkan pengalaman satu titik akses yang memungkinkan siapa saja mengenal berbagai identitas, karya, serta aktivitas yang saling bertautan. Setiap informasi disusun dengan konteks dan latar belakang yang jelas agar tidak berdiri sebagai potongan materi yang terpisah.
-                        </p>
+                <article class="pillar-cell">
+                    <div class="pillar-cell-top">
+                        <h3>Kualitas di Atas Kuantitas</h3>
+                        <span class="pillar-tag">PILAR 03</span>
                     </div>
-
-                    <div class="pillar-card">
-                        <div class="pillar-top">
-                            <h3 class="pillar-title">Dokumentasi Perjalanan</h3>
-                            <span class="pillar-badge">PILAR 02</span>
-                        </div>
-                        <p>
-                            Menghimpun catatan proses, perubahan, dan pencapaian dari waktu ke waktu secara teratur. Dokumentasi ini bukan sekadar arsip, melainkan cerminan bagaimana sesuatu dimulai dan menjadi bahan evaluasi yang bernilai bagi langkah pengembangan berikutnya.
-                        </p>
-                    </div>
-
-                    <div class="pillar-card">
-                        <div class="pillar-top">
-                            <h3 class="pillar-title">Kualitas di Atas Kuantitas</h3>
-                            <span class="pillar-badge">PILAR 03</span>
-                        </div>
-                        <p>
-                            Semakin luas ruang lingkup wadah, semakin penting tata letak, navigasi, dan ketepatan penyampaian bahasa. INFOTRINK mengutamakan kejelasan maksud, kelayakan isi, dan kenyamanan pengalaman pengguna agar pertumbuhan ruang tetap matang dan terarah.
-                        </p>
-                    </div>
-
-                    <div class="pillar-card">
-                        <div class="pillar-top">
-                            <h3 class="pillar-title">Pengembangan Berkelanjutan</h3>
-                            <span class="pillar-badge">PILAR 04</span>
-                        </div>
-                        <p>
-                            INFOTRINK tidak dipandang sebagai hasil yang selesai setelah pertama kali dibangun, melainkan lingkungan digital yang terus disempurnakan secara terencana—mencakup pembaruan sistem, penataan struktur, hingga perluasan ruang sesuai kebutuhan masa depan.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 5: RUANG GAGASAN & IDENTITAS EMBLEM -->
-        <section class="identity-section">
-            <div class="container">
-                <div class="identity-grid">
-                    <div class="identity-text">
-                        <span class="eyebrow-tag">Kesinambungan & Ruang Gagasan</span>
-                        <h2>Wadah Terbuka bagi Pemikiran dan Perkembangan Jangka Panjang</h2>
-                        <p>
-                            Inti dari INFOTRINK terletak pada ketepatan menata pokok persoalan agar mudah ditangkap sekaligus menggoda untuk digali lebih dalam. Gagasan merupakan awal dari berbagai bentuk pembangunan; melalui ruang yang terorganisasi, pemikiran yang masih dalam tahap perumusan maupun pengkajian tetap memiliki jejak yang dapat dipahami dan dikembangkan.
-                        </p>
-                        <p>
-                            Dalam jangka panjang, INFOTRINK diarahkan menjadi ruang digital yang memiliki kesinambungan antara masa awal pembentukan, proses yang sedang berjalan, kondisi saat ini, hingga berbagai rencana yang akan diwujudkan. Dengan identitas yang kuat dan pengelolaan yang konsisten, setiap bagian di dalamnya saling memberi kontribusi terhadap gambaran keseluruhan yang utuh.
-                        </p>
-                    </div>
-
-                    <aside class="emblem-showcase-card">
-                        <div class="emblem-box">
-                            <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
-                        </div>
-                        <h3 class="emblem-card-title">IDENTITAS INFOTRINK</h3>
-                        <ul class="principle-list">
-                            <li>Gagasan Terhubung</li>
-                            <li>Dokumentasi Proses</li>
-                            <li>Arah Penelusuran</li>
-                            <li>Kualitas Berkelanjutan</li>
-                        </ul>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 6: PENUTUP KESATUAN -->
-        <section class="closing-strip">
-            <div class="container">
-                <div class="closing-box">
                     <p>
-                        Pada akhirnya, INFOTRINK bukan sekadar website yang menampilkan informasi, melainkan cerminan upaya membangun lingkungan digital yang teratur, terbuka terhadap perkembangan, dan menyatukan setiap proses menjadi bagian dari satu perjalanan besar yang saling berkaitan.
+                        Semakin luas ruang lingkup wadah, semakin penting tata letak, navigasi, dan ketepatan penyampaian bahasa. INFOTRINK mengutamakan kejelasan maksud, kelayakan isi, dan kenyamanan pengalaman pengguna agar pertumbuhan ruang tetap matang dan terarah.
                     </p>
-                </div>
+                </article>
+
+                <article class="pillar-cell">
+                    <div class="pillar-cell-top">
+                        <h3>Pengembangan Berkelanjutan</h3>
+                        <span class="pillar-tag">PILAR 04</span>
+                    </div>
+                    <p>
+                        INFOTRINK tidak dipandang sebagai hasil yang selesai setelah pertama kali dibangun, melainkan lingkungan digital yang terus disempurnakan secara terencana—mencakup pembaruan sistem, penataan struktur, hingga perluasan ruang sesuai kebutuhan masa depan.
+                    </p>
+                </article>
             </div>
+        </section>
+
+        <!-- BAGIAN 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS -->
+        <section class="band-identity">
+            <div class="identity-main">
+                <span class="tag-line">Kesinambungan &amp; Ruang Gagasan</span>
+                <h2>Wadah Terbuka bagi Pemikiran dan Perkembangan Jangka Panjang</h2>
+                <p>
+                    Inti dari INFOTRINK terletak pada ketepatan menata pokok persoalan agar mudah ditangkap sekaligus menggoda untuk digali lebih dalam. Gagasan merupakan awal dari berbagai bentuk pembangunan; melalui ruang yang terorganisasi, pemikiran yang masih dalam tahap perumusan maupun pengkajian tetap memiliki jejak yang dapat dipahami dan dikembangkan.
+                </p>
+                <p>
+                    Dalam jangka panjang, INFOTRINK diarahkan menjadi ruang digital yang memiliki kesinambungan antara masa awal pembentukan, proses yang sedang berjalan, kondisi saat ini, hingga berbagai rencana yang akan diwujudkan. Dengan identitas yang kuat dan pengelolaan yang konsisten, setiap bagian di dalamnya saling memberi kontribusi terhadap gambaran keseluruhan yang utuh.
+                </p>
+            </div>
+
+            <aside class="identity-aside">
+                <div class="emblem-box">
+                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+                </div>
+                <div class="aside-label">IDENTITAS INFOTRINK</div>
+                <ul class="aside-pills">
+                    <li>Gagasan Terhubung</li>
+                    <li>Dokumentasi Proses</li>
+                    <li>Arah Penelusuran</li>
+                    <li>Kualitas Berkelanjutan</li>
+                </ul>
+            </aside>
+        </section>
+
+        <!-- BAGIAN 6: PENUTUP MELEBAR PENUH -->
+        <section class="band-closing">
+            <div class="closing-tag">Kesimpulan Kesatuan</div>
+            <p>
+                Pada akhirnya, INFOTRINK bukan sekadar website yang menampilkan informasi, melainkan cerminan upaya membangun lingkungan digital yang teratur, terbuka terhadap perkembangan, dan menyatukan setiap proses menjadi bagian dari satu perjalanan besar yang saling berkaitan.
+            </p>
         </section>
     </main>
 
