@@ -16,30 +16,14 @@
             box-sizing: border-box;
         }
 
-        html {
+        html, body {
             width: 100%;
-            min-height: 100%;
-            background: #081C33;
-            overflow-x: hidden;
-        }
-
-        body {
-            width: 100%;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
+            min-height: 100vh;
             background:
                 radial-gradient(1400px 700px at 50% -8%, #FEFCF7 0%, #F7F3EA 52%, #EFE7D6 100%);
             color: #1B2A3F;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
-        }
-
-        main {
-            flex: 1 0 auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
         }
 
         ::selection {
@@ -50,19 +34,17 @@
         /* ===== BARIS NAVIGASI ATAS ===== */
         .topbar {
             width: 100%;
-            min-height: 62px;
-            padding: 10px 36px;
+            height: 62px;
+            padding: 0 36px;
             background: linear-gradient(90deg, #081C33 0%, #0F2942 45%, #123A66 100%);
             border-bottom: 2px solid #C9A227;
             box-shadow: 0 5px 20px rgba(8, 20, 40, 0.20);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
             position: sticky;
             top: 0;
             z-index: 50;
-            flex-shrink: 0;
         }
 
         .brand {
@@ -85,7 +67,6 @@
             padding: 8px 20px;
             border-radius: 999px;
             transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-            white-space: nowrap;
         }
 
         .back-btn:hover {
@@ -104,12 +85,12 @@
         }
 
         .hero-copy {
-            padding: 40px 46px;
+            padding: 44px 46px;
             border-right: 1.5px solid #C9A227;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 16px;
+            gap: 18px;
             position: relative;
         }
 
@@ -117,8 +98,8 @@
             content: "";
             position: absolute;
             left: 0;
-            top: 40px;
-            bottom: 40px;
+            top: 44px;
+            bottom: 44px;
             width: 4px;
             background: linear-gradient(180deg, #D4AF37, rgba(212, 175, 55, 0.15));
             border-radius: 0 3px 3px 0;
@@ -126,7 +107,7 @@
 
         .hero-copy h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(36px, 4.6vw, 62px);
+            font-size: clamp(40px, 4.9vw, 64px);
             font-weight: 700;
             line-height: 1.02;
             letter-spacing: -0.015em;
@@ -139,13 +120,13 @@
             display: block;
             width: 110px;
             height: 3px;
-            margin-top: 14px;
+            margin-top: 16px;
             background: linear-gradient(90deg, #C9A227, rgba(201, 162, 39, 0.10));
         }
 
         .hero-copy p {
-            font-size: clamp(14.5px, 1.15vw, 16px);
-            line-height: 1.8;
+            font-size: 16px;
+            line-height: 1.85;
             font-weight: 400;
             color: #2A3A55;
             text-align: justify;
@@ -154,9 +135,8 @@
         }
 
         .hero-figure {
-            margin: 26px 34px;
-            min-height: 220px;
-            height: clamp(220px, 32vh, 300px);
+            margin: 30px 34px;
+            height: 296px;
             background: #0F2942;
             border: 1.5px solid #C9A227;
             box-shadow:
@@ -166,7 +146,6 @@
             padding: 10px;
             overflow: hidden;
             position: relative;
-            align-self: center;
         }
 
         .hero-figure img {
@@ -180,7 +159,7 @@
         /* ===== 2. PITA PERNYATAAN SINGKAT ===== */
         .statement-band {
             width: 100%;
-            padding: 32px 36px 36px;
+            padding: 38px 36px 42px;
             background: linear-gradient(120deg, #081C33 0%, #0F2942 50%, #123A66 100%);
             border-bottom: 1.5px solid #C9A227;
             position: relative;
@@ -203,7 +182,7 @@
         .statement-band p {
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-size: clamp(22px, 2.7vw, 34px);
+            font-size: clamp(25px, 2.9vw, 36px);
             line-height: 1.35;
             font-weight: 600;
             color: #F4E9C8;
@@ -226,14 +205,15 @@
 
         /* ===== 3. BAGIAN BAWAH: KIRI PARAGRAF INTI, KANAN EMBLEM ===== */
         .bottom-row {
-            flex: 1 0 auto;
             width: 100%;
             display: grid;
             grid-template-columns: 1.25fr 0.75fr;
+            min-height: 250px;
+            border-bottom: 1.5px solid #C9A227;
         }
 
         .core-text {
-            padding: 34px 46px;
+            padding: 40px 46px;
             border-right: 1.5px solid #C9A227;
             display: flex;
             flex-direction: column;
@@ -242,8 +222,8 @@
         }
 
         .core-text p {
-            font-size: clamp(14.5px, 1.15vw, 16px);
-            line-height: 1.8;
+            font-size: 16px;
+            line-height: 1.85;
             font-weight: 400;
             color: #2A3A55;
             text-align: justify;
@@ -253,7 +233,7 @@
         .core-text p:first-child::first-letter {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 700;
-            font-size: 54px;
+            font-size: 58px;
             line-height: 0.82;
             color: #2A3A55;
             float: left;
@@ -261,24 +241,24 @@
         }
 
         .visual-side {
-            padding: 28px 40px;
+            padding: 34px 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 22px;
+            gap: 26px;
             background: linear-gradient(180deg, rgba(15, 41, 66, 0.05), rgba(15, 41, 66, 0.11));
         }
 
         .emblem-frame {
-            width: clamp(118px, 16vw, 148px);
-            height: clamp(118px, 16vw, 148px);
+            width: 152px;
+            height: 152px;
             border: 1.5px solid #0F2942;
             background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 14px;
+            padding: 16px;
             position: relative;
             flex-shrink: 0;
             box-shadow: 0 14px 30px rgba(15, 41, 66, 0.16);
@@ -311,20 +291,16 @@
         }
 
         .key-lines span {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             letter-spacing: 0.13em;
             text-transform: uppercase;
             color: #0F2942;
-            padding: 11px 6px;
+            padding: 13px 6px;
             border-bottom: 1px solid rgba(201, 162, 39, 0.55);
             display: flex;
             align-items: center;
             gap: 12px;
-        }
-
-        .key-lines span:last-child {
-            border-bottom: none;
         }
 
         .key-lines span::before {
@@ -338,84 +314,294 @@
 
         /* ===== FOOTER HAK CIPTA ===== */
         .copyright-bar {
-            margin-top: auto;
-            flex-shrink: 0;
             width: 100%;
-            padding: 16px 28px;
+            padding: 18px 32px;
             background: linear-gradient(90deg, #081C33 0%, #0F2942 50%, #123A66 100%);
             border-top: 2px solid #C9A227;
-            font-size: clamp(10.5px, 1.1vw, 11.5px);
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.16em;
-            line-height: 1.5;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             color: #E8C96A;
             text-align: center;
         }
 
-        @media (max-width: 900px) {
+        /* ===== PENYESUAIAN KHUSUS HP, TABLET & MODE ROTASI (TANPA SCROLL ATAS-BAWAH) ===== */
+        @media (max-width: 1024px) {
+            html, body {
+                height: 100dvh;
+                min-height: 100dvh;
+                overflow: hidden;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
             .topbar {
-                padding: 10px 20px;
+                height: 44px;
+                min-height: 44px;
+                padding: 0 16px;
+                position: relative;
+                flex-shrink: 0;
+            }
+
+            .brand {
+                font-size: 12px;
+                letter-spacing: 0.22em;
+            }
+
+            .back-btn {
+                font-size: 10px;
+                padding: 5px 14px;
+                letter-spacing: 0.14em;
+            }
+
+            main {
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
             }
 
             .hero-row,
             .bottom-row {
                 grid-template-columns: 1fr;
+                min-height: 0;
+            }
+
+            .hero-row {
+                flex: 1 1 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
             }
 
             .hero-copy {
                 border-right: none;
-                border-bottom: 1.5px solid #C9A227;
-                padding: 28px 22px;
+                border-bottom: none;
+                padding: 10px 16px;
+                gap: 6px;
+                flex-shrink: 1;
+                min-height: 0;
             }
 
             .hero-copy::before {
-                top: 28px;
-                bottom: 28px;
+                top: 10px;
+                bottom: 10px;
+                width: 3px;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(20px, 3.6vw, 30px);
+                line-height: 1.05;
+            }
+
+            .hero-copy h1::after {
+                width: 64px;
+                height: 2px;
+                margin-top: 6px;
+            }
+
+            .hero-copy p {
+                font-size: clamp(10.5px, 1.55vw, 12.5px);
+                line-height: 1.38;
+                max-width: none;
             }
 
             .hero-figure {
-                margin: 22px 20px;
-                width: calc(100% - 40px);
-                height: clamp(190px, 34vw, 240px);
+                margin: 4px 16px 10px;
+                height: clamp(78px, 14dvh, 130px);
+                min-height: 0;
+                padding: 5px;
+                box-shadow:
+                    0 0 0 3px #FDFBF6,
+                    0 0 0 4px #C9A227,
+                    0 8px 18px rgba(15, 41, 66, 0.18);
+                flex-shrink: 0;
             }
 
             .statement-band {
-                padding: 26px 22px 30px;
+                padding: 10px 16px;
+                flex-shrink: 0;
+            }
+
+            .statement-band p {
+                font-size: clamp(13px, 2.2vw, 18px);
+                line-height: 1.25;
+            }
+
+            .bottom-row {
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                border-bottom: none;
             }
 
             .core-text {
                 border-right: none;
-                border-bottom: 1.5px solid #C9A227;
-                padding: 28px 22px;
+                border-bottom: 1px solid rgba(201, 162, 39, 0.65);
+                padding: 10px 16px;
+                gap: 6px;
+                min-height: 0;
+                flex-shrink: 1;
+            }
+
+            .core-text p {
+                font-size: clamp(10.5px, 1.55vw, 12.5px);
+                line-height: 1.38;
+            }
+
+            .core-text p:first-child::first-letter {
+                font-size: 26px;
+                line-height: 0.88;
+                padding: 2px 6px 0 0;
             }
 
             .visual-side {
-                padding: 24px 22px;
+                padding: 8px 16px;
+                gap: 8px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                flex-shrink: 0;
+            }
+
+            .emblem-frame {
+                width: clamp(54px, 9dvh, 76px);
+                height: clamp(54px, 9dvh, 76px);
+                padding: 6px;
+                box-shadow: 0 6px 14px rgba(15, 41, 66, 0.14);
+            }
+
+            .emblem-frame::before {
+                inset: 3px;
+            }
+
+            .key-lines {
+                width: auto;
+                flex: 1 1 auto;
+                max-width: 68%;
+            }
+
+            .key-lines span {
+                font-size: clamp(9px, 1.3vw, 10.5px);
+                letter-spacing: 0.1em;
+                padding: 5px 4px;
+                gap: 8px;
+            }
+
+            .key-lines span::before {
+                width: 5px;
+                height: 5px;
             }
 
             .copyright-bar {
-                padding: 14px 18px;
+                padding: 8px 14px;
+                font-size: clamp(8.5px, 1.25vw, 10px);
+                letter-spacing: 0.12em;
+                line-height: 1.3;
+                flex-shrink: 0;
             }
         }
 
-        @media (orientation: landscape) and (max-height: 600px) {
+        /* Mode rotasi (lanskap) pada HP / tablet */
+        @media (max-width: 1024px) and (orientation: landscape) {
             .topbar {
-                min-height: 50px;
-                padding: 6px 20px;
+                height: 36px;
+                min-height: 36px;
             }
 
-            .hero-copy,
-            .core-text,
-            .visual-side,
-            .statement-band {
-                padding-top: 20px;
-                padding-bottom: 20px;
+            .hero-row {
+                display: grid;
+                grid-template-columns: 1.25fr 0.75fr;
+                align-items: center;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+
+            .hero-copy {
+                padding: 6px 14px;
+                gap: 4px;
+                border-right: 1px solid #C9A227;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(16px, 3vh, 22px);
+            }
+
+            .hero-copy h1::after {
+                margin-top: 3px;
+                width: 48px;
+            }
+
+            .hero-copy p {
+                font-size: clamp(9.5px, 1.85vh, 11px);
+                line-height: 1.28;
             }
 
             .hero-figure {
-                height: 185px;
-                margin: 16px 24px;
+                margin: 6px 12px;
+                height: clamp(64px, 18dvh, 96px);
+            }
+
+            .statement-band {
+                padding: 5px 14px;
+            }
+
+            .statement-band p {
+                font-size: clamp(11.5px, 2.3vh, 14.5px);
+                line-height: 1.18;
+            }
+
+            .bottom-row {
+                display: grid;
+                grid-template-columns: 1.35fr 0.65fr;
+                align-items: center;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+
+            .core-text {
+                padding: 6px 14px;
+                gap: 4px;
+                border-right: 1px solid #C9A227;
+                border-bottom: none;
+            }
+
+            .core-text p {
+                font-size: clamp(9.5px, 1.85vh, 11px);
+                line-height: 1.28;
+            }
+
+            .core-text p:first-child::first-letter {
+                font-size: 20px;
+                padding: 1px 5px 0 0;
+            }
+
+            .visual-side {
+                padding: 6px 12px;
+                gap: 10px;
+                flex-direction: row;
+            }
+
+            .emblem-frame {
+                width: clamp(44px, 13dvh, 62px);
+                height: clamp(44px, 13dvh, 62px);
+            }
+
+            .key-lines span {
+                font-size: clamp(8.5px, 1.7vh, 10px);
+                padding: 3px 4px;
+            }
+
+            .copyright-bar {
+                padding: 5px 12px;
+                font-size: clamp(8px, 1.5vh, 9.5px);
             }
         }
     </style>
