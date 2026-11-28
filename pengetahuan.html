@@ -50,14 +50,15 @@
         /* ===== TOPBAR PENUH LEBAR ===== */
         .topbar {
             width: 100%;
-            height: 64px;
-            padding: 0 36px;
+            min-height: 64px;
+            padding: 10px 36px;
             background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-accent) 100%);
             border-bottom: 2px solid var(--gold);
             box-shadow: 0 6px 24px rgba(7, 22, 41, 0.22);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 16px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -85,6 +86,7 @@
             padding: 8px 22px;
             border-radius: 999px;
             transition: all 0.25s ease;
+            flex-shrink: 0;
         }
 
         .back-btn:hover {
@@ -104,6 +106,7 @@
 
         .hero-left {
             width: 100%;
+            min-width: 0;
             padding: 52px 44px;
             border-right: 1.5px solid var(--gold);
             display: flex;
@@ -124,6 +127,7 @@
         }
 
         .tag-line {
+            width: 100%;
             font-size: 11.5px;
             font-weight: 800;
             letter-spacing: 0.24em;
@@ -137,17 +141,19 @@
         .tag-line::after {
             content: "";
             flex: 1;
+            min-width: 24px;
             height: 1px;
             background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), transparent);
         }
 
         .hero-left h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(40px, 4.8vw, 64px);
+            font-size: clamp(38px, 4.8vw, 64px);
             font-weight: 700;
-            line-height: 1.03;
+            line-height: 1.04;
             color: var(--navy-main);
             text-transform: uppercase;
+            overflow-wrap: break-word;
         }
 
         .hero-left p {
@@ -157,10 +163,12 @@
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         .hero-right {
             width: 100%;
+            min-width: 0;
             padding: 36px;
             background: linear-gradient(180deg, rgba(15, 41, 66, 0.04) 0%, rgba(15, 41, 66, 0.12) 100%);
             display: flex;
@@ -236,6 +244,7 @@
             color: #F7EED3;
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         .band-quote blockquote::before {
@@ -256,6 +265,7 @@
 
         .dual-panel {
             width: 100%;
+            min-width: 0;
             padding: 48px 44px;
             display: flex;
             flex-direction: column;
@@ -276,6 +286,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
             padding-bottom: 12px;
             border-bottom: 1.5px solid var(--gold);
         }
@@ -302,6 +314,7 @@
             font-weight: 700;
             line-height: 1.15;
             color: var(--navy-main);
+            overflow-wrap: break-word;
         }
 
         .dual-panel p {
@@ -311,6 +324,7 @@
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         /* ===== VARIASI 4: INTI POKOK PINTU MASUK (FULL-BLEED GRID) ===== */
@@ -334,8 +348,10 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(30px, 3.4vw, 42px);
             font-weight: 700;
+            line-height: 1.15;
             color: var(--navy-main);
             text-transform: uppercase;
+            overflow-wrap: break-word;
         }
 
         .pillars-banner-head p {
@@ -345,6 +361,7 @@
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         .pillars-full-grid {
@@ -355,6 +372,7 @@
 
         .pillar-cell {
             width: 100%;
+            min-width: 0;
             padding: 40px 44px;
             border-bottom: 1px solid rgba(201, 162, 39, 0.45);
             border-right: 1px solid rgba(201, 162, 39, 0.45);
@@ -381,16 +399,20 @@
         .pillar-cell-top {
             width: 100%;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
         }
 
         .pillar-cell h3 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 27px;
+            font-size: clamp(24px, 2.4vw, 27px);
             font-weight: 700;
+            line-height: 1.2;
             color: var(--navy-main);
+            flex: 1 1 200px;
+            overflow-wrap: break-word;
         }
 
         .pillar-tag {
@@ -402,6 +424,7 @@
             border: 1px solid rgba(201, 162, 39, 0.6);
             padding: 5px 12px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .pillar-cell p {
@@ -411,6 +434,7 @@
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         /* ===== VARIASI 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS ===== */
@@ -424,6 +448,7 @@
 
         .identity-main {
             width: 100%;
+            min-width: 0;
             padding: 48px 44px;
             border-right: 1.5px solid var(--gold);
             display: flex;
@@ -438,6 +463,7 @@
             font-weight: 700;
             line-height: 1.15;
             color: var(--navy-main);
+            overflow-wrap: break-word;
         }
 
         .identity-main p {
@@ -447,6 +473,7 @@
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         .identity-main p:first-of-type::first-letter {
@@ -461,6 +488,7 @@
 
         .identity-aside {
             width: 100%;
+            min-width: 0;
             padding: 42px 36px;
             background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-main) 100%);
             display: flex;
@@ -481,6 +509,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .emblem-box::before {
@@ -531,6 +560,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            overflow-wrap: break-word;
         }
 
         .aside-pills li::before {
@@ -568,6 +598,7 @@
             color: var(--navy-main);
             text-align: justify;
             text-justify: inter-word;
+            overflow-wrap: break-word;
         }
 
         /* ===== FOOTER HAK CIPTA ===== */
@@ -582,13 +613,14 @@
             text-transform: uppercase;
             color: var(--gold-bright);
             text-align: center;
+            overflow-wrap: break-word;
         }
 
         /* ===== RESPONSIF TABLET & MOBILE ===== */
         @media (max-width: 960px) {
             .topbar {
-                padding: 0 20px;
-                height: 56px;
+                padding: 10px 20px;
+                min-height: 56px;
             }
 
             .band-hero,
@@ -629,14 +661,24 @@
         }
 
         @media (max-width: 540px) {
+            .topbar {
+                padding: 8px 14px;
+            }
+
             .brand {
-                font-size: 12.5px;
-                letter-spacing: 0.22em;
+                font-size: 12px;
+                letter-spacing: 0.2em;
             }
 
             .back-btn {
-                padding: 6px 14px;
+                padding: 6px 13px;
                 font-size: 10px;
+                letter-spacing: 0.14em;
+            }
+
+            .tag-line {
+                font-size: 10.5px;
+                letter-spacing: 0.18em;
             }
 
             .hero-left,
@@ -648,167 +690,44 @@
             .identity-main,
             .identity-aside,
             .band-closing {
-                padding: 24px 16px;
+                padding: 22px 15px;
+            }
+
+            .hero-left p,
+            .dual-panel p,
+            .pillars-banner-head p,
+            .pillar-cell p,
+            .identity-main p,
+            .band-closing p {
+                font-size: 14.5px;
+                line-height: 1.78;
+            }
+
+            .identity-main p:first-of-type::first-letter {
+                font-size: 44px;
+                padding: 4px 10px 0 0;
+            }
+
+            .emblem-box {
+                width: 124px;
+                height: 124px;
+                padding: 12px;
+            }
+
+            .copyright-bar {
+                padding: 16px 14px;
+                font-size: 10px;
+                letter-spacing: 0.13em;
             }
         }
-    </style>
-</head>
-<body>
-    <header class="topbar">
-        <a href="index.html" class="brand">INFOTRINK</a>
-        <a href="pembuka.html" class="back-btn">KEMBALI</a>
-    </header>
 
-    <main>
-        <!-- BAGIAN 1: PEMBUKA FULL-BLEED SPLIT -->
-        <section class="band-hero">
-            <div class="hero-left">
-                <span class="tag-line">Wadah Digital Terpadu</span>
-                <h1>APA ITU INFOTRINK?</h1>
-                <p>
-                    INFOTRINK merupakan sebuah wadah digital terpadu yang dibangun sebagai ruang keberadaan, penghimpunan, pengelolaan, pengembangan, serta penyampaian berbagai hal yang memiliki keterkaitan dengan aktivitas, gagasan, pemikiran, karya, identitas, dan perjalanan dalam satu kesatuan yang saling terhubung.
-                </p>
-                <p>
-                    Keberadaannya tidak hanya dimaksudkan sebagai tempat untuk menampilkan informasi atau menyajikan sejumlah konten, melainkan juga sebagai ruang yang menggambarkan keseluruhan proses, dinamika, serta arah perkembangan yang berlangsung secara utuh dari waktu ke waktu.
-                </p>
-            </div>
-            <div class="hero-right">
-                <div class="hero-frame">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="Meja belajar dengan bola dunia dan buku">
-                </div>
-            </div>
-        </section>
+        /* Penyesuaian khusus layar rotasi / lanskap pendek (HP & tablet) */
+        @media (max-height: 520px) and (orientation: landscape) {
+            .topbar {
+                min-height: 48px;
+                padding: 6px 20px;
+            }
 
-        <!-- BAGIAN 2: PITA PERNYATAAN MELEBAR PENUH -->
-        <section class="band-quote">
-            <div class="quote-header">Prinsip Dasar Ruang Pengetahuan INFOTRINK</div>
-            <blockquote>
-                Hal yang membuat sesuatu menarik untuk ditelusuri bukan banyaknya kata, melainkan ketajaman inti yang mengundang rasa ingin tahu serta keterhubungan makna di balik setiap perjalanan.
-            </blockquote>
-        </section>
-
-        <!-- BAGIAN 3: DUA KOLOM BERTINGKAT PENUH LEBAR -->
-        <section class="band-dual">
-            <article class="dual-panel">
-                <div class="panel-meta">
-                    <span class="panel-num">BAGIAN 01</span>
-                    <span class="panel-sub">Landasan Pembentukan</span>
-                </div>
-                <h2>Menjawab Keterpisahan Ruang Digital</h2>
-                <p>
-                    Perkembangan zaman menghadirkan semakin banyak sarana digital untuk menyampaikan informasi, mengembangkan gagasan, dan mendokumentasikan aktivitas. Namun, banyaknya ruang yang terpisah sering kali membuat sebuah perjalanan dan identitas menjadi kurang terhubung.
-                </p>
-                <p>
-                    INFOTRINK hadir untuk menghimpun berbagai keberadaan dan aktivitas tersebut dalam satu lingkungan yang terarah dan saling melengkapi, tanpa menghilangkan karakter maupun fungsi asli dari masing-masing bagian di dalamnya.
-                </p>
-            </article>
-
-            <article class="dual-panel">
-                <div class="panel-meta">
-                    <span class="panel-num">BAGIAN 02</span>
-                    <span class="panel-sub">Pandangan Proses</span>
-                </div>
-                <h2>Menghargai Proses, Bukan Hanya Hasil Akhir</h2>
-                <p>
-                    Suatu keberadaan tidak hanya dapat dilihat dari apa yang telah terbentuk pada saat ini, tetapi juga perlu dipahami melalui keseluruhan proses yang melatarbelakanginya. Setiap karya memiliki proses penciptaan, dan setiap perkembangan memiliki tahapan yang membentuk keadaannya sekarang.
-                </p>
-                <p>
-                    Oleh karena itu, INFOTRINK memberikan ruang bagi sesuatu yang sedang dirintis, direncanakan, dibangun, maupun yang telah mencapai hasil, sehingga pengunjung dapat memahami apa yang telah ada sekaligus apa yang sedang diupayakan untuk masa mendatang.
-                </p>
-            </article>
-        </section>
-
-        <!-- BAGIAN 4: INTI POKOK PINTU MASUK -->
-        <section class="band-pillars">
-            <div class="pillars-banner-head">
-                <span class="tag-line">Inti Pintu Masuk</span>
-                <h2>Pokok Inti Ruang Awal INFOTRINK</h2>
-                <p>
-                    Halaman awalan ini menajamkan garis besar keberadaan INFOTRINK sebagai satu kesatuan yang menyatukan gagasan, proses, aktivitas, identitas, dan perkembangan agar saling berkaitan sebelum masuk ke ruang inti.
-                </p>
-            </div>
-
-            <div class="pillars-full-grid">
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Satu Kesatuan Ruang</h3>
-                        <span class="pillar-tag">INTI 01</span>
-                    </div>
-                    <p>
-                        Berbagai keberadaan, pemikiran, karya, dan aktivitas yang sebelumnya berada di tempat terpisah dipertemukan dalam satu titik akses yang saling melengkapi tanpa kehilangan karakter maupun fungsi masing-masing.
-                    </p>
-                </article>
-
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Jejak Proses &amp; Perjalanan</h3>
-                        <span class="pillar-tag">INTI 02</span>
-                    </div>
-                    <p>
-                        Setiap tahapan—mulai dari awal gagasan muncul, proses perintisan dan penyempurnaan, hingga kondisi yang terbentuk—ditempatkan sebagai bagian utuh dari perjalanan yang terus berlangsung.
-                    </p>
-                </article>
-
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Keteraturan &amp; Keterkaitan</h3>
-                        <span class="pillar-tag">INTI 03</span>
-                    </div>
-                    <p>
-                        Setiap bagian disusun dengan konteks dan alur yang jelas agar informasi, identitas, dan perkembangan tidak berdiri sebagai potongan lepas, melainkan saling terhubung dalam satu gambaran utuh.
-                    </p>
-                </article>
-
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Gerbang Menuju Ruang Inti</h3>
-                        <span class="pillar-tag">INTI 04</span>
-                    </div>
-                    <p>
-                        Sebagai halaman awalan, bagian ini menghadirkan ketajaman pokok persoalan yang mengundang rasa ingin tahu dan membuka alur penelusuran menuju pembahasan inti INFOTRINK yang lebih mendalam.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- BAGIAN 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS -->
-        <section class="band-identity">
-            <div class="identity-main">
-                <span class="tag-line">Kesinambungan &amp; Ruang Gagasan</span>
-                <h2>Wadah Terbuka bagi Pemikiran dan Perkembangan Jangka Panjang</h2>
-                <p>
-                    Inti dari INFOTRINK terletak pada ketepatan menata pokok persoalan agar mudah ditangkap sekaligus menggoda untuk digali lebih dalam. Gagasan merupakan awal dari berbagai bentuk pembangunan; melalui ruang yang terorganisasi, pemikiran yang masih dalam tahap perumusan maupun pengkajian tetap memiliki jejak yang dapat dipahami dan dikembangkan.
-                </p>
-                <p>
-                    Dalam jangka panjang, INFOTRINK diarahkan menjadi ruang digital yang memiliki kesinambungan antara masa awal pembentukan, proses yang sedang berjalan, kondisi saat ini, hingga berbagai rencana yang akan diwujudkan. Dengan identitas yang kuat dan pengelolaan yang konsisten, setiap bagian di dalamnya saling memberi kontribusi terhadap gambaran keseluruhan yang utuh.
-                </p>
-            </div>
-
-            <aside class="identity-aside">
-                <div class="emblem-box">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
-                </div>
-                <div class="aside-label">IDENTITAS INFOTRINK</div>
-                <ul class="aside-pills">
-                    <li>Gagasan Terhubung</li>
-                    <li>Dokumentasi Proses</li>
-                    <li>Arah Penelusuran</li>
-                    <li>Kualitas Berkelanjutan</li>
-                </ul>
-            </aside>
-        </section>
-
-        <!-- BAGIAN 6: PENUTUP MELEBAR PENUH -->
-        <section class="band-closing">
-            <div class="closing-tag">Kesimpulan Kesatuan</div>
-            <p>
-                Pada akhirnya, INFOTRINK bukan sekadar website yang menampilkan informasi, melainkan cerminan upaya membangun lingkungan digital yang teratur, terbuka terhadap perkembangan, dan menyatukan setiap proses menjadi bagian dari satu perjalanan besar yang saling berkaitan.
-            </p>
-        </section>
-    </main>
-
-    <footer class="copyright-bar">
-        © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
-    </footer>
-</body>
-</html>
+            .hero-left,
+            .hero-right,
+            .band-quote
