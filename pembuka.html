@@ -451,3 +451,74 @@
             </span>
             <span class="ticker-separator"></span>
             <span class="ticker-item">
+                <span class="ticker-text">
+                    <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
+                </span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 3 Kotak: Kiri, Tengah, Kanan -->
+    <main class="boxes-container">
+        <div class="boxes-section">
+            <!-- Kotak Kiri -->
+            <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
+                <div class="box-media">
+                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK">
+                </div>
+                <div class="box-footer">
+                    <div class="box-title">PENGETAHUAN INFOTRINK</div>
+                    <div class="box-action">Klik masuk isinya</div>
+                </div>
+            </div>
+
+            <!-- Kotak Tengah -->
+            <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
+                <div class="box-media">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" onerror="this.style.display='none'">
+                </div>
+                <div class="box-footer">
+                    <div class="box-title">STRUKTUR INTI</div>
+                    <div class="box-action">Klik masuk isinya</div>
+                </div>
+            </div>
+
+            <!-- Kotak Kanan -->
+            <div class="box-card" onclick="bukaIsi('kontak.html')">
+                <div class="box-media">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" onerror="this.style.display='none'">
+                </div>
+                <div class="box-footer">
+                    <div class="box-title">KONTAK & KONFIRMASI</div>
+                    <div class="box-action">Klik masuk isinya</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaIsi(halaman) {
+            window.location.href = halaman;
+        }
+
+        function sesuaikanDurasiTicker() {
+            const wrapper = document.getElementById('tickerWrapper');
+            const track = document.getElementById('tickerTrack');
+            if (!wrapper || !track) return;
+
+            const lebarLayar = wrapper.getBoundingClientRect().width;
+            const lebarTeks = track.getBoundingClientRect().width;
+            const totalJarak = lebarLayar + lebarTeks;
+            const kecepatanPxPerDetik = 70;
+            const durasiDetik = totalJarak / kecepatanPxPerDetik;
+
+            track.style.setProperty('--ticker-start', lebarLayar + 'px');
+            track.style.setProperty('--ticker-width', lebarTeks + 'px');
+            track.style.setProperty('--ticker-duration', durasiDetik + 's');
+        }
+
+        window.addEventListener('load', sesuaikanDurasiTicker);
+        window.addEventListener('resize', sesuaikanDurasiTicker);
+    </script>
+</body>
+</html>
