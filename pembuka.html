@@ -179,6 +179,21 @@
             object-position: center;
         }
 
+        /* Ukuran pas gambar di kotak tengah (tidak kebesaran & tidak kekecilan) */
+        .boxes-section .box-card:nth-child(2) .box-media {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .boxes-section .box-card:nth-child(2) .box-media img {
+            width: auto;
+            height: auto;
+            max-width: 78%;
+            max-height: 78%;
+            object-fit: contain;
+        }
+
         .box-footer {
             flex-shrink: 0;
             background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
@@ -239,7 +254,6 @@
                 align-items: center;
             }
 
-            /* Tinggi kotak disetel pas agar gambar tidak kekecilan & tidak kepotong */
             .boxes-section {
                 width: 100%;
                 max-width: 1280px;
@@ -261,7 +275,6 @@
                 padding: 0;
             }
 
-            /* Kotak Kiri & Kanan: gambar memenuhi bingkai dengan proporsi pas */
             .box-media img {
                 width: 100%;
                 height: 100%;
@@ -269,12 +282,15 @@
                 object-position: center;
             }
 
-            /* Kotak Tengah (Logo): tetap utuh & pas di tengah */
             .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 10px;
+                padding: 12px;
             }
 
             .boxes-section .box-card:nth-child(2) .box-media img {
+                width: auto;
+                height: auto;
+                max-width: 78%;
+                max-height: 78%;
                 object-fit: contain;
             }
 
@@ -353,6 +369,10 @@
             }
 
             .boxes-section .box-card:nth-child(2) .box-media img {
+                width: auto;
+                height: auto;
+                max-width: 76%;
+                max-height: 76%;
                 object-fit: contain;
             }
 
@@ -431,6 +451,10 @@
             }
 
             .boxes-section .box-card:nth-child(2) .box-media img {
+                width: auto;
+                height: auto;
+                max-width: 76%;
+                max-height: 76%;
                 object-fit: contain;
             }
         }
