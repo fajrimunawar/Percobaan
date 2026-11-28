@@ -72,15 +72,6 @@
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-        }
-
-        .brand::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            background: var(--gold);
-            transform: rotate(45deg);
         }
 
         .back-btn {
@@ -179,8 +170,7 @@
 
         .hero-frame {
             width: 100%;
-            height: 100%;
-            min-height: 330px;
+            height: auto;
             background: var(--navy-main);
             border: 2px solid var(--gold);
             padding: 12px;
@@ -192,9 +182,8 @@
 
         .hero-frame img {
             width: 100%;
-            height: 100%;
-            max-height: 380px;
-            object-fit: cover;
+            height: auto;
+            object-fit: contain;
             display: block;
         }
 
@@ -489,6 +478,9 @@
             padding: 16px;
             position: relative;
             box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .emblem-box::before {
@@ -496,12 +488,14 @@
             position: absolute;
             inset: 5px;
             border: 1px solid rgba(15, 41, 66, 0.25);
+            pointer-events: none;
         }
 
         .emblem-box img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .aside-label {
@@ -724,7 +718,7 @@
             </article>
         </section>
 
-        <!-- BAGIAN 4: INTI POKOK PINTU MASUK (DIGANTI DARI PILAR) -->
+        <!-- BAGIAN 4: INTI POKOK PINTU MASUK -->
         <section class="band-pillars">
             <div class="pillars-banner-head">
                 <span class="tag-line">Inti Pintu Masuk</span>
