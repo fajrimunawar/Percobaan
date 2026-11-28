@@ -20,9 +20,9 @@
         }
 
         html, body {
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
             background-color: #eef3fa;
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
@@ -31,18 +31,18 @@
 
         /* 1. Banner Gambar Atas */
         .top-banner-bg {
-            width: 100vw;
-            height: 265px;
+            width: 100%;
+            height: clamp(160px, 27vh, 265px);
             flex-shrink: 0;
             background-image: url('file_0000000005b0821198b8019f43a73116.webp');
-            background-size: 100% 100%;
-            background-position: top center;
+            background-size: cover;
+            background-position: center;
             background-repeat: no-repeat;
         }
 
         /* 2. Kalimat Berjalan */
         .ticker-wrapper {
-            width: 100vw;
+            width: 100%;
             height: 44px;
             flex-shrink: 0;
             background: linear-gradient(90deg, #05132e 0%, #0a285f 30%, #0e3b8c 50%, #0a285f 70%, #05132e 100%);
@@ -97,7 +97,7 @@
 
         .ticker-text {
             color: #f8fafc;
-            font-size: 14.5px;
+            font-size: clamp(12.5px, 1.1vw, 14.5px);
             font-weight: 500;
             letter-spacing: 0.4px;
         }
@@ -125,25 +125,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 20px;
-            min-height: 0;
+            padding: clamp(14px, 2.5vh, 24px) clamp(14px, 2.5vw, 28px);
         }
 
         .boxes-section {
             width: 100%;
             max-width: 1380px;
-            height: 100%;
-            max-height: 270px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+            gap: clamp(12px, 1.8vw, 22px);
             align-items: stretch;
         }
 
         .box-card {
             width: 100%;
-            height: 100%;
-            min-height: 0;
+            min-width: 0;
             background: #ffffff;
             border-radius: 12px;
             border: 1.5px solid #cbd5e1;
@@ -164,9 +160,8 @@
 
         /* Wadah Gambar di Dalam Kotak */
         .box-media {
-            flex: 1;
             width: 100%;
-            min-height: 0;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
             position: relative;
             background: linear-gradient(135deg, #07193a 0%, #0e3b8c 60%, #1d5bc2 100%);
@@ -176,7 +171,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
         }
 
@@ -185,22 +180,22 @@
             flex-shrink: 0;
             background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
             border-top: 2px solid #38bdf8;
-            padding: 12px 14px;
+            padding: clamp(9px, 1.2vh, 13px) 12px;
             text-align: center;
         }
 
         .box-title {
             color: #ffffff;
-            font-size: 16px;
+            font-size: clamp(12.5px, 1.25vw, 16px);
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             margin-bottom: 3px;
         }
 
         .box-action {
             color: #7dd3fc;
-            font-size: 13px;
+            font-size: clamp(11px, 1vw, 13px);
             font-weight: 600;
             letter-spacing: 0.4px;
             transition: color 0.2s ease;
@@ -210,225 +205,11 @@
             color: #fde047;
         }
 
-        /* ============================================================
-           RESPONSIVE — TABLET & HP
-           (Tampilan laptop/PC di atas TIDAK diubah, tetap utuh.
-            Bagian ini hanya aktif di layar kecil.)
-           ============================================================ */
-
-        /* ---- TABLET (<= 1024px) ---- */
-        @media screen and (max-width: 1024px) {
-            html, body {
-                width: 100%;
-                height: auto;
-                min-height: 100vh;
-                overflow-y: auto;
-                overflow-x: hidden;
-            }
-
-            .top-banner-bg {
-                width: 100%;
-                height: 200px;
-                background-size: cover;
-                background-position: center center;
-            }
-
-            .ticker-wrapper {
-                width: 100%;
-                height: 40px;
-                line-height: 36px;
-            }
-
-            .ticker-text {
-                font-size: 13px;
-                letter-spacing: 0.3px;
-            }
-
-            .ticker-separator {
-                width: 80px;
-            }
-
-            .boxes-container {
-                flex: none;
-                padding: 14px 16px;
-                align-items: stretch;
-            }
-
-            .boxes-section {
-                height: auto;
-                max-height: none;
-                gap: 16px;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            .box-card {
-                height: auto;
-                min-height: 180px;
-            }
-
-            .box-title {
-                font-size: 14px;
-                letter-spacing: 0.5px;
-            }
-
-            .box-action {
-                font-size: 12px;
-            }
-
-            .box-footer {
-                padding: 10px 10px;
-            }
-        }
-
-        /* ---- TABLET KECIL / HP LANDSCAPE (<= 768px) ---- */
-        @media screen and (max-width: 768px) {
-            .top-banner-bg {
-                height: 170px;
-            }
-
-            .ticker-wrapper {
-                height: 38px;
-                line-height: 34px;
-            }
-
-            .ticker-text {
-                font-size: 12.5px;
-            }
-
-            .ticker-separator {
-                width: 60px;
-            }
-
-            .boxes-container {
-                padding: 12px 14px;
-            }
-
+        /* Penyesuaian khusus layar sempit (HP / tablet portrait kecil) */
+        @media (max-width: 640px) {
             .boxes-section {
                 grid-template-columns: 1fr;
-                gap: 14px;
-                max-width: 480px;
-            }
-
-            .box-card {
-                flex-direction: row;
-                min-height: 110px;
-            }
-
-            .box-media {
-                flex: 0 0 38%;
-                max-width: 38%;
-            }
-
-            .box-footer {
-                flex: 1;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                border-top: none;
-                border-left: 2px solid #38bdf8;
-                padding: 10px 12px;
-                text-align: left;
-            }
-
-            .box-title {
-                font-size: 14px;
-                margin-bottom: 4px;
-            }
-
-            .box-action {
-                font-size: 12px;
-            }
-
-            .box-card:hover {
-                transform: translateY(-2px);
-            }
-        }
-
-        /* ---- HP / SMARTPHONE (<= 480px) ---- */
-        @media screen and (max-width: 480px) {
-            .top-banner-bg {
-                height: 140px;
-            }
-
-            .ticker-wrapper {
-                height: 36px;
-                line-height: 32px;
-            }
-
-            .ticker-text {
-                font-size: 11.5px;
-                letter-spacing: 0.2px;
-            }
-
-            .ticker-brand {
-                letter-spacing: 0.5px;
-            }
-
-            .ticker-separator {
-                width: 50px;
-            }
-
-            .boxes-container {
-                padding: 10px 12px;
-            }
-
-            .boxes-section {
-                gap: 12px;
-                max-width: 100%;
-            }
-
-            .box-card {
-                flex-direction: column;
-                min-height: 0;
-            }
-
-            .box-media {
-                flex: 0 0 130px;
-                max-width: 100%;
-                height: 130px;
-            }
-
-            .box-footer {
-                flex: none;
-                border-top: 2px solid #38bdf8;
-                border-left: none;
-                padding: 10px 10px;
-                text-align: center;
-            }
-
-            .box-title {
-                font-size: 13.5px;
-                letter-spacing: 0.4px;
-                margin-bottom: 3px;
-            }
-
-            .box-action {
-                font-size: 11.5px;
-            }
-        }
-
-        /* ---- HP SANGAT KECIL (<= 360px) ---- */
-        @media screen and (max-width: 360px) {
-            .top-banner-bg {
-                height: 120px;
-            }
-
-            .ticker-wrapper {
-                height: 34px;
-                line-height: 30px;
-            }
-
-            .ticker-text {
-                font-size: 11px;
-            }
-
-            .box-media {
-                flex: 0 0 110px;
-                height: 110px;
-            }
-
-            .box-title {
-                font-size: 12.5px;
+                max-width: 460px;
             }
         }
     </style>
