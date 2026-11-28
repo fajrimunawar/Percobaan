@@ -1,329 +1,393 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infotrink Informasi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infotrink Informasi</title>
+  <link rel="icon" type="image/png" href="logo-infotrink.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <!-- Codingan Favicon Logo INFOTRINK -->
-    <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
-    <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
-    <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
+    html, body {
+      width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7fb;
+      color: #0b2239;
+    }
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    /* =========================================================
+       1. LAPTOP / PC (>= 1200px) - SATU LAYAR TANPA SCROLL
+       ========================================================= */
+    @media screen and (min-width: 1200px) {
+      html, body {
+        height: 100vh;
+        overflow: hidden;
+      }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
 
-        html, body {
-            width: 100%;
-            height: 100dvh;
-            overflow: hidden;
-            background-color: #eef3fa;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            display: flex;
-            flex-direction: column;
-        }
+      .header-wrapper {
+        width: 100%;
+        flex-shrink: 0;
+      }
 
-        /* 1. Banner Gambar Atas */
-        .top-banner-bg {
-            width: 100%;
-            height: clamp(110px, 26vh, 265px);
-            flex-shrink: 0;
-            background-image: url('file_0000000005b0821198b8019f43a73116.webp');
-            background-size: 100% 100%;
-            background-position: top center;
-            background-repeat: no-repeat;
-        }
+      .banner-box {
+        width: 100%;
+        overflow: hidden;
+      }
 
-        /* 2. Kalimat Berjalan */
-        .ticker-wrapper {
-            width: 100%;
-            height: clamp(34px, 5.5vh, 44px);
-            flex-shrink: 0;
-            background: linear-gradient(90deg, #05132e 0%, #0a285f 30%, #0e3b8c 50%, #0a285f 70%, #05132e 100%);
-            border-top: 2px solid #38bdf8;
-            border-bottom: 2px solid #0284c7;
-            box-shadow: 0 4px 14px rgba(5, 19, 46, 0.22);
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+      .banner-box img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
 
-        .ticker-wrapper::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-            z-index: 2;
-        }
+      .ticker-bar {
+        width: 100%;
+        background-color: #07213e;
+        color: #ffffff;
+        padding: 8px 24px;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
 
-        .ticker-wrapper::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, #05132e 0%, transparent 2.5%, transparent 97.5%, #05132e 100%);
-            pointer-events: none;
-            z-index: 2;
-        }
+      .ticker-text {
+        display: inline-block;
+        padding-left: 100%;
+        animation: jalanTeks 26s linear infinite;
+      }
 
-        .ticker-track {
-            display: inline-flex;
-            align-items: center;
-            width: max-content;
-            white-space: nowrap;
-            will-change: transform;
-            transform: translate3d(var(--ticker-start, 100vw), 0, 0);
-            animation: jalanDariPojokKanan var(--ticker-duration, 55s) linear infinite;
-        }
+      .ticker-text strong {
+        color: #5bb2ff;
+      }
 
-        .ticker-item {
-            display: inline-block;
-            flex-shrink: 0;
-        }
+      .main-container {
+        flex: 1;
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+      }
 
-        .ticker-separator {
-            display: inline-block;
-            width: clamp(60px, 8vw, 120px);
-            flex-shrink: 0;
-        }
+      .cards-grid {
+        width: 100%;
+        height: 100%;
+        max-height: 360px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
 
-        .ticker-text {
-            color: #f8fafc;
-            font-size: clamp(11.5px, 1.8vh, 14.5px);
-            font-weight: 500;
-            letter-spacing: 0.4px;
-        }
+      .menu-card {
+        background-color: #07213e;
+        border-radius: 10px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 0 8px 18px rgba(7, 33, 62, 0.14);
+        transition: transform 0.2s ease;
+      }
 
-        .ticker-brand {
-            color: #38bdf8;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            margin-right: 6px;
-        }
+      .menu-card:hover {
+        transform: translateY(-4px);
+      }
 
-        @keyframes jalanDariPojokKanan {
-            0% {
-                transform: translate3d(var(--ticker-start, 100vw), 0, 0);
-            }
-            100% {
-                transform: translate3d(calc(-1 * var(--ticker-width, 100%)), 0, 0);
-            }
-        }
+      .card-thumb {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        overflow: hidden;
+        background-color: #e9eff6;
+        border-bottom: 3px solid #1673c8;
+      }
 
-        /* 3. Area 3 Kotak (Kiri, Tengah, Kanan) */
-        .boxes-container {
-            flex: 1;
-            width: 100%;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: clamp(6px, 1.5vh, 14px) clamp(10px, 1.5vw, 20px);
-        }
+      .card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
 
-        .boxes-section {
-            width: 100%;
-            max-width: 1380px;
-            height: 100%;
-            max-height: 36vh;
-            min-height: 0;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(8px, 1.4vw, 20px);
-            align-items: stretch;
-        }
+      .card-label {
+        flex-shrink: 0;
+        padding: 14px 12px;
+        text-align: center;
+        background-color: #07213e;
+      }
 
-        .box-card {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1.5px solid #cbd5e1;
-            box-shadow: 0 8px 20px rgba(6, 24, 56, 0.12);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            cursor: pointer;
-            text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
+      .card-label h2 {
+        font-size: 15.5px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
 
-        .box-card:hover {
-            transform: translateY(-3px);
-            border-color: #0e3b8c;
-            box-shadow: 0 14px 28px rgba(6, 24, 56, 0.22);
-        }
+      .card-label span {
+        font-size: 12px;
+        font-style: italic;
+        color: #cfe4fa;
+      }
+    }
 
-        /* Wadah Gambar di Dalam Kotak */
-        .box-media {
-            flex: 1;
-            width: 100%;
-            min-height: 0;
-            overflow: hidden;
-            position: relative;
-            background: linear-gradient(135deg, #07193a 0%, #0e3b8c 60%, #1d5bc2 100%);
-        }
+    /* =========================================================
+       2. TABLET (768px - 1199px)
+       Banner tidak terpotong & kotak melebar ke sisi kiri-kanan
+       ========================================================= */
+    @media screen and (min-width: 768px) and (max-width: 1199px) {
+      .banner-box {
+        width: 100%;
+        overflow: hidden;
+      }
 
-        .box-media img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            object-position: center;
-        }
+      .banner-box img {
+        width: 100%;
+        height: auto;
+        max-height: 235px;
+        object-fit: contain;
+        background-color: #ffffff;
+        display: block;
+      }
 
-        /* Bagian Bawah Kotak: Judul & Kalimat Klik Masuk Isinya */
-        .box-footer {
-            flex-shrink: 0;
-            background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
-            border-top: 2px solid #38bdf8;
-            padding: clamp(6px, 1vh, 12px) clamp(6px, 1vw, 14px);
-            text-align: center;
-        }
+      .ticker-bar {
+        width: 100%;
+        background-color: #07213e;
+        color: #ffffff;
+        padding: 8px 16px;
+        font-size: 12.5px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
 
-        .box-title {
-            color: #ffffff;
-            font-size: clamp(10.5px, 1.8vh, 16px);
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 2px;
-            line-height: 1.2;
-        }
+      .ticker-text {
+        display: inline-block;
+        padding-left: 100%;
+        animation: jalanTeks 26s linear infinite;
+      }
 
-        .box-action {
-            color: #7dd3fc;
-            font-size: clamp(9.5px, 1.45vh, 13px);
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            transition: color 0.2s ease;
-            line-height: 1.2;
-        }
+      .ticker-text strong {
+        color: #5bb2ff;
+      }
 
-        .box-card:hover .box-action {
-            color: #fde047;
-        }
+      .main-container {
+        width: 100%;
+        padding: 24px 16px 28px;
+      }
 
-        /* Penyesuaian Layar Sempit / HP agar tetap 1 layar tanpa scroll */
-        @media (max-width: 600px) {
-            .top-banner-bg {
-                height: clamp(88px, 18vh, 130px);
-            }
+      .cards-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
 
-            .boxes-section {
-                max-height: none;
-                height: 100%;
-                grid-template-columns: 1fr;
-                grid-template-rows: repeat(3, minmax(0, 1fr));
-                gap: 8px;
-            }
+      .menu-card {
+        background-color: #07213e;
+        border-radius: 8px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 6px 14px rgba(7, 33, 62, 0.14);
+      }
 
-            .box-footer {
-                padding: 5px 8px;
-            }
+      .card-thumb {
+        width: 100%;
+        height: 165px;
+        overflow: hidden;
+        background-color: #e9eff6;
+        border-bottom: 3px solid #1673c8;
+      }
 
-            .box-title {
-                font-size: 12px;
-            }
+      .card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
 
-            .box-action {
-                font-size: 10.5px;
-            }
-        }
-    </style>
+      .card-label {
+        padding: 12px 8px;
+        text-align: center;
+      }
+
+      .card-label h2 {
+        font-size: 13.5px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .card-label span {
+        font-size: 11.5px;
+        font-style: italic;
+        color: #cfe4fa;
+      }
+    }
+
+    /* =========================================================
+       3. HP / MOBILE (<= 767px)
+       Ukuran proporsional, tidak kebesaran atau kekecilan
+       ========================================================= */
+    @media screen and (max-width: 767px) {
+      .banner-box {
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .banner-box img {
+        width: 100%;
+        height: auto;
+        max-height: 170px;
+        object-fit: contain;
+        background-color: #ffffff;
+        display: block;
+      }
+
+      .ticker-bar {
+        width: 100%;
+        background-color: #07213e;
+        color: #ffffff;
+        padding: 7px 12px;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .ticker-text {
+        display: inline-block;
+        padding-left: 100%;
+        animation: jalanTeks 26s linear infinite;
+      }
+
+      .ticker-text strong {
+        color: #5bb2ff;
+      }
+
+      .main-container {
+        width: 100%;
+        padding: 18px 14px 24px;
+      }
+
+      .cards-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .menu-card {
+        background-color: #07213e;
+        border-radius: 8px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 5px 12px rgba(7, 33, 62, 0.14);
+      }
+
+      .card-thumb {
+        width: 100%;
+        height: 155px;
+        overflow: hidden;
+        background-color: #e9eff6;
+        border-bottom: 3px solid #1673c8;
+      }
+
+      .card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-label {
+        padding: 12px 10px;
+        text-align: center;
+      }
+
+      .card-label h2 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .card-label span {
+        font-size: 11.5px;
+        font-style: italic;
+        color: #cfe4fa;
+      }
+    }
+
+    @keyframes jalanTeks {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
 </head>
 <body>
-    <!-- Banner Gambar Atas -->
-    <div class="top-banner-bg"></div>
 
-    <!-- Kalimat Berjalan -->
-    <div class="ticker-wrapper" id="tickerWrapper">
-        <div class="ticker-track" id="tickerTrack">
-            <span class="ticker-item">
-                <span class="ticker-text">
-                    <span class="ticker-brand">INFOTRINK :</span> Perkembangan seluruh aktivitas dan pemikiran yang disatukan dalam satu lingkungan terstruktur agar setiap proses yang berlangsung dari waktu ke waktu tetap memiliki arah yang jelas dan terus bertumbuh tanpa kehilangan identitas maupun tujuan utamanya.
-                </span>
-            </span>
-            <span class="ticker-separator"></span>
-            <span class="ticker-item">
-                <span class="ticker-text">
-                    <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
-                </span>
-            </span>
-        </div>
+  <header class="header-wrapper">
+    <div class="banner-box">
+      <img src="banner-infotrink.png" alt="INFOTRINK - Digital Information & Knowledge Media" />
     </div>
+    <div class="ticker-bar">
+      <div class="ticker-text">
+        <strong>INFOTRINK :</strong> Perkembangan seluruh aktivitas dan pemikiran yang disatukan dalam satu lingkungan terstruktur agar setiap proses yang berlangsung dari waktu ke waktu tetap terarah dan mudah ditelusuri.
+      </div>
+    </div>
+  </header>
 
-    <!-- 3 Kotak: Kiri, Tengah, Kanan -->
-    <main class="boxes-container">
-        <div class="boxes-section">
-            <!-- Kotak Kiri -->
-            <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
-                <div class="box-media">
-                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">PENGETAHUAN INFOTRINK</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
-
-            <!-- Kotak Tengah -->
-            <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
-                <div class="box-media">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="STRUKTUR INTI" onerror="this.style.display='none'">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">STRUKTUR INTI</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
-
-            <!-- Kotak Kanan -->
-            <div class="box-card" onclick="bukaIsi('kontak.html')">
-                <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" onerror="this.style.display='none'">
-                </div>
-                <div class="box-footer">
-                    <div class="box-title">KONTAK & KONFIRMASI</div>
-                    <div class="box-action">Klik masuk isinya</div>
-                </div>
-            </div>
+  <main class="main-container">
+    <div class="cards-grid">
+      <a href="pengetahuan.html" class="menu-card">
+        <div class="card-thumb">
+          <img src="pengetahuan.jpg" alt="Pengetahuan Infotrink" />
         </div>
-    </main>
+        <div class="card-label">
+          <h2>PENGETAHUAN INFOTRINK</h2>
+          <span>Klik masuk isinya</span>
+        </div>
+      </a>
 
-    <script>
-        function bukaIsi(halaman) {
-            window.location.href = halaman;
-        }
+      <a href="struktur-inti.html" class="menu-card">
+        <div class="card-thumb">
+          <img src="struktur-inti.jpg" alt="Struktur Inti" />
+        </div>
+        <div class="card-label">
+          <h2>STRUKTUR INTI</h2>
+          <span>Klik masuk isinya</span>
+        </div>
+      </a>
 
-        function sesuaikanDurasiTicker() {
-            const wrapper = document.getElementById('tickerWrapper');
-            const track = document.getElementById('tickerTrack');
-            if (!wrapper || !track) return;
+      <a href="kontak.html" class="menu-card">
+        <div class="card-thumb">
+          <img src="kontak.jpg" alt="Kontak & Konfirmasi" />
+        </div>
+        <div class="card-label">
+          <h2>KONTAK &amp; KONFIRMASI</h2>
+          <span>Klik masuk isinya</span>
+        </div>
+      </a>
+    </div>
+  </main>
 
-            const lebarLayar = wrapper.getBoundingClientRect().width;
-            const lebarTeks = track.getBoundingClientRect().width;
-            const totalJarak = lebarLayar + lebarTeks;
-            const kecepatanPxPerDetik = 70;
-            const durasiDetik = totalJarak / kecepatanPxPerDetik;
-
-            track.style.setProperty('--ticker-start', lebarLayar + 'px');
-            track.style.setProperty('--ticker-width', lebarTeks + 'px');
-            track.style.setProperty('--ticker-duration', durasiDetik + 's');
-        }
-
-        window.addEventListener('load', sesuaikanDurasiTicker);
-        window.addEventListener('resize', sesuaikanDurasiTicker);
-    </script>
 </body>
 </html>
