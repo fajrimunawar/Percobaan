@@ -31,7 +31,7 @@
             color: #081C33;
         }
 
-        /* ===== BARIS NAVIGASI ATAS ===== */
+        /* ===== BARIS NAVIGASI ATAS (DESKTOP) ===== */
         .topbar {
             width: 100%;
             height: 62px;
@@ -75,7 +75,7 @@
             box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
         }
 
-        /* ===== 1. BAGIAN UTAMA: KIRI JUDUL + PARAGRAF, KANAN FOTO ===== */
+        /* ===== 1. BAGIAN UTAMA: KIRI JUDUL + PARAGRAF, KANAN FOTO (DESKTOP) ===== */
         .hero-row {
             width: 100%;
             display: grid;
@@ -156,7 +156,7 @@
             object-position: center;
         }
 
-        /* ===== 2. PITA PERNYATAAN SINGKAT ===== */
+        /* ===== 2. PITA PERNYATAAN SINGKAT (DESKTOP) ===== */
         .statement-band {
             width: 100%;
             padding: 38px 36px 42px;
@@ -203,7 +203,7 @@
             vertical-align: -0.12em;
         }
 
-        /* ===== 3. BAGIAN BAWAH: KIRI PARAGRAF INTI, KANAN EMBLEM ===== */
+        /* ===== 3. BAGIAN BAWAH: KIRI PARAGRAF INTI, KANAN EMBLEM (DESKTOP) ===== */
         .bottom-row {
             width: 100%;
             display: grid;
@@ -312,7 +312,7 @@
             flex-shrink: 0;
         }
 
-        /* ===== FOOTER HAK CIPTA ===== */
+        /* ===== FOOTER HAK CIPTA (DESKTOP) ===== */
         .copyright-bar {
             width: 100%;
             padding: 18px 32px;
@@ -326,282 +326,268 @@
             text-align: center;
         }
 
-        /* ===== PENYESUAIAN KHUSUS HP, TABLET & MODE ROTASI (TANPA SCROLL ATAS-BAWAH) ===== */
+        /* ===================================================================
+           HP & TABLET (POTRET & ROTASI LANSKAP): PAS 1 LAYAR, TANPA SCROLL,
+           TANPA RUANG KOSONG DI BAWAH HAK CIPTA
+           =================================================================== */
         @media (max-width: 1024px) {
             html, body {
+                width: 100%;
                 height: 100dvh;
                 min-height: 100dvh;
+                max-height: 100dvh;
                 overflow: hidden;
             }
 
             body {
                 display: flex;
                 flex-direction: column;
+                justify-content: space-between;
             }
 
             .topbar {
-                height: 44px;
-                min-height: 44px;
-                padding: 0 16px;
-                position: relative;
+                height: 40px;
+                min-height: 40px;
+                padding: 0 14px;
+                position: static;
                 flex-shrink: 0;
+                box-shadow: none;
             }
 
             .brand {
-                font-size: 12px;
-                letter-spacing: 0.22em;
+                font-size: 11.5px;
+                letter-spacing: 0.2em;
             }
 
             .back-btn {
-                font-size: 10px;
-                padding: 5px 14px;
-                letter-spacing: 0.14em;
+                font-size: 9.5px;
+                padding: 4px 12px;
+                letter-spacing: 0.12em;
             }
 
             main {
                 flex: 1 1 auto;
                 min-height: 0;
+                width: 100%;
                 display: flex;
                 flex-direction: column;
+                justify-content: space-between;
                 overflow: hidden;
             }
 
-            .hero-row,
-            .bottom-row {
-                grid-template-columns: 1fr;
-                min-height: 0;
-            }
-
             .hero-row {
-                flex: 1 1 auto;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-evenly;
+                flex: 1.15 1 0;
+                min-height: 0;
+                display: grid;
+                grid-template-columns: 1.25fr 0.75fr;
+                align-items: center;
+                border-bottom: 1px solid #C9A227;
             }
 
             .hero-copy {
-                border-right: none;
-                border-bottom: none;
-                padding: 10px 16px;
-                gap: 6px;
-                flex-shrink: 1;
+                height: 100%;
                 min-height: 0;
+                padding: 8px 12px;
+                gap: 4px;
+                border-right: 1px solid #C9A227;
+                justify-content: center;
+                overflow: hidden;
             }
 
             .hero-copy::before {
-                top: 10px;
-                bottom: 10px;
+                top: 8px;
+                bottom: 8px;
                 width: 3px;
             }
 
             .hero-copy h1 {
-                font-size: clamp(20px, 3.6vw, 30px);
-                line-height: 1.05;
+                font-size: clamp(16px, 2.7vw, 24px);
+                line-height: 1.02;
+                flex-shrink: 0;
             }
 
             .hero-copy h1::after {
-                width: 64px;
+                width: 48px;
                 height: 2px;
-                margin-top: 6px;
+                margin-top: 4px;
             }
 
             .hero-copy p {
-                font-size: clamp(10.5px, 1.55vw, 12.5px);
-                line-height: 1.38;
+                font-size: clamp(9.5px, 1.35vw, 12px);
+                line-height: 1.32;
                 max-width: none;
+                overflow: hidden;
             }
 
             .hero-figure {
-                margin: 4px 16px 10px;
-                height: clamp(78px, 14dvh, 130px);
+                margin: 8px 10px;
+                height: calc(100% - 16px);
+                max-height: 145px;
                 min-height: 0;
-                padding: 5px;
+                padding: 4px;
                 box-shadow:
-                    0 0 0 3px #FDFBF6,
-                    0 0 0 4px #C9A227,
-                    0 8px 18px rgba(15, 41, 66, 0.18);
-                flex-shrink: 0;
+                    0 0 0 2.5px #FDFBF6,
+                    0 0 0 3.5px #C9A227;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .statement-band {
-                padding: 10px 16px;
-                flex-shrink: 0;
+                flex: 0 0 auto;
+                padding: 7px 14px;
+                border-bottom: 1px solid #C9A227;
+            }
+
+            .statement-band::before,
+            .statement-band::after {
+                display: none;
             }
 
             .statement-band p {
-                font-size: clamp(13px, 2.2vw, 18px);
-                line-height: 1.25;
+                font-size: clamp(12px, 2vw, 17px);
+                line-height: 1.22;
+            }
+
+            .statement-band p::before {
+                margin-right: 6px;
             }
 
             .bottom-row {
-                flex: 1 1 auto;
+                flex: 1.25 1 0;
                 min-height: 0;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-evenly;
+                display: grid;
+                grid-template-columns: 1.35fr 0.65fr;
+                align-items: stretch;
                 border-bottom: none;
             }
 
             .core-text {
-                border-right: none;
-                border-bottom: 1px solid rgba(201, 162, 39, 0.65);
-                padding: 10px 16px;
-                gap: 6px;
                 min-height: 0;
-                flex-shrink: 1;
+                padding: 8px 12px;
+                gap: 5px;
+                border-right: 1px solid #C9A227;
+                justify-content: center;
+                overflow: hidden;
             }
 
             .core-text p {
-                font-size: clamp(10.5px, 1.55vw, 12.5px);
-                line-height: 1.38;
+                font-size: clamp(9.5px, 1.35vw, 12px);
+                line-height: 1.32;
             }
 
             .core-text p:first-child::first-letter {
-                font-size: 26px;
-                line-height: 0.88;
-                padding: 2px 6px 0 0;
+                font-size: 22px;
+                line-height: 0.85;
+                padding: 2px 5px 0 0;
             }
 
             .visual-side {
-                padding: 8px 16px;
-                gap: 8px;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                flex-shrink: 0;
+                min-height: 0;
+                padding: 8px 10px;
+                gap: 6px;
+                justify-content: center;
+                overflow: hidden;
             }
 
             .emblem-frame {
-                width: clamp(54px, 9dvh, 76px);
-                height: clamp(54px, 9dvh, 76px);
-                padding: 6px;
-                box-shadow: 0 6px 14px rgba(15, 41, 66, 0.14);
+                width: clamp(46px, 8.5dvh, 72px);
+                height: clamp(46px, 8.5dvh, 72px);
+                padding: 5px;
+                box-shadow: 0 4px 10px rgba(15, 41, 66, 0.14);
             }
 
             .emblem-frame::before {
-                inset: 3px;
-            }
-
-            .key-lines {
-                width: auto;
-                flex: 1 1 auto;
-                max-width: 68%;
+                inset: 2.5px;
             }
 
             .key-lines span {
-                font-size: clamp(9px, 1.3vw, 10.5px);
-                letter-spacing: 0.1em;
-                padding: 5px 4px;
-                gap: 8px;
+                font-size: clamp(8px, 1.15vw, 10px);
+                letter-spacing: 0.09em;
+                padding: 4px 2px;
+                gap: 6px;
             }
 
             .key-lines span::before {
-                width: 5px;
-                height: 5px;
+                width: 4px;
+                height: 4px;
             }
 
             .copyright-bar {
-                padding: 8px 14px;
-                font-size: clamp(8.5px, 1.25vw, 10px);
-                letter-spacing: 0.12em;
-                line-height: 1.3;
-                flex-shrink: 0;
+                flex: 0 0 auto;
+                width: 100%;
+                padding: 7px 12px;
+                border-top: 1.5px solid #C9A227;
+                font-size: clamp(8px, 1.15vw, 10px);
+                letter-spacing: 0.11em;
+                line-height: 1.25;
             }
         }
 
-        /* Mode rotasi (lanskap) pada HP / tablet */
-        @media (max-width: 1024px) and (orientation: landscape) {
+        /* Penyesuaian khusus layar sangat pendek / rotasi lanskap HP */
+        @media (max-width: 1024px) and (max-height: 480px) {
             .topbar {
-                height: 36px;
-                min-height: 36px;
-            }
-
-            .hero-row {
-                display: grid;
-                grid-template-columns: 1.25fr 0.75fr;
-                align-items: center;
-                flex: 1 1 auto;
-                min-height: 0;
+                height: 32px;
+                min-height: 32px;
             }
 
             .hero-copy {
-                padding: 6px 14px;
-                gap: 4px;
-                border-right: 1px solid #C9A227;
+                padding: 5px 10px;
+                gap: 2px;
             }
 
             .hero-copy h1 {
-                font-size: clamp(16px, 3vh, 22px);
+                font-size: clamp(14px, 4.2vh, 19px);
             }
 
             .hero-copy h1::after {
-                margin-top: 3px;
-                width: 48px;
+                display: none;
             }
 
-            .hero-copy p {
-                font-size: clamp(9.5px, 1.85vh, 11px);
-                line-height: 1.28;
-            }
-
-            .hero-figure {
-                margin: 6px 12px;
-                height: clamp(64px, 18dvh, 96px);
+            .hero-copy p,
+            .core-text p {
+                font-size: clamp(8.5px, 2.3vh, 10.5px);
+                line-height: 1.22;
             }
 
             .statement-band {
-                padding: 5px 14px;
+                padding: 4px 10px;
             }
 
             .statement-band p {
-                font-size: clamp(11.5px, 2.3vh, 14.5px);
-                line-height: 1.18;
-            }
-
-            .bottom-row {
-                display: grid;
-                grid-template-columns: 1.35fr 0.65fr;
-                align-items: center;
-                flex: 1 1 auto;
-                min-height: 0;
+                font-size: clamp(10.5px, 2.8vh, 13.5px);
+                line-height: 1.15;
             }
 
             .core-text {
-                padding: 6px 14px;
-                gap: 4px;
-                border-right: 1px solid #C9A227;
-                border-bottom: none;
-            }
-
-            .core-text p {
-                font-size: clamp(9.5px, 1.85vh, 11px);
-                line-height: 1.28;
+                padding: 5px 10px;
+                gap: 3px;
             }
 
             .core-text p:first-child::first-letter {
-                font-size: 20px;
-                padding: 1px 5px 0 0;
+                font-size: 16px;
+                padding: 1px 4px 0 0;
             }
 
             .visual-side {
-                padding: 6px 12px;
-                gap: 10px;
                 flex-direction: row;
+                padding: 5px 10px;
+                gap: 8px;
             }
 
             .emblem-frame {
-                width: clamp(44px, 13dvh, 62px);
-                height: clamp(44px, 13dvh, 62px);
+                width: clamp(34px, 11vh, 48px);
+                height: clamp(34px, 11vh, 48px);
             }
 
             .key-lines span {
-                font-size: clamp(8.5px, 1.7vh, 10px);
-                padding: 3px 4px;
+                font-size: clamp(7.5px, 2vh, 9px);
+                padding: 2px;
             }
 
             .copyright-bar {
-                padding: 5px 12px;
-                font-size: clamp(8px, 1.5vh, 9.5px);
+                padding: 5px 10px;
+                font-size: clamp(7.5px, 1.9vh, 9px);
             }
         }
     </style>
