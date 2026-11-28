@@ -256,30 +256,34 @@
 
             .box-media {
                 flex: 1;
+                width: 100%;
+                height: 100%;
                 min-height: 0;
                 padding: 0;
+            }
+
+            /* Kotak Kiri & Kanan: FULL semua sisi kiri-kanan & atas-bawah kelihatan semua tanpa kepotong */
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100% !important;
+                height: 100% !important;
+                max-width: none !important;
+                max-height: none !important;
+                object-fit: fill !important;
+            }
+
+            /* Kotak Tengah (Logo): utuh & pas di tengah kotak */
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 6px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            /* Kotak Kiri & Kanan: gambar dipanjangkan atas-bawah pas mengikuti kotak tanpa kepotong */
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: fill;
-            }
-
-            /* Kotak Tengah (Logo): tetap utuh proporsional di tengah */
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 6px;
-            }
-
             .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: contain !important;
                 object-position: center;
             }
 
@@ -342,28 +346,29 @@
 
             .box-media {
                 flex: none;
+                width: 100%;
                 height: 250px;
                 padding: 0;
+            }
+
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: fill !important;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 8px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: fill;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 8px;
-            }
-
             .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: contain !important;
                 object-position: center;
             }
 
@@ -428,28 +433,29 @@
 
             .box-media {
                 flex: none;
+                width: 100%;
                 height: 210px;
                 padding: 0;
+            }
+
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: fill !important;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 6px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: fill;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 6px;
-            }
-
             .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: contain !important;
                 object-position: center;
             }
         }
