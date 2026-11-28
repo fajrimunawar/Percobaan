@@ -327,8 +327,8 @@
         }
 
         /* ===================================================================
-           HP & TABLET (POTRET & ROTASI LANSKAP): PAS 1 LAYAR, TANPA SCROLL,
-           TANPA RUANG KOSONG DI BAWAH HAK CIPTA
+           HP & TABLET (POTRET & ROTASI): PAS 100dvh, TANPA SCROLL ATAS-BAWAH,
+           MENTOK DI HAK CIPTA TANPA RUANG KOSONG DI BAWAHNYA
            =================================================================== */
         @media (max-width: 1024px) {
             html, body {
@@ -342,36 +342,34 @@
             body {
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
             }
 
             .topbar {
-                height: 40px;
-                min-height: 40px;
-                padding: 0 14px;
+                height: 38px;
+                min-height: 38px;
+                padding: 0 12px;
                 position: static;
                 flex-shrink: 0;
                 box-shadow: none;
             }
 
             .brand {
-                font-size: 11.5px;
-                letter-spacing: 0.2em;
+                font-size: 11px;
+                letter-spacing: 0.18em;
             }
 
             .back-btn {
-                font-size: 9.5px;
-                padding: 4px 12px;
+                font-size: 9px;
+                padding: 4px 11px;
                 letter-spacing: 0.12em;
             }
 
             main {
-                flex: 1 1 auto;
+                flex: 1 1 0;
                 min-height: 0;
                 width: 100%;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
                 overflow: hidden;
             }
 
@@ -387,47 +385,47 @@
             .hero-copy {
                 height: 100%;
                 min-height: 0;
-                padding: 8px 12px;
-                gap: 4px;
+                padding: 6px 10px;
+                gap: 3px;
                 border-right: 1px solid #C9A227;
                 justify-content: center;
                 overflow: hidden;
             }
 
             .hero-copy::before {
-                top: 8px;
-                bottom: 8px;
-                width: 3px;
+                top: 6px;
+                bottom: 6px;
+                width: 2.5px;
             }
 
             .hero-copy h1 {
-                font-size: clamp(16px, 2.7vw, 24px);
+                font-size: clamp(14px, 2.5vw, 22px);
                 line-height: 1.02;
                 flex-shrink: 0;
             }
 
             .hero-copy h1::after {
-                width: 48px;
+                width: 40px;
                 height: 2px;
-                margin-top: 4px;
+                margin-top: 3px;
             }
 
             .hero-copy p {
-                font-size: clamp(9.5px, 1.35vw, 12px);
-                line-height: 1.32;
+                font-size: clamp(8.5px, 1.25vw, 11.5px);
+                line-height: 1.28;
                 max-width: none;
                 overflow: hidden;
             }
 
             .hero-figure {
-                margin: 8px 10px;
-                height: calc(100% - 16px);
-                max-height: 145px;
+                margin: 6px 8px;
+                height: calc(100% - 12px);
+                max-height: 130px;
                 min-height: 0;
-                padding: 4px;
+                padding: 3px;
                 box-shadow:
-                    0 0 0 2.5px #FDFBF6,
-                    0 0 0 3.5px #C9A227;
+                    0 0 0 2px #FDFBF6,
+                    0 0 0 3px #C9A227;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -435,7 +433,7 @@
 
             .statement-band {
                 flex: 0 0 auto;
-                padding: 7px 14px;
+                padding: 6px 12px;
                 border-bottom: 1px solid #C9A227;
             }
 
@@ -445,12 +443,12 @@
             }
 
             .statement-band p {
-                font-size: clamp(12px, 2vw, 17px);
-                line-height: 1.22;
+                font-size: clamp(11px, 1.85vw, 15.5px);
+                line-height: 1.2;
             }
 
             .statement-band p::before {
-                margin-right: 6px;
+                margin-right: 5px;
             }
 
             .bottom-row {
@@ -464,48 +462,48 @@
 
             .core-text {
                 min-height: 0;
-                padding: 8px 12px;
-                gap: 5px;
+                padding: 6px 10px;
+                gap: 4px;
                 border-right: 1px solid #C9A227;
                 justify-content: center;
                 overflow: hidden;
             }
 
             .core-text p {
-                font-size: clamp(9.5px, 1.35vw, 12px);
-                line-height: 1.32;
+                font-size: clamp(8.5px, 1.25vw, 11.5px);
+                line-height: 1.28;
             }
 
             .core-text p:first-child::first-letter {
-                font-size: 22px;
+                font-size: 20px;
                 line-height: 0.85;
-                padding: 2px 5px 0 0;
+                padding: 1px 4px 0 0;
             }
 
             .visual-side {
                 min-height: 0;
-                padding: 8px 10px;
-                gap: 6px;
+                padding: 6px 8px;
+                gap: 5px;
                 justify-content: center;
                 overflow: hidden;
             }
 
             .emblem-frame {
-                width: clamp(46px, 8.5dvh, 72px);
-                height: clamp(46px, 8.5dvh, 72px);
-                padding: 5px;
-                box-shadow: 0 4px 10px rgba(15, 41, 66, 0.14);
+                width: clamp(40px, 7.5dvh, 64px);
+                height: clamp(40px, 7.5dvh, 64px);
+                padding: 4px;
+                box-shadow: 0 3px 8px rgba(15, 41, 66, 0.14);
             }
 
             .emblem-frame::before {
-                inset: 2.5px;
+                inset: 2px;
             }
 
             .key-lines span {
-                font-size: clamp(8px, 1.15vw, 10px);
-                letter-spacing: 0.09em;
-                padding: 4px 2px;
-                gap: 6px;
+                font-size: clamp(7.5px, 1.1vw, 9.5px);
+                letter-spacing: 0.08em;
+                padding: 3px 2px;
+                gap: 5px;
             }
 
             .key-lines span::before {
@@ -516,78 +514,11 @@
             .copyright-bar {
                 flex: 0 0 auto;
                 width: 100%;
-                padding: 7px 12px;
+                padding: 6px 10px;
                 border-top: 1.5px solid #C9A227;
-                font-size: clamp(8px, 1.15vw, 10px);
-                letter-spacing: 0.11em;
-                line-height: 1.25;
-            }
-        }
-
-        /* Penyesuaian khusus layar sangat pendek / rotasi lanskap HP */
-        @media (max-width: 1024px) and (max-height: 480px) {
-            .topbar {
-                height: 32px;
-                min-height: 32px;
-            }
-
-            .hero-copy {
-                padding: 5px 10px;
-                gap: 2px;
-            }
-
-            .hero-copy h1 {
-                font-size: clamp(14px, 4.2vh, 19px);
-            }
-
-            .hero-copy h1::after {
-                display: none;
-            }
-
-            .hero-copy p,
-            .core-text p {
-                font-size: clamp(8.5px, 2.3vh, 10.5px);
-                line-height: 1.22;
-            }
-
-            .statement-band {
-                padding: 4px 10px;
-            }
-
-            .statement-band p {
-                font-size: clamp(10.5px, 2.8vh, 13.5px);
-                line-height: 1.15;
-            }
-
-            .core-text {
-                padding: 5px 10px;
-                gap: 3px;
-            }
-
-            .core-text p:first-child::first-letter {
-                font-size: 16px;
-                padding: 1px 4px 0 0;
-            }
-
-            .visual-side {
-                flex-direction: row;
-                padding: 5px 10px;
-                gap: 8px;
-            }
-
-            .emblem-frame {
-                width: clamp(34px, 11vh, 48px);
-                height: clamp(34px, 11vh, 48px);
-            }
-
-            .key-lines span {
-                font-size: clamp(7.5px, 2vh, 9px);
-                padding: 2px;
-            }
-
-            .copyright-bar {
-                padding: 5px 10px;
-                font-size: clamp(7.5px, 1.9vh, 9px);
+                font-size: clamp(7.5px, 1.1vw, 9.5px);
+                letter-spacing: 0.1em;
+                line-height: 1.2;
             }
         }
     </style>
