@@ -179,20 +179,6 @@
             object-position: center;
         }
 
-        .boxes-section .box-card:nth-child(2) .box-media {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .boxes-section .box-card:nth-child(2) .box-media img {
-            width: auto;
-            height: auto;
-            max-width: 82%;
-            max-height: 82%;
-            object-fit: contain;
-        }
-
         .box-footer {
             flex-shrink: 0;
             background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
@@ -233,7 +219,6 @@
                 overflow: hidden;
             }
 
-            /* Banner atas dibesarkan / diturunkan ukurannya */
             .top-banner-bg {
                 width: 100%;
                 height: 300px;
@@ -246,7 +231,6 @@
                 height: 44px;
             }
 
-            /* Ukuran 3 kotak tetap penuh mengikuti sisa ruang sampai bawah */
             .boxes-container {
                 flex: 1;
                 width: 100%;
@@ -273,26 +257,17 @@
             .box-media {
                 flex: 1;
                 min-height: 0;
-                padding: 0;
+                padding: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .box-media img {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 10px;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: auto;
-                height: auto;
-                max-width: 82%;
-                max-height: 82%;
                 object-fit: contain;
+                object-position: center;
             }
 
             .box-footer {
@@ -355,26 +330,17 @@
             .box-media {
                 flex: none;
                 height: 250px;
-                padding: 0;
+                padding: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .box-media img {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 12px;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: auto;
-                height: auto;
-                max-width: 82%;
-                max-height: 82%;
                 object-fit: contain;
+                object-position: center;
             }
 
             .box-footer {
@@ -439,24 +405,17 @@
             .box-media {
                 flex: none;
                 height: 210px;
-                padding: 0;
+                padding: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .box-media img {
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 10px;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: auto;
-                height: auto;
-                max-width: 82%;
-                max-height: 82%;
+                width: 100%;
+                height: 100%;
                 object-fit: contain;
+                object-position: center;
             }
         }
     </style>
