@@ -11,17 +11,17 @@
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         :root {
-            --navy-dark: #071629;
-            --navy-main: #0F2942;
-            --navy-soft: #163B5E;
-            --blue-link: #1E5AA8;
+            --navy-abyss: #061324;
+            --navy-core: #0F2942;
+            --navy-mid: #163B5E;
+            --blue-line: #1E5AA8;
             --gold: #C9A227;
-            --gold-bright: #E8C96A;
-            --bg-ivory: #FAF8F3;
-            --bg-soft: #F2ECE0;
-            --white: #FFFFFF;
+            --gold-soft: #E8C96A;
+            --paper-light: #FBF9F5;
+            --paper-warm: #F3ECE0;
+            --surface: #FFFFFF;
             --ink: #162436;
-            --ink-soft: #2F4159;
+            --ink-muted: #32445C;
         }
 
         *, *::before, *::after {
@@ -37,7 +37,7 @@
         html, body {
             width: 100%;
             min-height: 100vh;
-            background: var(--bg-ivory);
+            background-color: var(--paper-light);
             color: var(--ink);
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
@@ -45,17 +45,16 @@
 
         ::selection {
             background: var(--gold);
-            color: var(--navy-dark);
+            color: var(--navy-abyss);
         }
 
-        /* ===== 1. BARIS ATAS DENGAN JUDUL DI TENGAH ATAS KAPITAL SEMUA ===== */
+        /* ===== 1. HEADER ATAS (JUDUL TENGAH ATAS KAPITAL SEMUA) ===== */
         .top-header {
             width: 100%;
-            min-height: 68px;
-            padding: 14px 36px;
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-soft) 100%);
+            padding: 18px 36px;
+            background: linear-gradient(90deg, var(--navy-abyss) 0%, var(--navy-core) 50%, var(--navy-mid) 100%);
             border-bottom: 2px solid var(--gold);
-            box-shadow: 0 8px 26px rgba(7, 22, 41, 0.22);
+            box-shadow: 0 8px 24px rgba(6, 19, 36, 0.24);
             color: #FFFFFF;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -67,9 +66,9 @@
         }
 
         .brand-left {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
-            letter-spacing: 0.28em;
+            letter-spacing: 0.26em;
             text-transform: uppercase;
             color: #F4E9C8;
             text-decoration: none;
@@ -87,9 +86,9 @@
         }
 
         .back-right {
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
             color: #F4E9C8;
             text-decoration: none;
@@ -102,70 +101,49 @@
 
         .back-right:hover {
             background: var(--gold);
-            color: var(--navy-dark);
-            box-shadow: 0 4px 16px rgba(201, 162, 39, 0.35);
+            color: var(--navy-abyss);
         }
 
-        /* ===== 2. PITA PENGANTAR STRUKTUR INTI ===== */
-        .intro-strip {
+        /* ===== 2. PITA PENGANTAR DENGAN AKSEN GARIS KIRI ===== */
+        .lead-band {
             width: 100%;
-            padding: 34px 40px;
-            background: linear-gradient(135deg, var(--white) 0%, var(--bg-soft) 100%);
+            padding: 36px 40px;
+            background: linear-gradient(90deg, #F3ECE0 0%, #FFFFFF 55%, #F3ECE0 100%);
             border-bottom: 1.5px solid rgba(201, 162, 39, 0.65);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            border-left: 6px solid var(--gold);
         }
 
-        .intro-label {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--navy-main);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .intro-label::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(201, 162, 39, 0.8), transparent);
-        }
-
-        .intro-strip p {
+        .lead-band p {
             width: 100%;
-            font-size: 15.8px;
-            line-height: 1.85;
-            color: var(--ink-soft);
+            font-size: 16px;
+            line-height: 1.88;
+            color: var(--ink-muted);
             text-align: justify;
             text-justify: inter-word;
         }
 
-        /* ===== 3. KANVAS PETA STRUKTUR PENUH LEBAR ===== */
+        /* ===== 3. KANVAS PETA STRUKTUR INTI ===== */
         .network-stage {
             position: relative;
             width: 100%;
-            min-height: 760px;
+            min-height: 750px;
             padding: 44px 36px 52px;
             background:
-                radial-gradient(circle at 50% 50%, rgba(201, 162, 39, 0.09) 0%, transparent 62%),
-                linear-gradient(180deg, #FAF8F3 0%, #F4EFE4 100%);
+                radial-gradient(ellipse at center, rgba(201, 162, 39, 0.11) 0%, transparent 65%),
+                var(--paper-light);
             border-bottom: 2px solid var(--gold);
             display: grid;
-            grid-template-columns: 1fr 1.38fr 1fr;
+            grid-template-columns: 1fr 1.35fr 1fr;
             grid-template-areas:
                 "kiri-atas tengah kanan-atas"
                 "kiri-bawah tengah kanan-bawah"
                 "bawah-kiri bawah-tengah bawah-kanan";
-            gap: 30px 40px;
+            gap: 28px 36px;
             align-items: center;
             justify-items: center;
         }
 
-        /* GARIS PENGHUBUNG MELENGKUNG HALUS KE KOTAK TENGAH */
+        /* GARIS PENGHUBUNG BERUNDAK HALUS (TIDAK KAKU LURUS MATI) */
         .connector-lines {
             position: absolute;
             inset: 0;
@@ -175,59 +153,50 @@
             z-index: 0;
         }
 
-        /* GAYA DASAR KOTAK SIMPUL */
         .node-box {
             position: relative;
             z-index: 1;
-            background-color: var(--white);
-            border: 1.5px solid rgba(15, 41, 66, 0.85);
-            border-radius: 12px;
-            color: var(--navy-main);
+            background-color: var(--surface);
+            border: 2px solid var(--navy-core);
+            border-radius: 14px;
+            color: var(--navy-core);
             text-decoration: none;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(15, 41, 66, 0.08);
-            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .node-box::before {
-            content: "";
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
-            display: block;
+            box-shadow: 0 10px 26px rgba(15, 41, 66, 0.08);
+            transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .node-box:hover {
-            background-color: var(--navy-main);
+            background-color: var(--navy-core);
             border-color: var(--gold);
-            color: var(--white);
+            color: #FFFFFF;
             transform: translateY(-4px);
-            box-shadow: 0 18px 36px rgba(7, 22, 41, 0.22);
+            box-shadow: 0 18px 34px rgba(6, 19, 36, 0.22);
         }
 
         .node-box:hover .node-thumb {
-            border-bottom-color: rgba(232, 201, 106, 0.55);
+            border-bottom-color: rgba(232, 201, 106, 0.6);
         }
 
         .node-box:hover .node-cta {
-            border-top-color: rgba(255, 255, 255, 0.22);
-            color: var(--gold-bright);
+            border-top-color: rgba(255, 255, 255, 0.25);
+            color: var(--gold-soft);
         }
 
         .node-thumb {
             width: 100%;
             overflow: hidden;
-            border-bottom: 1px solid rgba(15, 41, 66, 0.16);
-            background-color: var(--white);
-            padding: 12px;
+            border-bottom: 1.5px solid rgba(15, 41, 66, 0.22);
+            background-color: #FFFFFF;
+            padding: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.25s ease;
+            transition: border-color 0.22s ease;
         }
 
         .node-thumb img {
@@ -241,37 +210,33 @@
             width: 100%;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.09em;
-            padding: 11px 14px 7px;
+            letter-spacing: 0.08em;
+            padding: 10px 12px 6px;
         }
 
         .node-cta {
             width: 100%;
             font-size: 12px;
             font-weight: 600;
-            color: var(--blue-link);
-            padding: 8px 14px 12px;
-            border-top: 1px solid rgba(15, 41, 66, 0.1);
-            transition: border-color 0.25s ease, color 0.25s ease;
+            color: var(--blue-line);
+            padding: 7px 12px 10px;
+            border-top: 1px solid #D4DFEC;
+            transition: border-color 0.22s ease, color 0.22s ease;
         }
 
-        /* KOTAK UTAMA TENGAH: INFOTRINK (UKURAN PALING BESAR) */
+        /* KOTAK UTAMA TENGAH: INFOTRINK */
         .node-center {
             grid-area: tengah;
             width: 100%;
-            max-width: 400px;
-            border-width: 2.5px;
-            border-color: var(--navy-main);
-            box-shadow: 0 20px 44px rgba(15, 41, 66, 0.15);
-        }
-
-        .node-center::before {
-            height: 4px;
+            max-width: 395px;
+            border-width: 3px;
+            border-color: var(--navy-core);
+            box-shadow: 0 20px 44px rgba(15, 41, 66, 0.14);
         }
 
         .node-center .node-thumb {
-            height: 220px;
-            padding: 18px;
+            height: 215px;
+            padding: 16px;
         }
 
         .node-center .node-title {
@@ -282,14 +247,14 @@
         .node-center .node-cta {
             font-size: 13.5px;
             font-weight: 700;
-            padding: 10px 16px 14px;
+            padding: 10px 16px 13px;
         }
 
-        /* 6 KOTAK SEKITAR: UKURAN LEBIH KECIL & BERVARIASI */
+        /* 6 KOTAK SEKITAR */
         .node-tiktok {
             grid-area: kiri-atas;
             width: 100%;
-            max-width: 248px;
+            max-width: 245px;
             justify-self: start;
         }
 
@@ -304,7 +269,7 @@
         .node-youtube {
             grid-area: kanan-atas;
             width: 100%;
-            max-width: 278px;
+            max-width: 275px;
             justify-self: end;
         }
 
@@ -319,7 +284,7 @@
         .node-x {
             grid-area: kiri-bawah;
             width: 100%;
-            max-width: 268px;
+            max-width: 265px;
             justify-self: end;
         }
 
@@ -334,7 +299,7 @@
         .node-jri {
             grid-area: kanan-bawah;
             width: 100%;
-            max-width: 254px;
+            max-width: 250px;
             justify-self: start;
         }
 
@@ -349,7 +314,7 @@
         .node-geinia {
             grid-area: bawah-kiri;
             width: 100%;
-            max-width: 272px;
+            max-width: 270px;
             justify-self: center;
         }
 
@@ -364,7 +329,7 @@
         .node-ig {
             grid-area: bawah-kanan;
             width: 100%;
-            max-width: 258px;
+            max-width: 255px;
             justify-self: center;
         }
 
@@ -376,187 +341,169 @@
             font-size: 12.5px;
         }
 
-        /* ===== 4. PITA PERNYATAAN STRUKTUR TERHUBUNG ===== */
-        .structure-statement {
+        /* ===== 4. PITA KUTIPAN GELAP BERGARIS GANDA ===== */
+        .quote-ribbon {
             width: 100%;
-            padding: 40px 40px;
-            background: linear-gradient(115deg, var(--navy-dark) 0%, var(--navy-main) 55%, var(--navy-soft) 100%);
+            padding: 42px 40px;
+            background: linear-gradient(120deg, var(--navy-abyss) 0%, var(--navy-core) 55%, var(--navy-mid) 100%);
             border-bottom: 2px solid var(--gold);
+            position: relative;
         }
 
-        .structure-statement blockquote {
+        .quote-ribbon::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.75), transparent);
+        }
+
+        .quote-ribbon blockquote {
             width: 100%;
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-size: clamp(23px, 2.6vw, 33px);
+            font-size: clamp(24px, 2.8vw, 35px);
             line-height: 1.38;
             font-weight: 600;
             color: #F7EED3;
             text-align: justify;
             text-justify: inter-word;
+            padding-left: 22px;
+            border-left: 3px solid var(--gold);
         }
 
-        /* ===== 5. PENJELASAN DUA KOLOM ALUR KETERHUBUNGAN ===== */
-        .structure-dual {
+        /* ===== 5. TATA LETAK ASIMETRIS BERTINGKAT (BARU, TIDAK KOTAK KEMBAR) ===== */
+        .asymmetric-flow {
             width: 100%;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.45fr 0.55fr;
             border-bottom: 2px solid var(--gold);
-            background: var(--white);
+            background: var(--surface);
         }
 
-        .s-col {
+        .flow-left {
+            width: 100%;
+            border-right: 1.5px solid rgba(201, 162, 39, 0.65);
+        }
+
+        .flow-row {
             width: 100%;
             padding: 44px 40px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
-        .s-col:first-child {
-            border-right: 1.5px solid rgba(201, 162, 39, 0.6);
+        .flow-row:first-child {
+            border-bottom: 1.5px solid rgba(201, 162, 39, 0.45);
             background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
         }
 
-        .s-col:last-child {
+        .flow-row:last-child {
             background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
         }
 
-        .s-col-tag {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--navy-main);
-            padding-bottom: 10px;
+        .roman-step {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+        }
+
+        .flow-row h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--navy-core);
+        }
+
+        .flow-row p {
+            width: 100%;
+            font-size: 15.8px;
+            line-height: 1.88;
+            color: var(--ink-muted);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* BILAH SAMPING KANAN BERBENTUK STRIP VERTIKAL */
+        .flow-right-rail {
+            width: 100%;
+            padding: 40px 28px;
+            background: linear-gradient(180deg, var(--navy-abyss) 0%, var(--navy-core) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .rail-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #F4E9C8;
+            padding-bottom: 14px;
             border-bottom: 1.5px solid var(--gold);
         }
 
-        .s-col h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(27px, 2.9vw, 36px);
-            font-weight: 700;
-            line-height: 1.15;
-            color: var(--navy-main);
-        }
-
-        .s-col p {
-            width: 100%;
-            font-size: 15.5px;
-            line-height: 1.86;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        /* ===== 6. RINCIAN KETERKAITAN SIMPUL (3 KOLOM BERVARIASI) ===== */
-        .nodes-detail-band {
-            width: 100%;
-            background: var(--bg-ivory);
-            border-bottom: 2px solid var(--gold);
-        }
-
-        .nodes-detail-head {
-            width: 100%;
-            padding: 32px 40px;
-            background: linear-gradient(90deg, #EFE9DC 0%, #F9F6EE 50%, #EFE9DC 100%);
-            border-bottom: 1.5px solid rgba(201, 162, 39, 0.6);
+        .rail-points {
+            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 14px;
         }
 
-        .nodes-detail-head h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(28px, 3.2vw, 40px);
+        .rail-points li {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #E7EEF7;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--gold);
+        }
+
+        .rail-footer-note {
+            font-size: 11px;
             font-weight: 700;
-            color: var(--navy-main);
+            letter-spacing: 0.2em;
             text-transform: uppercase;
+            color: var(--gold-soft);
+            padding-top: 12px;
+            border-top: 1px solid rgba(201, 162, 39, 0.35);
         }
 
-        .nodes-detail-head p {
-            width: 100%;
-            font-size: 15.2px;
-            line-height: 1.8;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .nodes-detail-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .detail-card {
-            width: 100%;
-            padding: 34px 32px;
-            border-right: 1px solid rgba(201, 162, 39, 0.45);
-            border-bottom: 1px solid rgba(201, 162, 39, 0.45);
-            background: var(--white);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .detail-card:nth-child(3n) {
-            border-right: none;
-        }
-
-        .detail-card:nth-child(even) {
-            background: #FCFBF7;
-        }
-
-        .detail-card:nth-last-child(-n+3) {
-            border-bottom: none;
-        }
-
-        .detail-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--navy-main);
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.5);
-        }
-
-        .detail-card p {
-            width: 100%;
-            font-size: 14.8px;
-            line-height: 1.82;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        /* ===== 7. PENUTUP HALAMAN ===== */
-        .structure-closing {
+        /* ===== 6. PENUTUP MELEBAR PENUH ===== */
+        .closing-strip {
             width: 100%;
             padding: 36px 40px;
             background: linear-gradient(90deg, #F6F1E6 0%, #FFFDF8 50%, #F6F1E6 100%);
         }
 
-        .structure-closing p {
+        .closing-strip p {
             width: 100%;
             font-size: 15.8px;
-            line-height: 1.86;
+            line-height: 1.88;
             font-weight: 500;
-            color: var(--navy-main);
+            color: var(--navy-core);
             text-align: justify;
             text-justify: inter-word;
         }
 
-        /* ===== 8. FOOTER HAK CIPTA ===== */
+        /* ===== 7. FOOTER HAK CIPTA ===== */
         .copyright-bar {
             width: 100%;
-            padding: 18px 32px;
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-soft) 100%);
+            padding: 17px 32px;
+            background: linear-gradient(90deg, var(--navy-abyss) 0%, var(--navy-core) 50%, var(--navy-mid) 100%);
             border-top: 2px solid var(--gold);
-            color: var(--gold-bright);
+            color: var(--gold-soft);
             font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             text-align: center;
         }
@@ -575,7 +522,7 @@
                     "kiri-atas kanan-atas"
                     "kiri-bawah kanan-bawah"
                     "bawah-kiri bawah-kanan";
-                gap: 22px;
+                gap: 20px;
                 padding: 32px 24px;
             }
 
@@ -593,48 +540,37 @@
                 justify-self: stretch;
             }
 
-            .structure-dual,
-            .nodes-detail-grid {
+            .asymmetric-flow {
                 grid-template-columns: 1fr;
             }
 
-            .s-col:first-child {
+            .flow-left {
                 border-right: none;
-                border-bottom: 1.5px solid rgba(201, 162, 39, 0.6);
-            }
-
-            .detail-card {
-                border-right: none;
-                border-bottom: 1px solid rgba(201, 162, 39, 0.45);
-            }
-
-            .detail-card:last-child {
-                border-bottom: none;
+                border-bottom: 1.5px solid rgba(201, 162, 39, 0.65);
             }
         }
 
         @media (max-width: 640px) {
             .top-header {
                 grid-template-columns: 1fr auto;
-                padding: 14px 18px;
+                padding: 16px 20px;
             }
 
             .page-center-title {
                 grid-column: 1 / -1;
                 order: 3;
-                font-size: 26px;
+                font-size: 28px;
             }
 
-            .intro-strip,
+            .lead-band,
             .network-stage,
-            .structure-statement,
-            .s-col,
-            .nodes-detail-head,
-            .detail-card,
-            .structure-closing,
+            .quote-ribbon,
+            .flow-row,
+            .flow-right-rail,
+            .closing-strip,
             .copyright-bar {
-                padding-left: 18px;
-                padding-right: 18px;
+                padding-left: 20px;
+                padding-right: 20px;
             }
 
             .network-stage {
@@ -658,48 +594,47 @@
         <a href="pembuka.html" class="back-right">KEMBALI</a>
     </header>
 
-    <!-- PENGANTAR SINGKAT HALAMAN -->
-    <section class="intro-strip">
-        <span class="intro-label">Peta Keterhubungan Wadah</span>
+    <!-- PENGANTAR SINGKAT -->
+    <section class="lead-band">
         <p>
-            Struktur Inti menggambarkan bagaimana INFOTRINK berdiri sebagai titik pusat penghubung yang merangkai berbagai kanal, ruang gerak, dan entitas terkait ke dalam satu susunan yang terarah agar setiap jejak saling melengkapi dan mudah dipahami keterkaitannya.
+            Peta ini memperlihatkan bagaimana berbagai jalur keberadaan, gagasan, dan entitas tidak dibiarkan berjalan terpisah secara acak, melainkan disusun berpusat pada INFOTRINK agar arah keterhubungannya dapat terbaca jelas sejak pertama kali dilihat.
         </p>
     </section>
 
     <main class="network-stage">
-        <!-- GARIS PENGHUBUNG MELENGKUNG HALUS KE KOTAK TENGAH INFOTRINK -->
-        <svg class="connector-lines" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+        <!-- GARIS PENGHUBUNG BERUNDAK HALUS KE KOTAK TENGAH INFOTRINK -->
+        <svg class="connector-lines" viewBox="0 0 1440 750" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-                <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#C9A227" stop-opacity="0.85" />
-                    <stop offset="50%" stop-color="#1E5AA8" stop-opacity="0.75" />
-                    <stop offset="100%" stop-color="#C9A227" stop-opacity="0.85" />
+                <linearGradient id="structGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C9A227" stop-opacity="0.9" />
+                    <stop offset="55%" stop-color="#1E5AA8" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="#C9A227" stop-opacity="0.9" />
                 </linearGradient>
             </defs>
 
-            <!-- Kiri Atas (TikTok) ke Tengah -->
-            <path d="M 245 145 C 430 145, 500 320, 650 355" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="245" cy="145" r="4.5" fill="#C9A227" />
+            <!-- Kiri Atas ke Tengah -->
+            <path d="M 245 140 L 420 140 L 505 340 L 650 340" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="245" cy="140" r="4.5" fill="#C9A227" />
 
-            <!-- Kanan Atas (YouTube) ke Tengah -->
-            <path d="M 1195 150 C 1010 150, 940 320, 790 355" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="1195" cy="150" r="4.5" fill="#C9A227" />
+            <!-- Kanan Atas ke Tengah -->
+            <path d="M 1195 145 L 1020 145 L 935 340 L 790 340" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="1195" cy="145" r="4.5" fill="#C9A227" />
 
-            <!-- Kiri Bawah (X) ke Tengah -->
-            <path d="M 355 385 C 475 385, 540 382, 650 380" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="355" cy="385" r="4.5" fill="#1E5AA8" />
+            <!-- Kiri Bawah ke Tengah -->
+            <path d="M 355 375 L 510 375 L 555 375 L 650 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="355" cy="375" r="4.5" fill="#1E5AA8" />
 
-            <!-- Kanan Bawah (PT JRI Munawar Group) ke Tengah -->
-            <path d="M 1085 385 C 965 385, 900 382, 790 380" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="1085" cy="385" r="4.5" fill="#1E5AA8" />
+            <!-- Kanan Bawah ke Tengah -->
+            <path d="M 1085 375 L 930 375 L 885 375 L 790 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="1085" cy="375" r="4.5" fill="#1E5AA8" />
 
-            <!-- Bawah Kiri (Geinia Nasional) ke Tengah -->
-            <path d="M 330 620 C 460 620, 540 465, 665 415" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="330" cy="620" r="4.5" fill="#C9A227" />
+            <!-- Bawah Kiri ke Tengah -->
+            <path d="M 330 615 L 470 615 L 555 420 L 665 420" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="330" cy="615" r="4.5" fill="#C9A227" />
 
-            <!-- Bawah Kanan (Instagram) ke Tengah -->
-            <path d="M 1110 620 C 980 620, 900 465, 775 415" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="1110" cy="620" r="4.5" fill="#C9A227" />
+            <!-- Bawah Kanan ke Tengah -->
+            <path d="M 1110 615 L 970 615 L 885 420 L 775 420" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="1110" cy="615" r="4.5" fill="#C9A227" />
         </svg>
 
         <!-- 1. KIRI ATAS: TIKTOK -->
@@ -766,97 +701,56 @@
         </a>
     </main>
 
-    <!-- PITA PERNYATAAN STRUKTUR -->
-    <section class="structure-statement">
+    <!-- PITA KUTIPAN -->
+    <section class="quote-ribbon">
         <blockquote>
-            Setiap titik yang terhubung memiliki peran dan karakter masing-masing, namun menjadi lebih bermakna ketika dibaca dalam satu alur keterhubungan yang teratur.
+            Keberadaan yang tersebar baru benar-benar utuh ketika dihubungkan oleh satu titik pusat yang menjaga arah, keteraturan, dan kesinambungan prosesnya.
         </blockquote>
     </section>
 
-    <!-- PENJELASAN DUA KOLOM ALUR KETERHUBUNGAN -->
-    <section class="structure-dual">
-        <article class="s-col">
-            <span class="s-col-tag">Pusat &amp; Simpul</span>
-            <h2>INFOTRINK sebagai Titik Penghubung Utama</h2>
-            <p>
-                Di tengah peta struktur ini, INFOTRINK ditempatkan sebagai simpul utama yang menyatukan berbagai jalur keberadaan dan aktivitas agar tidak berjalan secara terpisah tanpa arah. Setiap simpul di sekelilingnya terhubung sebagai bagian dari ekosistem yang saling melengkapi.
-            </p>
-            <p>
-                Melalui penataan tersebut, penelusuran menjadi lebih runtut: pengunjung dapat melihat hubungan antara ruang utama INFOTRINK dengan berbagai kanal maupun entitas yang berada di dalam jaringannya.
-            </p>
-        </article>
-
-        <article class="s-col">
-            <span class="s-col-tag">Kesinambungan Alur</span>
-            <h2>Menjaga Keteraturan di Tengah Perluasan</h2>
-            <p>
-                Ketika berbagai bentuk aktivitas, pemikiran, dan ruang tumbuh di tempat yang berbeda, keteraturan struktur menjadi kunci agar keseluruhan gambaran tetap jelas dan tidak kabur. Garis penghubung pada peta ini melambangkan keterkaitan fungsi dan kesinambungan arah.
-            </p>
-            <p>
-                Dengan demikian, setiap bagian tetap mempertahankan identitasnya sendiri sembari berada dalam satu kerangka yang terarah dan terbuka untuk terus berkembang seiring waktu.
-            </p>
-        </article>
-    </section>
-
-    <!-- RINCIAN KETERKAITAN SIMPUL (3 KOLOM) -->
-    <section class="nodes-detail-band">
-        <div class="nodes-detail-head">
-            <span class="intro-label">Keterkaitan Tiap Bagian</span>
-            <h2>Susunan Simpul dalam Struktur Inti</h2>
-            <p>
-                Enam titik di sekeliling INFOTRINK mewakili ragam ruang komunikasi, dokumentasi, dan entitas yang saling bertautan dalam satu kesatuan jaringan.
-            </p>
-        </div>
-
-        <div class="nodes-detail-grid">
-            <article class="detail-card">
-                <h3>TIKTOK</h3>
+    <!-- TATA LETAK ASIMETRIS BERTINGKAT + BILAH SAMPING -->
+    <section class="asymmetric-flow">
+        <div class="flow-left">
+            <article class="flow-row">
+                <span class="roman-step">I</span>
+                <h2>Mengapa Ada Titik Pusat di Tengah</h2>
                 <p>
-                    Menjadi salah satu jalur penyampaian gagasan, potongan proses, dan dinamika aktivitas dalam format visual singkat yang terhubung ke alur besar INFOTRINK.
+                    Ketika berbagai aktivitas, pemikiran, dan ruang bertumbuh di tempat yang berbeda, benang merahnya sering kali mudah terputus. Menempatkan INFOTRINK di pusat struktur memberi satu pegangan utama agar seluruh pergerakan di sekelilingnya memiliki tempat kembali yang jelas.
+                </p>
+                <p>
+                    Setiap jalur yang terhubung tetap membawa karakter dan fungsinya sendiri, namun tidak lagi berdiri sebagai potongan lepas yang saling membelakangi.
                 </p>
             </article>
 
-            <article class="detail-card">
-                <h3>YOUTUBE</h3>
+            <article class="flow-row">
+                <span class="roman-step">II</span>
+                <h2>Bagaimana Jaringan Ini Terus Bertumbuh</h2>
                 <p>
-                    Menghadirkan ruang penjabaran yang lebih panjang dan runtut untuk mendokumentasikan pembahasan, proses, serta perkembangan secara lebih utuh.
+                    Struktur terhubung tidak dimaksudkan untuk mengunci ruang gerak dalam batas yang kaku. Sebaliknya, kerangka ini memudahkan penambahan arah dan perkembangan baru di kemudian hari tanpa membuat susunannya menjadi berantakan atau kehilangan identitas inti.
                 </p>
-            </article>
-
-            <article class="detail-card">
-                <h3>X</h3>
                 <p>
-                    Berperan sebagai titik catatan pemikiran, tanggapan singkat, dan benang gagasan yang terus mengalir dalam kesatuan perjalanan informasi.
-                </p>
-            </article>
-
-            <article class="detail-card">
-                <h3>PT JRI MUNAWAR GROUP</h3>
-                <p>
-                    Menunjukkan keterkaitan entitas dan kerangka pengelolaan yang terstruktur dalam satu ekosistem besar yang saling terhubung.
-                </p>
-            </article>
-
-            <article class="detail-card">
-                <h3>GEINIA NASIONAL</h3>
-                <p>
-                    Mewakili ruang dan identitas khusus yang terangkai dalam jejaring wadah, memperkaya ragam keberadaan di dalam struktur keseluruhan.
-                </p>
-            </article>
-
-            <article class="detail-card">
-                <h3>INSTAGRAM</h3>
-                <p>
-                    Menjadi ruang tampilan visual, dokumentasi momen, dan pengenalan identitas yang melengkapi keterhubungan antar-kanal INFOTRINK.
+                    Seiring berjalannya waktu, keterkaitan antarbagian justru memperjelas perjalanan keseluruhan—dari awal gagasan dirumuskan, diolah dalam proses, hingga berkembang menjadi bentuk yang lebih matang.
                 </p>
             </article>
         </div>
+
+        <aside class="flow-right-rail">
+            <div>
+                <h2 class="rail-heading">Benang Merah Kerangka</h2>
+            </div>
+            <ul class="rail-points">
+                <li>Menghubungkan titik-titik yang tersebar tanpa menghapus kekhasan masing-masing.</li>
+                <li>Menjaga agar proses dan perkembangan tetap terbaca dalam satu kesatuan arah.</li>
+                <li>Menyediakan susunan yang teratur agar perluasan ruang tetap terkendali.</li>
+            </ul>
+            <div class="rail-footer-note">Kesatuan Struktur INFOTRINK</div>
+        </aside>
     </section>
 
     <!-- PENUTUP HALAMAN -->
-    <section class="structure-closing">
+    <section class="closing-strip">
         <p>
-            Melalui struktur yang terhubung ini, setiap bagian tidak berdiri sebagai potongan terpisah, melainkan saling menguatkan sebagai bagian dari satu kesatuan wadah INFOTRINK yang terarah dan berkesinambungan.
+            Dengan susunan yang terhubung ini, keseluruhan ruang INFOTRINK terbaca bukan sekadar kumpulan tautan, melainkan satu kesatuan peta perjalanan yang saling menguatkan dan terus bergerak maju.
         </p>
     </section>
 
