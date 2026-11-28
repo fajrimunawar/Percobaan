@@ -257,13 +257,26 @@
             .box-media {
                 flex: 1;
                 min-height: 0;
-                padding: 6px;
+                padding: 0;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            .box-media img {
+            /* Kotak Kiri & Kanan: gambar dipanjangkan atas-bawah pas mengikuti kotak tanpa kepotong */
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+            }
+
+            /* Kotak Tengah (Logo): tetap utuh proporsional di tengah */
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 6px;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media img {
                 width: 100%;
                 height: 100%;
                 object-fit: contain;
@@ -330,13 +343,24 @@
             .box-media {
                 flex: none;
                 height: 250px;
-                padding: 8px;
+                padding: 0;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            .box-media img {
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 8px;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media img {
                 width: 100%;
                 height: 100%;
                 object-fit: contain;
@@ -405,13 +429,24 @@
             .box-media {
                 flex: none;
                 height: 210px;
-                padding: 6px;
+                padding: 0;
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
 
-            .box-media img {
+            .boxes-section .box-card:nth-child(1) .box-media img,
+            .boxes-section .box-card:nth-child(3) .box-media img {
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media {
+                padding: 6px;
+            }
+
+            .boxes-section .box-card:nth-child(2) .box-media img {
                 width: 100%;
                 height: 100%;
                 object-fit: contain;
