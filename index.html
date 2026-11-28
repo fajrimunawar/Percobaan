@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Datang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      transition: opacity 0.35s ease;
+    }
+
+    body.fade-out {
+      opacity: 0;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    .btn-open {
+      display: inline-block;
+      padding: 0.9rem 2.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0f172a;
+      background: #38bdf8;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-open:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-open:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Selamat Datang</h1>
+    <p>Klik tombol di bawah untuk membuka halaman pembuka.</p>
+    <a href="pembuka.html" id="openBtn" class="btn-open">OPEN</a>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+
+    openBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.body.classList.add("fade-out");
+
+      setTimeout(() => {
+        window.location.href = this.href;
+      }, 350);
+    });
+  </script>
+</body>
+</html>
