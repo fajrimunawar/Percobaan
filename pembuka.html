@@ -219,9 +219,10 @@
                 overflow: hidden;
             }
 
+            /* Banner atas diperbesar agar proporsinya lebih dominan dan seimbang */
             .top-banner-bg {
                 width: 100%;
-                height: 300px;
+                height: 335px;
                 background-size: 100% 100%;
                 background-position: top center;
             }
@@ -231,21 +232,22 @@
                 height: 44px;
             }
 
+            /* Area 3 kotak diperkecil sedikit agar tidak terlalu tinggi/besar dibanding banner atas */
             .boxes-container {
                 flex: 1;
                 width: 100%;
                 min-height: 0;
-                padding: 12px 20px 14px;
-                align-items: stretch;
+                padding: 14px 24px 16px;
+                align-items: center;
             }
 
             .boxes-section {
                 width: 100%;
-                max-width: 100%;
+                max-width: 1260px;
                 height: 100%;
-                max-height: none;
+                max-height: 285px;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 18px;
+                gap: 20px;
                 align-items: stretch;
             }
 
@@ -262,33 +264,15 @@
                 padding: 0;
             }
 
-            /* Kotak Kiri & Kanan: FULL semua sisi kiri-kanan & atas-bawah kelihatan semua tanpa kepotong */
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
+            /* Ketiga gambar (kiri, tengah, kanan) full memenuhi kotak tanpa terpotong */
+            .boxes-section .box-card .box-media img {
                 width: 100% !important;
                 height: 100% !important;
-                max-width: none !important;
-                max-height: none !important;
                 object-fit: fill !important;
             }
 
-            /* Kotak Tengah (Logo): utuh & pas di tengah kotak */
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 6px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-                object-position: center;
-            }
-
             .box-footer {
-                padding: 11px 12px;
+                padding: 10px 12px;
             }
 
             .box-title {
@@ -314,7 +298,7 @@
 
             .top-banner-bg {
                 width: 100%;
-                height: 250px;
+                height: 270px;
                 background-size: 100% 100%;
                 background-position: top center;
             }
@@ -327,17 +311,17 @@
             .boxes-container {
                 flex: none;
                 width: 100%;
-                padding: 20px 24px 28px;
+                padding: 18px 24px 28px;
                 align-items: flex-start;
             }
 
             .boxes-section {
                 width: 100%;
-                max-width: 580px;
+                max-width: 540px;
                 height: auto;
                 max-height: none;
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 18px;
             }
 
             .box-card {
@@ -347,37 +331,22 @@
             .box-media {
                 flex: none;
                 width: 100%;
-                height: 250px;
+                height: 220px;
                 padding: 0;
             }
 
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
+            .boxes-section .box-card .box-media img {
                 width: 100% !important;
                 height: 100% !important;
                 object-fit: fill !important;
             }
 
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 8px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-                object-position: center;
-            }
-
             .box-footer {
-                padding: 12px 14px;
+                padding: 11px 14px;
             }
 
             .box-title {
-                font-size: 16px;
+                font-size: 15.5px;
             }
 
             .box-action {
@@ -399,7 +368,7 @@
 
             .top-banner-bg {
                 width: 100%;
-                height: 165px;
+                height: 180px;
                 background-size: 100% 100%;
                 background-position: center;
             }
@@ -424,7 +393,7 @@
                 height: auto;
                 max-height: none;
                 gap: 16px;
-                max-width: 460px;
+                max-width: 440px;
             }
 
             .box-card {
@@ -434,29 +403,14 @@
             .box-media {
                 flex: none;
                 width: 100%;
-                height: 210px;
+                height: 195px;
                 padding: 0;
             }
 
-            .boxes-section .box-card:nth-child(1) .box-media img,
-            .boxes-section .box-card:nth-child(3) .box-media img {
+            .boxes-section .box-card .box-media img {
                 width: 100% !important;
                 height: 100% !important;
                 object-fit: fill !important;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media {
-                padding: 6px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .boxes-section .box-card:nth-child(2) .box-media img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-                object-position: center;
             }
         }
     </style>
@@ -496,10 +450,10 @@
                 </div>
             </div>
 
-            <!-- Kotak Tengah -->
+            <!-- Kotak Tengah: Ganti src di bawah dengan nama file gambar foto baru Anda -->
             <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
                 <div class="box-media">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="STRUKTUR INTI" onerror="this.style.display='none'">
+                    <img src="NAMA_FILE_GAMBAR_TENGAH.png" alt="STRUKTUR INTI" onerror="this.style.display='none'">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">STRUKTUR INTI</div>
