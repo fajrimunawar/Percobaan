@@ -6,6 +6,8 @@
     <!-- Cegah gambar muncul di Google Gambar, tetap izinkan halaman masuk hasil pencarian web -->
     <meta name="robots" content="index, follow, noimageindex">
     <meta name="googlebot" content="index, follow, noimageindex">
+    <!-- Tanpa pratinjau gambar besar pada hasil pencarian -->
+    <meta name="google" content="max-image-preview:none">
     <title>PENGETAHUAN INFOTRINK</title>
     <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
@@ -35,6 +37,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        /* Proteksi gambar: tidak bisa dipilih / diblok / di-drag (tanpa mengubah tampilan) */
+        img {
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
         }
 
         html {
@@ -776,7 +787,7 @@
             </div>
             <div class="hero-right">
                 <div class="hero-frame">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="Meja belajar dengan bola dunia dan buku" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="Meja belajar dengan bola dunia dan buku" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
             </div>
         </section>
@@ -888,7 +899,7 @@
 
             <aside class="identity-aside">
                 <div class="emblem-box">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="aside-label">IDENTITAS INFOTRINK</div>
                 <ul class="aside-pills">
@@ -912,5 +923,36 @@
     <footer class="copyright-bar">
         © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
     </footer>
+
+    <script>
+        /* =========================================================
+           PROTEKSI GAMBAR
+           - Klik kanan dimatikan di SELURUH halaman: tidak ada
+             menu apa pun yang muncul
+           - Gambar tidak bisa di-drag keluar halaman
+           - Salin gambar (copy) dinonaktifkan
+           - "Simpan gambar sebagai" tidak muncul karena gambar
+             tidak lagi menjadi target klik (pointer-events: none)
+           ========================================================= */
+        (function () {
+            document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            document.addEventListener('dragstart', function (e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            document.addEventListener('copy', function (e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') e.preventDefault();
+            });
+        })();
+    </script>
 </body>
 </html>
