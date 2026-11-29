@@ -10,9 +10,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    <!-- Preload aset utama agar tampil instan tanpa loading -->
+    <link rel="preload" as="image" href="file_0000000005b0821198b8019f43a73116.webp">
+    <link rel="preload" as="image" href="Ruang Baca Perpustakaan Klasik.png">
+    <link rel="preload" as="image" href="Modern Study Desk with Globe and Books.png">
 
+    <style>
         * {
             margin: 0;
             padding: 0;
@@ -24,7 +27,7 @@
             height: 100dvh;
             overflow: hidden;
             background-color: #eef3fa;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif;
             display: flex;
             flex-direction: column;
         }
@@ -153,7 +156,7 @@
             overflow: hidden;
             cursor: pointer;
             text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: none;
         }
 
         .box-card:hover {
@@ -202,7 +205,7 @@
             font-size: 13px;
             font-weight: 600;
             letter-spacing: 0.4px;
-            transition: color 0.2s ease;
+            transition: none;
         }
 
         .box-card:hover .box-action {
@@ -372,7 +375,7 @@
             <!-- Kotak Kiri -->
             <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
                 <div class="box-media">
-                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK">
+                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">PENGETAHUAN INFOTRINK</div>
@@ -383,7 +386,7 @@
             <!-- Kotak Tengah -->
             <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">STRUKTUR INTI</div>
@@ -394,7 +397,7 @@
             <!-- Kotak Kanan -->
             <div class="box-card" onclick="bukaIsi('kontak.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">KONTAK & KONFIRMASI</div>
