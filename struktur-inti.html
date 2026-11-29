@@ -21,7 +21,7 @@
             --paper-warm: #F3ECE0;
             --surface: #FFFFFF;
             --ink: #162436;
-            --ink-muted: #32445C;
+            --ink-muted: #2E4057;
         }
 
         *, *::before, *::after {
@@ -143,7 +143,7 @@
             justify-items: center;
         }
 
-        /* GARIS PENGHUBUNG BERUNDAK HALUS (TIDAK KAKU LURUS MATI) */
+        /* GARIS PENGHUBUNG BERUNDAK HALUS MENYAMBUNG KE KOTAK TENGAH */
         .connector-lines {
             position: absolute;
             inset: 0;
@@ -374,7 +374,7 @@
             border-left: 3px solid var(--gold);
         }
 
-        /* ===== 5. TATA LETAK ASIMETRIS BERTINGKAT (BARU, TIDAK KOTAK KEMBAR) ===== */
+        /* ===== 5. TATA LETAK ASIMETRIS BERTINGKAT (ANGKA DI SEBELAH JUDUL) ===== */
         .asymmetric-flow {
             width: 100%;
             display: grid;
@@ -393,7 +393,7 @@
             padding: 44px 40px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
         }
 
         .flow-row:first-child {
@@ -405,20 +405,31 @@
             background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
         }
 
-        .roman-step {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            color: var(--gold);
+        .heading-inline {
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.45);
         }
 
-        .flow-row h2 {
+        .side-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 2.6vw, 32px);
+            font-weight: 700;
+            color: var(--gold);
+            flex-shrink: 0;
+            line-height: 1.1;
+        }
+
+        .heading-inline h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(28px, 3vw, 38px);
             font-weight: 700;
             line-height: 1.15;
             color: var(--navy-core);
+            flex: 1;
         }
 
         .flow-row p {
@@ -430,7 +441,7 @@
             text-justify: inter-word;
         }
 
-        /* BILAH SAMPING KANAN BERBENTUK STRIP VERTIKAL */
+        /* BILAH SAMPING KANAN */
         .flow-right-rail {
             width: 100%;
             padding: 40px 28px;
@@ -460,7 +471,7 @@
 
         .rail-points li {
             font-size: 13.5px;
-            line-height: 1.65;
+            line-height: 1.7;
             color: #E7EEF7;
             padding: 12px 14px;
             background: rgba(255, 255, 255, 0.05);
@@ -597,44 +608,50 @@
     <!-- PENGANTAR SINGKAT -->
     <section class="lead-band">
         <p>
-            Peta ini memperlihatkan bagaimana berbagai jalur keberadaan, gagasan, dan entitas tidak dibiarkan berjalan terpisah secara acak, melainkan disusun berpusat pada INFOTRINK agar arah keterhubungannya dapat terbaca jelas sejak pertama kali dilihat.
+            Susunan ini memperlihatkan bagaimana berbagai jalur keberadaan, gagasan, pemikiran, dan entitas tidak dibiarkan berjalan terpisah secara acak, melainkan dihimpun berpusat pada INFOTRINK agar arah keterhubungannya terbaca jelas dalam satu kesatuan ruang.
         </p>
     </section>
 
     <main class="network-stage">
-        <!-- GARIS PENGHUBUNG BERUNDAK HALUS KE KOTAK TENGAH INFOTRINK -->
+        <!-- GARIS PENGHUBUNG BERUNDAK HALUS MENYAMBUNG KE KOTAK TENGAH INFOTRINK -->
         <svg class="connector-lines" viewBox="0 0 1440 750" preserveAspectRatio="none" aria-hidden="true">
             <defs>
                 <linearGradient id="structGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#C9A227" stop-opacity="0.9" />
-                    <stop offset="55%" stop-color="#1E5AA8" stop-opacity="0.75" />
-                    <stop offset="100%" stop-color="#C9A227" stop-opacity="0.9" />
+                    <stop offset="0%" stop-color="#C9A227" stop-opacity="0.92" />
+                    <stop offset="55%" stop-color="#1E5AA8" stop-opacity="0.82" />
+                    <stop offset="100%" stop-color="#C9A227" stop-opacity="0.92" />
                 </linearGradient>
             </defs>
 
-            <!-- Kiri Atas ke Tengah -->
-            <path d="M 245 140 L 420 140 L 505 340 L 650 340" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Kiri Atas menyambung ke sisi kiri kotak INFOTRINK -->
+            <path d="M 245 140 L 425 140 L 505 335 L 522 335" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="245" cy="140" r="4.5" fill="#C9A227" />
+            <circle cx="522" cy="335" r="4" fill="#1E5AA8" />
 
-            <!-- Kanan Atas ke Tengah -->
-            <path d="M 1195 145 L 1020 145 L 935 340 L 790 340" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Kanan Atas menyambung ke sisi kanan kotak INFOTRINK -->
+            <path d="M 1195 145 L 1015 145 L 935 335 L 918 335" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="1195" cy="145" r="4.5" fill="#C9A227" />
+            <circle cx="918" cy="335" r="4" fill="#1E5AA8" />
 
-            <!-- Kiri Bawah ke Tengah -->
-            <path d="M 355 375 L 510 375 L 555 375 L 650 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Kiri Bawah menyambung ke sisi kiri kotak INFOTRINK -->
+            <path d="M 355 375 L 475 375 L 522 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="355" cy="375" r="4.5" fill="#1E5AA8" />
+            <circle cx="522" cy="375" r="4" fill="#C9A227" />
 
-            <!-- Kanan Bawah ke Tengah -->
-            <path d="M 1085 375 L 930 375 L 885 375 L 790 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Kanan Bawah menyambung ke sisi kanan kotak INFOTRINK -->
+            <path d="M 1085 375 L 965 375 L 918 375" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="1085" cy="375" r="4.5" fill="#1E5AA8" />
+            <circle cx="918" cy="375" r="4" fill="#C9A227" />
 
-            <!-- Bawah Kiri ke Tengah -->
-            <path d="M 330 615 L 470 615 L 555 420 L 665 420" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Bawah Kiri menyambung ke sisi kiri bawah kotak INFOTRINK -->
+            <path d="M 330 615 L 465 615 L 505 425 L 522 425" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="330" cy="615" r="4.5" fill="#C9A227" />
+            <circle cx="522" cy="425" r="4" fill="#1E5AA8" />
 
-            <!-- Bawah Kanan ke Tengah -->
-            <path d="M 1110 615 L 970 615 L 885 420 L 775 420" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Bawah Kanan menyambung ke sisi kanan bawah kotak INFOTRINK -->
+            <path d="M 1110 615 L 975 615 L 935 425 L 918 425" fill="none" stroke="url(#structGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="1110" cy="615" r="4.5" fill="#C9A227" />
+            <circle cx="918" cy="425" r="4" fill="#1E5AA8" />
         </svg>
 
         <!-- 1. KIRI ATAS: TIKTOK -->
@@ -708,49 +725,53 @@
         </blockquote>
     </section>
 
-    <!-- TATA LETAK ASIMETRIS BERTINGKAT + BILAH SAMPING -->
+    <!-- TATA LETAK ASIMETRIS BERTINGKAT (ANGKA DI SEBELAH JUDUL) -->
     <section class="asymmetric-flow">
         <div class="flow-left">
             <article class="flow-row">
-                <span class="roman-step">I</span>
-                <h2>Mengapa Ada Titik Pusat di Tengah</h2>
+                <div class="heading-inline">
+                    <span class="side-num">I</span>
+                    <h2>Pusat Penghubung dalam Satu Kesatuan</h2>
+                </div>
                 <p>
-                    Ketika berbagai aktivitas, pemikiran, dan ruang bertumbuh di tempat yang berbeda, benang merahnya sering kali mudah terputus. Menempatkan INFOTRINK di pusat struktur memberi satu pegangan utama agar seluruh pergerakan di sekelilingnya memiliki tempat kembali yang jelas.
+                    Berbagai bentuk aktivitas, gagasan, dan ruang keberadaan sering kali tumbuh di tempat yang berbeda sehingga mudah terpecah apabila tidak memiliki satu titik temu yang jelas. INFOTRINK hadir di pusat susunan ini untuk mempertemukan ragam jalur tersebut dalam satu lingkungan yang saling terhubung.
                 </p>
                 <p>
-                    Setiap jalur yang terhubung tetap membawa karakter dan fungsinya sendiri, namun tidak lagi berdiri sebagai potongan lepas yang saling membelakangi.
+                    Setiap bagian tetap membawa karakter dan fungsinya masing-masing, namun keberadaannya tidak lagi berdiri terpisah tanpa keterkaitan dengan keseluruhan perjalanan wadah.
                 </p>
             </article>
 
             <article class="flow-row">
-                <span class="roman-step">II</span>
-                <h2>Bagaimana Jaringan Ini Terus Bertumbuh</h2>
+                <div class="heading-inline">
+                    <span class="side-num">II</span>
+                    <h2>Kesinambungan Proses dan Perkembangan</h2>
+                </div>
                 <p>
-                    Struktur terhubung tidak dimaksudkan untuk mengunci ruang gerak dalam batas yang kaku. Sebaliknya, kerangka ini memudahkan penambahan arah dan perkembangan baru di kemudian hari tanpa membuat susunannya menjadi berantakan atau kehilangan identitas inti.
+                    Sebuah perjalanan tidak berhenti pada satu titik atau satu bentuk saja, melainkan terus bergerak dari proses awal, perintisan, penyempurnaan, hingga perkembangan baru yang menyertainya. Susunan yang terhubung menjaga agar setiap tahapan tetap memiliki jejak dan kesinambungan arah.
                 </p>
                 <p>
-                    Seiring berjalannya waktu, keterkaitan antarbagian justru memperjelas perjalanan keseluruhan—dari awal gagasan dirumuskan, diolah dalam proses, hingga berkembang menjadi bentuk yang lebih matang.
+                    Dengan kerangka yang teratur dan terbuka terhadap pertumbuhan, penambahan ruang maupun perkembangan di kemudian hari dapat menyatu tanpa mengaburkan identitas utama INFOTRINK.
                 </p>
             </article>
         </div>
 
         <aside class="flow-right-rail">
             <div>
-                <h2 class="rail-heading">Benang Merah Kerangka</h2>
+                <h2 class="rail-heading">Arah Susunan Wadah</h2>
             </div>
             <ul class="rail-points">
-                <li>Menghubungkan titik-titik yang tersebar tanpa menghapus kekhasan masing-masing.</li>
-                <li>Menjaga agar proses dan perkembangan tetap terbaca dalam satu kesatuan arah.</li>
-                <li>Menyediakan susunan yang teratur agar perluasan ruang tetap terkendali.</li>
+                <li>Menyatukan keberadaan yang tersebar dalam satu titik acuan yang terarah.</li>
+                <li>Menjaga keterkaitan antara proses yang berjalan dan perkembangan yang dibentuk.</li>
+                <li>Mempertahankan keteraturan struktur saat ruang lingkup terus bertambah.</li>
             </ul>
-            <div class="rail-footer-note">Kesatuan Struktur INFOTRINK</div>
+            <div class="rail-footer-note">INFOTRINK Terpadu</div>
         </aside>
     </section>
 
     <!-- PENUTUP HALAMAN -->
     <section class="closing-strip">
         <p>
-            Dengan susunan yang terhubung ini, keseluruhan ruang INFOTRINK terbaca bukan sekadar kumpulan tautan, melainkan satu kesatuan peta perjalanan yang saling menguatkan dan terus bergerak maju.
+            Melalui keterhubungan yang terstruktur ini, setiap bagian menjadi bagian utuh dari satu perjalanan besar INFOTRINK yang saling melengkapi, terarah, dan berkesinambungan dari waktu ke waktu.
         </p>
     </section>
 
