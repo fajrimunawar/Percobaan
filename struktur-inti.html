@@ -133,11 +133,10 @@
             border-bottom: 2px solid var(--gold);
             display: grid;
             grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.25fr) minmax(180px, 1fr);
-            gap: 28px 68px;
+            gap: 28px 72px;
             align-items: center;
         }
 
-        /* LAPISAN GARIS HITAM DARI TIAP KOTAK KE KOTAK PUSAT */
         .connector-overlay {
             position: absolute;
             top: 0;
@@ -726,12 +725,12 @@
                 svg.setAttribute('height', h);
                 svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-                const cLeft = cRect.left - sRect.left;
-                const cRight = cRect.right - sRect.left;
-                const cTop = cRect.top - sRect.top;
-                const cBottom = cRect.bottom - sRect.top;
-                const cMidY = (cTop + cBottom) / 2;
-                const cMidX = (cLeft + cRight) / 2;
+                const cLeft = Math.round(cRect.left - sRect.left);
+                const cRight = Math.round(cRect.right - sRect.left);
+                const cTop = Math.round(cRect.top - sRect.top);
+                const cBottom = Math.round(cRect.bottom - sRect.top);
+                const cMidY = Math.round((cTop + cBottom) / 2);
+                const cMidX = Math.round((cLeft + cRight) / 2);
 
                 const isStacked = window.innerWidth <= 820;
                 let markup = '';
@@ -742,27 +741,39 @@
                     const slot = parseInt(box.getAttribute('data-slot') || '1', 10);
 
                     if (!isStacked) {
-                        const bMidY = (bRect.top + bRect.bottom) / 2 - sRect.top;
-                        const targetY = cMidY + (slot - 1) * 34;
+                        const bMidY = Math.round((bRect.top + bRect.bottom) / 2 - sRect.top);
 
-                        if (side === 'left') {
-                            const startX = bRect.right - sRect.left;
-                            const bend1X = startX + 18;
-                            const bend2X = cLeft - 18;
-                            markup += `<path d="M ${startX} ${bMidY} L ${bend1X} ${bMidY} L ${bend2X} ${targetY} L ${cLeft} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
-                            markup += `<circle cx="${cLeft}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                        if (slot === 1) {
+                            /* Baris tengah (X & PT JRI MUNAWAR GROUP): garis lurus horizontal datar */
+                            if (side === 'left') {
+                                const startX = Math.round(bRect.right - sRect.left);
+                                markup += `<line x1="${startX}" y1="${bMidY}" x2="${cLeft}" y2="${bMidY}" stroke="#000000" stroke-width="2" />`;
+                                markup += `<circle cx="${cLeft}" cy="${bMidY}" r="3.5" fill="#000000" />`;
+                            } else {
+                                const startX = Math.round(bRect.left - sRect.left);
+                                markup += `<line x1="${startX}" y1="${bMidY}" x2="${cRight}" y2="${bMidY}" stroke="#000000" stroke-width="2" />`;
+                                markup += `<circle cx="${cRight}" cy="${bMidY}" r="3.5" fill="#000000" />`;
+                            }
                         } else {
-                            const startX = bRect.left - sRect.left;
-                            const bend1X = startX - 18;
-                            const bend2X = cRight + 18;
-                            markup += `<path d="M ${startX} ${bMidY} L ${bend1X} ${bMidY} L ${bend2X} ${targetY} L ${cRight} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
-                            markup += `<circle cx="${cRight}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                            /* Baris atas & bawah: keluar lurus lalu berbelok rapi ke sisi kotak pusat */
+                            const targetY = slot === 0 ? cMidY - 56 : cMidY + 56;
+                            if (side === 'left') {
+                                const startX = Math.round(bRect.right - sRect.left);
+                                const elbowX = Math.round((startX + cLeft) / 2);
+                                markup += `<path d="M ${startX} ${bMidY} L ${elbowX} ${bMidY} L ${elbowX} ${targetY} L ${cLeft} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
+                                markup += `<circle cx="${cLeft}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                            } else {
+                                const startX = Math.round(bRect.left - sRect.left);
+                                const elbowX = Math.round((startX + cRight) / 2);
+                                markup += `<path d="M ${startX} ${bMidY} L ${elbowX} ${bMidY} L ${elbowX} ${targetY} L ${cRight} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
+                                markup += `<circle cx="${cRight}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                            }
                         }
                     } else {
-                        const bTop = bRect.top - sRect.top;
-                        const bMidX = (bRect.left + bRect.right) / 2 - sRect.left;
-                        const spreadX = cMidX + (slot - 1) * 28;
-                        const midGapY = (cBottom + bTop) / 2;
+                        const bTop = Math.round(bRect.top - sRect.top);
+                        const bMidX = Math.round((bRect.left + bRect.right) / 2 - sRect.left);
+                        const spreadX = cMidX + (slot - 1) * 32;
+                        const midGapY = Math.round((cBottom + bTop) / 2);
 
                         markup += `<path d="M ${bMidX} ${bTop} L ${bMidX} ${midGapY} L ${spreadX} ${midGapY} L ${spreadX} ${cBottom}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
                         markup += `<circle cx="${spreadX}" cy="${cBottom}" r="3.5" fill="#000000" />`;
