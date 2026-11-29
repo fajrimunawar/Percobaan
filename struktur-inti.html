@@ -126,15 +126,27 @@
         .network-stage {
             position: relative;
             width: 100%;
-            padding: 52px 32px;
+            padding: 56px 32px;
             background:
                 radial-gradient(circle at 50% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 65%),
                 var(--paper-light);
             border-bottom: 2px solid var(--gold);
             display: grid;
-            grid-template-columns: minmax(190px, 1fr) 48px minmax(280px, 1.2fr) 48px minmax(190px, 1fr);
-            gap: 24px 0;
+            grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.25fr) minmax(180px, 1fr);
+            gap: 28px 68px;
             align-items: center;
+        }
+
+        /* LAPISAN GARIS HITAM DARI TIAP KOTAK KE KOTAK PUSAT */
+        .connector-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            display: block;
         }
 
         .side-column {
@@ -144,82 +156,6 @@
             flex-direction: column;
             gap: 28px;
             width: 100%;
-        }
-
-        .side-item {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-
-        .side-column-left .side-item {
-            justify-content: flex-start;
-        }
-
-        .side-column-right .side-item {
-            justify-content: flex-end;
-        }
-
-        /* GARIS PENGHUBUNG HITAM DARI KARTU KIRI KE JALUR BUS KIRI */
-        .side-column-left .side-item::after {
-            content: "";
-            position: relative;
-            flex: 1;
-            min-width: 24px;
-            height: 2px;
-            background-color: var(--line-black);
-        }
-
-        /* GARIS PENGHUBUNG HITAM DARI JALUR BUS KANAN KE KARTU KANAN */
-        .side-column-right .side-item::before {
-            content: "";
-            position: relative;
-            flex: 1;
-            min-width: 24px;
-            height: 2px;
-            background-color: var(--line-black);
-        }
-
-        /* JALUR BUS VERTIKAL HITAM KIRI & KANAN */
-        .bus-track {
-            position: relative;
-            height: 76%;
-            min-height: 360px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-        }
-
-        .bus-line-vertical {
-            width: 2px;
-            height: 100%;
-            background-color: var(--line-black);
-        }
-
-        /* GARIS PENGHUBUNG DARI BUS VERTIKAL KE SISI KIRI & KANAN KOTAK PUSAT */
-        .bus-track-left::after {
-            content: "";
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50%;
-            height: 2px;
-            background-color: var(--line-black);
-        }
-
-        .bus-track-right::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50%;
-            height: 2px;
-            background-color: var(--line-black);
         }
 
         .center-column {
@@ -235,7 +171,7 @@
         .node-box {
             position: relative;
             background-color: var(--surface);
-            border: 2px solid var(--navy-core);
+            border: 2px solid var(--line-black);
             color: var(--navy-core);
             text-decoration: none;
             display: flex;
@@ -251,36 +187,42 @@
             border-radius: 16px 4px 16px 4px;
             width: 100%;
             max-width: 235px;
+            align-self: flex-start;
         }
 
         .node-x {
             border-radius: 4px 18px 4px 18px;
             width: 100%;
             max-width: 255px;
+            align-self: flex-end;
         }
 
         .node-geinia {
             border-radius: 20px 20px 6px 6px;
             width: 100%;
             max-width: 245px;
+            align-self: center;
         }
 
         .node-youtube {
             border-radius: 4px 16px 4px 16px;
             width: 100%;
             max-width: 255px;
+            align-self: flex-end;
         }
 
         .node-jri {
             border-radius: 16px 4px 16px 4px;
             width: 100%;
             max-width: 245px;
+            align-self: flex-start;
         }
 
         .node-ig {
             border-radius: 6px 6px 20px 20px;
             width: 100%;
             max-width: 245px;
+            align-self: center;
         }
 
         .node-box:hover {
@@ -303,7 +245,7 @@
         .node-thumb {
             width: 100%;
             overflow: hidden;
-            border-bottom: 1.5px solid rgba(15, 41, 66, 0.2);
+            border-bottom: 1.5px solid rgba(0, 0, 0, 0.22);
             background-color: #FFFFFF;
             padding: 10px;
             display: flex;
@@ -562,34 +504,16 @@
             text-align: center;
         }
 
-        /* ===== RESPONSIF LAYAR SEMPIT / HP POTRET ===== */
-        @media (max-width: 768px) {
+        /* ===== RESPONSIF ===== */
+        @media (max-width: 820px) {
             .network-stage {
                 grid-template-columns: 1fr;
-                gap: 18px;
-                padding: 28px 20px;
-            }
-
-            .bus-track {
-                display: none;
+                gap: 44px;
+                padding: 36px 22px;
             }
 
             .center-column {
                 order: -1;
-            }
-
-            .side-column-left .side-item,
-            .side-column-right .side-item {
-                flex-direction: column;
-                justify-content: center;
-            }
-
-            .side-column-left .side-item::after,
-            .side-column-right .side-item::before {
-                flex: none;
-                min-width: 0;
-                width: 2px;
-                height: 18px;
             }
 
             .node-tiktok,
@@ -599,6 +523,7 @@
             .node-jri,
             .node-ig {
                 max-width: 100%;
+                align-self: stretch;
             }
 
             .asymmetric-flow {
@@ -649,48 +574,40 @@
         </p>
     </section>
 
-    <main class="network-stage">
-        <!-- KOLOM KIRI (3 SIMPUL + GARIS PENGHUBUNG HITAM) -->
-        <div class="side-column side-column-left">
-            <div class="side-item">
-                <a href="#tiktok" class="node-box node-tiktok">
-                    <div class="node-thumb">
-                        <img src="logo-tiktok.png" alt="TIKTOK">
-                    </div>
-                    <div class="node-title">TIKTOK</div>
-                    <div class="node-cta">Klik masuk ke TIKTOK</div>
-                </a>
-            </div>
+    <main class="network-stage" id="networkStage">
+        <!-- GARIS PENGHUBUNG HITAM DARI TIAP KOTAK KE KOTAK PUSAT -->
+        <svg class="connector-overlay" id="connectorOverlay" aria-hidden="true"></svg>
 
-            <div class="side-item">
-                <a href="#x" class="node-box node-x">
-                    <div class="node-thumb">
-                        <img src="logo-x.png" alt="X">
-                    </div>
-                    <div class="node-title">X</div>
-                    <div class="node-cta">Klik masuk ke X</div>
-                </a>
-            </div>
+        <!-- KOLOM KIRI (3 SIMPUL) -->
+        <div class="side-column">
+            <a href="#tiktok" class="node-box node-tiktok" data-connect="left" data-slot="0">
+                <div class="node-thumb">
+                    <img src="logo-tiktok.png" alt="TIKTOK">
+                </div>
+                <div class="node-title">TIKTOK</div>
+                <div class="node-cta">Klik masuk ke TIKTOK</div>
+            </a>
 
-            <div class="side-item">
-                <a href="#geinia-nasional" class="node-box node-geinia">
-                    <div class="node-thumb">
-                        <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL">
-                    </div>
-                    <div class="node-title">GEINIA NASIONAL</div>
-                    <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
-                </a>
-            </div>
-        </div>
+            <a href="#x" class="node-box node-x" data-connect="left" data-slot="1">
+                <div class="node-thumb">
+                    <img src="logo-x.png" alt="X">
+                </div>
+                <div class="node-title">X</div>
+                <div class="node-cta">Klik masuk ke X</div>
+            </a>
 
-        <!-- JALUR BUS HITAM KIRI KE KOTAK TENGAH -->
-        <div class="bus-track bus-track-left" aria-hidden="true">
-            <div class="bus-line-vertical"></div>
+            <a href="#geinia-nasional" class="node-box node-geinia" data-connect="left" data-slot="2">
+                <div class="node-thumb">
+                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL">
+                </div>
+                <div class="node-title">GEINIA NASIONAL</div>
+                <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
+            </a>
         </div>
 
         <!-- PUSAT TENGAH: INFOTRINK -->
         <div class="center-column">
-            <a href="index.html" class="node-box node-center">
+            <a href="index.html" class="node-box node-center" id="centerBox">
                 <div class="node-thumb">
                     <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK">
                 </div>
@@ -699,42 +616,31 @@
             </a>
         </div>
 
-        <!-- JALUR BUS HITAM KANAN KE KOTAK TENGAH -->
-        <div class="bus-track bus-track-right" aria-hidden="true">
-            <div class="bus-line-vertical"></div>
-        </div>
+        <!-- KOLOM KANAN (3 SIMPUL) -->
+        <div class="side-column">
+            <a href="#youtube" class="node-box node-youtube" data-connect="right" data-slot="0">
+                <div class="node-thumb">
+                    <img src="images.jpg" alt="YOUTUBE">
+                </div>
+                <div class="node-title">YOUTUBE</div>
+                <div class="node-cta">Klik masuk ke YOUTUBE</div>
+            </a>
 
-        <!-- KOLOM KANAN (3 SIMPUL + GARIS PENGHUBUNG HITAM) -->
-        <div class="side-column side-column-right">
-            <div class="side-item">
-                <a href="#youtube" class="node-box node-youtube">
-                    <div class="node-thumb">
-                        <img src="images.jpg" alt="YOUTUBE">
-                    </div>
-                    <div class="node-title">YOUTUBE</div>
-                    <div class="node-cta">Klik masuk ke YOUTUBE</div>
-                </a>
-            </div>
+            <a href="#pt-jri-munawar-group" class="node-box node-jri" data-connect="right" data-slot="1">
+                <div class="node-thumb">
+                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP">
+                </div>
+                <div class="node-title">PT JRI MUNAWAR GROUP</div>
+                <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
+            </a>
 
-            <div class="side-item">
-                <a href="#pt-jri-munawar-group" class="node-box node-jri">
-                    <div class="node-thumb">
-                        <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP">
-                    </div>
-                    <div class="node-title">PT JRI MUNAWAR GROUP</div>
-                    <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
-                </a>
-            </div>
-
-            <div class="side-item">
-                <a href="#instagram" class="node-box node-ig">
-                    <div class="node-thumb">
-                        <img src="logo-instagram.png" alt="INSTAGRAM">
-                    </div>
-                    <div class="node-title">INSTAGRAM</div>
-                    <div class="node-cta">Klik masuk ke INSTAGRAM</div>
-                </a>
-            </div>
+            <a href="#instagram" class="node-box node-ig" data-connect="right" data-slot="2">
+                <div class="node-thumb">
+                    <img src="logo-instagram.png" alt="INSTAGRAM">
+                </div>
+                <div class="node-title">INSTAGRAM</div>
+                <div class="node-cta">Klik masuk ke INSTAGRAM</div>
+            </a>
         </div>
     </main>
 
@@ -798,5 +704,87 @@
     <footer class="copyright-bar">
         © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
     </footer>
+
+    <script>
+        (function () {
+            const stage = document.getElementById('networkStage');
+            const svg = document.getElementById('connectorOverlay');
+            const centerBox = document.getElementById('centerBox');
+            const boxes = document.querySelectorAll('.node-box[data-connect]');
+
+            function renderLines() {
+                if (!stage || !svg || !centerBox) return;
+
+                const sRect = stage.getBoundingClientRect();
+                const cRect = centerBox.getBoundingClientRect();
+                if (sRect.width <= 0 || sRect.height <= 0 || cRect.width <= 0) return;
+
+                const w = Math.round(sRect.width);
+                const h = Math.round(sRect.height);
+
+                svg.setAttribute('width', w);
+                svg.setAttribute('height', h);
+                svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+                const cLeft = cRect.left - sRect.left;
+                const cRight = cRect.right - sRect.left;
+                const cTop = cRect.top - sRect.top;
+                const cBottom = cRect.bottom - sRect.top;
+                const cMidY = (cTop + cBottom) / 2;
+                const cMidX = (cLeft + cRight) / 2;
+
+                const isStacked = window.innerWidth <= 820;
+                let markup = '';
+
+                boxes.forEach((box) => {
+                    const bRect = box.getBoundingClientRect();
+                    const side = box.getAttribute('data-connect');
+                    const slot = parseInt(box.getAttribute('data-slot') || '1', 10);
+
+                    if (!isStacked) {
+                        const bMidY = (bRect.top + bRect.bottom) / 2 - sRect.top;
+                        const targetY = cMidY + (slot - 1) * 34;
+
+                        if (side === 'left') {
+                            const startX = bRect.right - sRect.left;
+                            const bend1X = startX + 18;
+                            const bend2X = cLeft - 18;
+                            markup += `<path d="M ${startX} ${bMidY} L ${bend1X} ${bMidY} L ${bend2X} ${targetY} L ${cLeft} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
+                            markup += `<circle cx="${cLeft}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                        } else {
+                            const startX = bRect.left - sRect.left;
+                            const bend1X = startX - 18;
+                            const bend2X = cRight + 18;
+                            markup += `<path d="M ${startX} ${bMidY} L ${bend1X} ${bMidY} L ${bend2X} ${targetY} L ${cRight} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
+                            markup += `<circle cx="${cRight}" cy="${targetY}" r="3.5" fill="#000000" />`;
+                        }
+                    } else {
+                        const bTop = bRect.top - sRect.top;
+                        const bMidX = (bRect.left + bRect.right) / 2 - sRect.left;
+                        const spreadX = cMidX + (slot - 1) * 28;
+                        const midGapY = (cBottom + bTop) / 2;
+
+                        markup += `<path d="M ${bMidX} ${bTop} L ${bMidX} ${midGapY} L ${spreadX} ${midGapY} L ${spreadX} ${cBottom}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
+                        markup += `<circle cx="${spreadX}" cy="${cBottom}" r="3.5" fill="#000000" />`;
+                    }
+                });
+
+                svg.innerHTML = markup;
+            }
+
+            window.addEventListener('DOMContentLoaded', renderLines);
+            window.addEventListener('load', renderLines);
+            window.addEventListener('resize', renderLines);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(renderLines);
+            }
+            if (typeof ResizeObserver !== 'undefined' && stage) {
+                const ro = new ResizeObserver(renderLines);
+                ro.observe(stage);
+            }
+            setTimeout(renderLines, 80);
+            setTimeout(renderLines, 300);
+        })();
+    </script>
 </body>
 </html>
