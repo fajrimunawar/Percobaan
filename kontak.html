@@ -117,6 +117,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
+            align-items: stretch;
         }
 
         .quick-card {
@@ -181,6 +182,14 @@
             color: var(--navy-core);
         }
 
+        .quick-content-block {
+            margin-top: 12px;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         .quick-value {
             font-size: 15px;
             font-weight: 700;
@@ -197,17 +206,15 @@
         .phone-split-list {
             display: flex;
             flex-direction: column;
-            gap: 9px;
-            margin-top: 10px;
+            gap: 10px;
         }
 
         .phone-split-item {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 8px;
-            padding-bottom: 7px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            column-gap: 10px;
+            padding-bottom: 8px;
             border-bottom: 1px dashed #C8D6E6;
         }
 
@@ -217,22 +224,25 @@
         }
 
         .phone-tag {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--navy-core);
             background-color: #EAF0F8;
-            padding: 3px 8px;
+            padding: 4px 8px;
             border-radius: 4px;
             border: 1px solid #C8D6E6;
+            white-space: nowrap;
         }
 
         .phone-split-item a {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--blue-accent);
             text-decoration: none;
+            text-align: right;
+            white-space: nowrap;
         }
 
         .phone-split-item a:hover {
@@ -246,6 +256,8 @@
             color: var(--ink-body);
             text-align: justify;
             text-justify: inter-word;
+            padding-top: 10px;
+            border-top: 1px solid #E4ECF5;
         }
 
         /* PITA PERNYATAAN SINGKAT */
@@ -537,7 +549,7 @@
             text-justify: inter-word;
         }
 
-        /* TAMBAHAN BAGIAN BAWAH KHUSUS KONTAK & KONFIRMASI (BIAR TIDAK GANTUNG & HALAMAN PANJANG) */
+        /* TAMBAHAN BAGIAN BAWAH KHUSUS KONTAK & KONFIRMASI */
         .direct-dispatch-band {
             width: 100%;
             padding: 36px;
@@ -652,8 +664,13 @@
             text-align: center;
         }
 
+        @media (max-width: 1080px) {
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 960px) {
-            .quick-grid,
             .workspace-grid,
             .two-col-fields,
             .dispatch-inner,
@@ -698,6 +715,10 @@
                 padding-left: 20px;
                 padding-right: 20px;
             }
+
+            .phone-split-item a {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -723,7 +744,7 @@
                             </div>
                             <div class="quick-label">KONTAK EMAIL</div>
                         </div>
-                        <div style="margin-top: 10px;">
+                        <div class="quick-content-block">
                             <a href="mailto:muhfajrimunawar@gmail.com" class="quick-value">muhfajrimunawar@gmail.com</a>
                         </div>
                     </div>
@@ -742,19 +763,21 @@
                             </div>
                             <div class="quick-label">KONTAK TELEPON / PESAN</div>
                         </div>
-                        <div class="phone-split-list">
-                            <div class="phone-split-item">
-                                <span class="phone-tag">PERSONAL</span>
-                                <a href="tel:+6282254512722">+62 822-5451-2722</a>
-                            </div>
-                            <div class="phone-split-item">
-                                <span class="phone-tag">BISNIS / CADANGAN</span>
-                                <a href="tel:+6288994683783">+62 889-9468-3783</a>
+                        <div class="quick-content-block">
+                            <div class="phone-split-list">
+                                <div class="phone-split-item">
+                                    <span class="phone-tag">PERSONAL</span>
+                                    <a href="tel:+6282254512722">+62 822-5451-2722</a>
+                                </div>
+                                <div class="phone-split-item">
+                                    <span class="phone-tag">BISNIS</span>
+                                    <a href="tel:+6288994683783">+62 889-9468-3783</a>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <p class="quick-note">
-                        Nomor personal dan jalur bisnis/cadangan untuk panggilan maupun pesan singkat sesuai keperluan.
+                        Nomor personal dan jalur bisnis untuk panggilan maupun pesan singkat sesuai keperluan.
                     </p>
                 </div>
 
@@ -769,8 +792,10 @@
                             </div>
                             <div class="quick-label">ALAMAT TEMPAT</div>
                         </div>
-                        <div class="quick-value" style="margin-top: 10px;">
-                            Jl. Karet Pasar No.22, Karet Kuningan Setiabudi , Jakarta Selatan 19240
+                        <div class="quick-content-block">
+                            <div class="quick-value">
+                                Jl. Karet Pasar No.22, Karet Kuningan Setiabudi , Jakarta Selatan 19240
+                            </div>
                         </div>
                     </div>
                     <p class="quick-note">
@@ -859,9 +884,9 @@
                 </div>
 
                 <div class="guide-item">
-                    <h3>ALAMAT TEMPAT & TELEPON</h3>
+                    <h3>ALAMAT TEMPAT &amp; TELEPON</h3>
                     <p>
-                        Alamat tempat berada di Jl. Karet Pasar No.22, Karet Kuningan Setiabudi , Jakarta Selatan 19240, dengan kontak telepon personal +62 822-5451-2722 serta bisnis/cadangan +62 889-9468-3783.
+                        Alamat tempat berada di Jl. Karet Pasar No.22, Karet Kuningan Setiabudi , Jakarta Selatan 19240, dengan kontak telepon personal +62 822-5451-2722 serta bisnis +62 889-9468-3783.
                     </p>
                 </div>
             </aside>
@@ -873,13 +898,13 @@
                 <div class="dispatch-copy">
                     <h2>Jalur Koordinasi &amp; Tindak Lanjut</h2>
                     <p>
-                        Apabila keperluan konfirmasi membutuhkan tindak lanjut cepat di luar pengisian formulir, tersedia akses langsung ke alamat email resmi maupun jalur telepon personal dan bisnis/cadangan agar komunikasi tetap terjaga.
+                        Apabila keperluan konfirmasi membutuhkan tindak lanjut cepat di luar pengisian formulir, tersedia akses langsung ke alamat email utama maupun jalur telepon personal dan bisnis agar komunikasi tetap terjaga.
                     </p>
                 </div>
                 <div class="dispatch-actions">
                     <a href="mailto:muhfajrimunawar@gmail.com" class="action-pill-link">Kirim Email Langsung</a>
                     <a href="tel:+6282254512722" class="action-pill-link">Telepon Personal</a>
-                    <a href="tel:+6288994683783" class="action-pill-link">Telepon Bisnis / Cadangan</a>
+                    <a href="tel:+6288994683783" class="action-pill-link">Telepon Bisnis</a>
                 </div>
             </div>
         </section>
