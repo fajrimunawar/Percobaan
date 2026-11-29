@@ -1,0 +1,17 @@
+# robots.txt - INFOTRINK
+# Upload file ini di folder utama (root) hosting, sejajar dengan index.html
+# Tujuan: gambar tidak muncul di Google Gambar, halaman web tetap bisa masuk pencarian
+
+# Blokir crawler khusus gambar Google: gambar tidak akan masuk Google Gambar
+User-agent: Googlebot-Image
+Disallow: /
+
+# Semua robot lain (termasuk Google web): tidak boleh mengindeks file gambar
+User-agent: *
+Disallow: /*.png$
+Disallow: /*.jpg$
+Disallow: /*.jpeg$
+Disallow: /*.webp$
+Disallow: /*.gif$
+
+# Halaman HTML tetap boleh di-crawl dan muncul di hasil pencarian web
