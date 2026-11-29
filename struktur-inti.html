@@ -6,6 +6,8 @@
     <!-- Cegah gambar muncul di Google Gambar, tetap izinkan halaman masuk hasil pencarian web -->
     <meta name="robots" content="index, follow, noimageindex">
     <meta name="googlebot" content="index, follow, noimageindex">
+    <!-- Tanpa pratinjau gambar besar pada hasil pencarian -->
+    <meta name="google" content="max-image-preview:none">
     <title>STRUKTUR INTI</title>
     <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
@@ -41,6 +43,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        /* Proteksi gambar: tidak bisa dipilih / diblok / di-drag (tanpa mengubah tampilan) */
+        img {
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
         }
 
         html {
@@ -624,7 +635,7 @@
         <div class="side-column">
             <a href="#tiktok" class="node-box node-tiktok" data-connect="left" data-slot="0">
                 <div class="node-thumb">
-                    <img src="logo-tiktok.png" alt="TIKTOK" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="logo-tiktok.png" alt="TIKTOK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">TIKTOK</div>
                 <div class="node-cta">Klik masuk ke TIKTOK</div>
@@ -632,7 +643,7 @@
 
             <a href="#x" class="node-box node-x" data-connect="left" data-slot="1">
                 <div class="node-thumb">
-                    <img src="logo-x.png" alt="X" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="logo-x.png" alt="X" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">X</div>
                 <div class="node-cta">Klik masuk ke X</div>
@@ -640,7 +651,7 @@
 
             <a href="#geinia-nasional" class="node-box node-geinia" data-connect="left" data-slot="2">
                 <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">GEINIA NASIONAL</div>
                 <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
@@ -651,7 +662,7 @@
         <div class="center-column">
             <a href="index.html" class="node-box node-center" id="centerBox">
                 <div class="node-thumb">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">INFOTRINK</div>
                 <div class="node-cta">Klik masuk ke inti INFOTRINK</div>
@@ -662,7 +673,7 @@
         <div class="side-column">
             <a href="#youtube" class="node-box node-youtube" data-connect="right" data-slot="0">
                 <div class="node-thumb">
-                    <img src="images.jpg" alt="YOUTUBE" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="images.jpg" alt="YOUTUBE" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">YOUTUBE</div>
                 <div class="node-cta">Klik masuk ke YOUTUBE</div>
@@ -670,7 +681,7 @@
 
             <a href="#pt-jri-munawar-group" class="node-box node-jri" data-connect="right" data-slot="1">
                 <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">PT JRI MUNAWAR GROUP</div>
                 <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
@@ -678,7 +689,7 @@
 
             <a href="#instagram" class="node-box node-ig" data-connect="right" data-slot="2">
                 <div class="node-thumb">
-                    <img src="logo-instagram.png" alt="INSTAGRAM" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="logo-instagram.png" alt="INSTAGRAM" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="node-title">INSTAGRAM</div>
                 <div class="node-cta">Klik masuk ke INSTAGRAM</div>
@@ -758,6 +769,38 @@
     <footer class="copyright-bar">
         © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
     </footer>
+
+    <script>
+        /* =========================================================
+           PROTEKSI GAMBAR
+           - Klik kanan pada gambar dinonaktifkan
+           - Gambar tidak bisa di-drag keluar halaman
+           - Salin gambar (copy) dinonaktifkan
+           - "Simpan gambar sebagai" tidak muncul karena gambar
+             tidak lagi menjadi target klik (pointer-events: none)
+           ========================================================= */
+        (function () {
+            /* Klik kanan dimatikan di SELURUH halaman: tidak ada menu apa pun yang muncul */
+            document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            function proteksiDrag(e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+
+            document.addEventListener('dragstart', proteksiDrag);
+            document.addEventListener('copy', function (e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') e.preventDefault();
+            });
+        })();
+    </script>
 
     <script>
         (function () {
