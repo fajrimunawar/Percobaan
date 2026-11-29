@@ -126,24 +126,15 @@
         .network-stage {
             position: relative;
             width: 100%;
-            padding: 52px 36px;
+            padding: 52px 32px;
             background:
                 radial-gradient(circle at 50% 50%, rgba(201, 162, 39, 0.08) 0%, transparent 65%),
                 var(--paper-light);
             border-bottom: 2px solid var(--gold);
             display: grid;
-            grid-template-columns: minmax(210px, 1fr) minmax(300px, 1.25fr) minmax(210px, 1fr);
-            gap: 28px 56px;
+            grid-template-columns: minmax(190px, 1fr) 48px minmax(280px, 1.2fr) 48px minmax(190px, 1fr);
+            gap: 24px 0;
             align-items: center;
-        }
-
-        .connector-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
         }
 
         .side-column {
@@ -155,6 +146,82 @@
             width: 100%;
         }
 
+        .side-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .side-column-left .side-item {
+            justify-content: flex-start;
+        }
+
+        .side-column-right .side-item {
+            justify-content: flex-end;
+        }
+
+        /* GARIS PENGHUBUNG HITAM DARI KARTU KIRI KE JALUR BUS KIRI */
+        .side-column-left .side-item::after {
+            content: "";
+            position: relative;
+            flex: 1;
+            min-width: 24px;
+            height: 2px;
+            background-color: var(--line-black);
+        }
+
+        /* GARIS PENGHUBUNG HITAM DARI JALUR BUS KANAN KE KARTU KANAN */
+        .side-column-right .side-item::before {
+            content: "";
+            position: relative;
+            flex: 1;
+            min-width: 24px;
+            height: 2px;
+            background-color: var(--line-black);
+        }
+
+        /* JALUR BUS VERTIKAL HITAM KIRI & KANAN */
+        .bus-track {
+            position: relative;
+            height: 76%;
+            min-height: 360px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .bus-line-vertical {
+            width: 2px;
+            height: 100%;
+            background-color: var(--line-black);
+        }
+
+        /* GARIS PENGHUBUNG DARI BUS VERTIKAL KE SISI KIRI & KANAN KOTAK PUSAT */
+        .bus-track-left::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 2px;
+            background-color: var(--line-black);
+        }
+
+        .bus-track-right::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 2px;
+            background-color: var(--line-black);
+        }
+
         .center-column {
             position: relative;
             z-index: 2;
@@ -162,7 +229,6 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: 100%;
         }
 
         /* GAYA SIMPUL BERVARIASI & BERKELAS */
@@ -181,41 +247,40 @@
             transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
         }
 
-        /* Variasi bentuk sudut antar simpul agar tidak seragam kaku */
         .node-tiktok {
             border-radius: 16px 4px 16px 4px;
-            max-width: 245px;
-            align-self: flex-start;
+            width: 100%;
+            max-width: 235px;
         }
 
         .node-x {
             border-radius: 4px 18px 4px 18px;
-            max-width: 265px;
-            align-self: flex-end;
+            width: 100%;
+            max-width: 255px;
         }
 
         .node-geinia {
             border-radius: 20px 20px 6px 6px;
-            max-width: 260px;
-            align-self: center;
+            width: 100%;
+            max-width: 245px;
         }
 
         .node-youtube {
             border-radius: 4px 16px 4px 16px;
-            max-width: 270px;
-            align-self: flex-end;
+            width: 100%;
+            max-width: 255px;
         }
 
         .node-jri {
             border-radius: 16px 4px 16px 4px;
-            max-width: 255px;
-            align-self: flex-start;
+            width: 100%;
+            max-width: 245px;
         }
 
         .node-ig {
             border-radius: 6px 6px 20px 20px;
-            max-width: 255px;
-            align-self: center;
+            width: 100%;
+            max-width: 245px;
         }
 
         .node-box:hover {
@@ -277,7 +342,7 @@
             width: 100%;
             max-width: 390px;
             border-width: 3px;
-            border-color: var(--navy-core);
+            border-color: var(--line-black);
             border-radius: 18px;
             box-shadow:
                 0 0 0 5px rgba(201, 162, 39, 0.22),
@@ -304,7 +369,7 @@
         .node-tiktok .node-thumb { height: 106px; }
         .node-tiktok .node-title { font-size: 13px; }
 
-        .node-youtube .node-thumb { height: 122px; }
+        .node-youtube .node-thumb { height: 120px; }
         .node-youtube .node-title { font-size: 13.5px; }
 
         .node-x .node-thumb { height: 112px; }
@@ -313,7 +378,7 @@
         .node-jri .node-thumb { height: 108px; }
         .node-jri .node-title { font-size: 12.5px; }
 
-        .node-geinia .node-thumb { height: 116px; }
+        .node-geinia .node-thumb { height: 114px; }
         .node-geinia .node-title { font-size: 13px; }
 
         .node-ig .node-thumb { height: 108px; }
@@ -497,20 +562,34 @@
             text-align: center;
         }
 
-        /* ===== RESPONSIF ===== */
-        @media (max-width: 960px) {
-            .connector-canvas {
-                display: none;
-            }
-
+        /* ===== RESPONSIF LAYAR SEMPIT / HP POTRET ===== */
+        @media (max-width: 768px) {
             .network-stage {
                 grid-template-columns: 1fr;
-                gap: 24px;
-                padding: 32px 24px;
+                gap: 18px;
+                padding: 28px 20px;
+            }
+
+            .bus-track {
+                display: none;
             }
 
             .center-column {
                 order: -1;
+            }
+
+            .side-column-left .side-item,
+            .side-column-right .side-item {
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .side-column-left .side-item::after,
+            .side-column-right .side-item::before {
+                flex: none;
+                min-width: 0;
+                width: 2px;
+                height: 18px;
             }
 
             .node-tiktok,
@@ -520,7 +599,6 @@
             .node-jri,
             .node-ig {
                 max-width: 100%;
-                align-self: stretch;
             }
 
             .asymmetric-flow {
@@ -546,7 +624,6 @@
             }
 
             .lead-band,
-            .network-stage,
             .quote-ribbon,
             .flow-row,
             .flow-right-rail,
@@ -572,40 +649,48 @@
         </p>
     </section>
 
-    <main class="network-stage" id="networkStage">
-        <!-- KANVAS GARIS PENGHUBUNG HITAM PRESISI KE KOTAK TENGAH -->
-        <svg class="connector-canvas" id="connectorSvg" aria-hidden="true"></svg>
+    <main class="network-stage">
+        <!-- KOLOM KIRI (3 SIMPUL + GARIS PENGHUBUNG HITAM) -->
+        <div class="side-column side-column-left">
+            <div class="side-item">
+                <a href="#tiktok" class="node-box node-tiktok">
+                    <div class="node-thumb">
+                        <img src="logo-tiktok.png" alt="TIKTOK">
+                    </div>
+                    <div class="node-title">TIKTOK</div>
+                    <div class="node-cta">Klik masuk ke TIKTOK</div>
+                </a>
+            </div>
 
-        <!-- KOLOM KIRI (3 SIMPUL) -->
-        <div class="side-column">
-            <a href="#tiktok" class="node-box node-tiktok" data-side="left">
-                <div class="node-thumb">
-                    <img src="logo-tiktok.png" alt="TIKTOK">
-                </div>
-                <div class="node-title">TIKTOK</div>
-                <div class="node-cta">Klik masuk ke TIKTOK</div>
-            </a>
+            <div class="side-item">
+                <a href="#x" class="node-box node-x">
+                    <div class="node-thumb">
+                        <img src="logo-x.png" alt="X">
+                    </div>
+                    <div class="node-title">X</div>
+                    <div class="node-cta">Klik masuk ke X</div>
+                </a>
+            </div>
 
-            <a href="#x" class="node-box node-x" data-side="left">
-                <div class="node-thumb">
-                    <img src="logo-x.png" alt="X">
-                </div>
-                <div class="node-title">X</div>
-                <div class="node-cta">Klik masuk ke X</div>
-            </a>
+            <div class="side-item">
+                <a href="#geinia-nasional" class="node-box node-geinia">
+                    <div class="node-thumb">
+                        <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL">
+                    </div>
+                    <div class="node-title">GEINIA NASIONAL</div>
+                    <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
+                </a>
+            </div>
+        </div>
 
-            <a href="#geinia-nasional" class="node-box node-geinia" data-side="left">
-                <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL">
-                </div>
-                <div class="node-title">GEINIA NASIONAL</div>
-                <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
-            </a>
+        <!-- JALUR BUS HITAM KIRI KE KOTAK TENGAH -->
+        <div class="bus-track bus-track-left" aria-hidden="true">
+            <div class="bus-line-vertical"></div>
         </div>
 
         <!-- PUSAT TENGAH: INFOTRINK -->
         <div class="center-column">
-            <a href="index.html" class="node-box node-center" id="centerNode">
+            <a href="index.html" class="node-box node-center">
                 <div class="node-thumb">
                     <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK">
                 </div>
@@ -614,31 +699,42 @@
             </a>
         </div>
 
-        <!-- KOLOM KANAN (3 SIMPUL) -->
-        <div class="side-column">
-            <a href="#youtube" class="node-box node-youtube" data-side="right">
-                <div class="node-thumb">
-                    <img src="images.jpg" alt="YOUTUBE">
-                </div>
-                <div class="node-title">YOUTUBE</div>
-                <div class="node-cta">Klik masuk ke YOUTUBE</div>
-            </a>
+        <!-- JALUR BUS HITAM KANAN KE KOTAK TENGAH -->
+        <div class="bus-track bus-track-right" aria-hidden="true">
+            <div class="bus-line-vertical"></div>
+        </div>
 
-            <a href="#pt-jri-munawar-group" class="node-box node-jri" data-side="right">
-                <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP">
-                </div>
-                <div class="node-title">PT JRI MUNAWAR GROUP</div>
-                <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
-            </a>
+        <!-- KOLOM KANAN (3 SIMPUL + GARIS PENGHUBUNG HITAM) -->
+        <div class="side-column side-column-right">
+            <div class="side-item">
+                <a href="#youtube" class="node-box node-youtube">
+                    <div class="node-thumb">
+                        <img src="images.jpg" alt="YOUTUBE">
+                    </div>
+                    <div class="node-title">YOUTUBE</div>
+                    <div class="node-cta">Klik masuk ke YOUTUBE</div>
+                </a>
+            </div>
 
-            <a href="#instagram" class="node-box node-ig" data-side="right">
-                <div class="node-thumb">
-                    <img src="logo-instagram.png" alt="INSTAGRAM">
-                </div>
-                <div class="node-title">INSTAGRAM</div>
-                <div class="node-cta">Klik masuk ke INSTAGRAM</div>
-            </a>
+            <div class="side-item">
+                <a href="#pt-jri-munawar-group" class="node-box node-jri">
+                    <div class="node-thumb">
+                        <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP">
+                    </div>
+                    <div class="node-title">PT JRI MUNAWAR GROUP</div>
+                    <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
+                </a>
+            </div>
+
+            <div class="side-item">
+                <a href="#instagram" class="node-box node-ig">
+                    <div class="node-thumb">
+                        <img src="logo-instagram.png" alt="INSTAGRAM">
+                    </div>
+                    <div class="node-title">INSTAGRAM</div>
+                    <div class="node-cta">Klik masuk ke INSTAGRAM</div>
+                </a>
+            </div>
         </div>
     </main>
 
@@ -702,26 +798,5 @@
     <footer class="copyright-bar">
         © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
     </footer>
-
-    <script>
-        (function () {
-            const stage = document.getElementById('networkStage');
-            const svg = document.getElementById('connectorSvg');
-            const centerNode = document.getElementById('centerNode');
-            const sideNodes = document.querySelectorAll('.node-box[data-side]');
-
-            function drawBlackConnectors() {
-                if (!stage || !svg || !centerNode) return;
-                if (window.innerWidth <= 960) {
-                    svg.innerHTML = '';
-                    return;
-                }
-
-                const stageRect = stage.getBoundingClientRect();
-                const centerRect = centerNode.getBoundingClientRect();
-
-                if (stageRect.width === 0 || centerRect.width === 0) return;
-
-                svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
-                svg.setAttribute('width', stageRect.width);
-                svg.setAttribute('
+</body>
+</html>
