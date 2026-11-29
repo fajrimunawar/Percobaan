@@ -362,7 +362,7 @@
         .asymmetric-flow {
             width: 100%;
             display: grid;
-            grid-template-columns: 1.45fr 0.55fr;
+            grid-template-columns: 1.42fr 0.58fr;
             border-bottom: 2px solid var(--gold);
             background: var(--surface);
         }
@@ -425,51 +425,75 @@
             text-justify: inter-word;
         }
 
-        /* BILAH SAMPING KANAN */
+        /* PANEL SAMPING KANAN BERBINGKAI GANDA BERKELAS (TIDAK KOPONG) */
         .flow-right-rail {
             width: 100%;
-            padding: 40px 28px;
-            background: linear-gradient(180deg, var(--navy-abyss) 0%, var(--navy-core) 100%);
+            padding: 36px 28px;
+            background:
+                radial-gradient(circle at top right, rgba(201, 162, 39, 0.14) 0%, transparent 55%),
+                linear-gradient(180deg, var(--navy-abyss) 0%, var(--navy-core) 100%);
+            display: flex;
+            align-items: stretch;
+        }
+
+        .rail-frame {
+            width: 100%;
+            height: 100%;
+            padding: 28px 24px;
+            border: 1px solid rgba(232, 201, 106, 0.55);
+            outline: 4px solid rgba(201, 162, 39, 0.12);
+            outline-offset: 6px;
+            background: rgba(255, 255, 255, 0.03);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 24px;
+            gap: 20px;
+        }
+
+        .rail-top-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-soft);
         }
 
         .rail-heading {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 25px;
+            font-size: 27px;
             font-weight: 700;
             line-height: 1.2;
-            color: #F4E9C8;
+            color: #FFFFFF;
             padding-bottom: 14px;
-            border-bottom: 1.5px solid var(--gold);
+            border-bottom: 1px solid rgba(232, 201, 106, 0.45);
         }
 
-        .rail-points {
-            list-style: none;
+        .rail-body {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
         }
 
-        .rail-points li {
-            font-size: 13.5px;
-            line-height: 1.7;
+        .rail-body p {
+            font-size: 14.2px;
+            line-height: 1.82;
             color: #E7EEF7;
-            padding: 12px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border-left: 3px solid var(--gold);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .rail-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
         }
 
         .rail-footer-note {
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--gold-soft);
-            padding-top: 12px;
-            border-top: 1px solid rgba(201, 162, 39, 0.35);
         }
 
         /* ===== 6. PENUTUP MELEBAR PENUH ===== */
@@ -569,7 +593,7 @@
     <!-- PENGANTAR SINGKAT -->
     <section class="lead-band">
         <p>
-            Susunan ini memperlihatkan bagaimana berbagai jalur keberadaan, gagasan, pemikiran, dan entitas tidak dibiarkan berjalan terpisah secara acak, melainkan dihimpun berpusat pada INFOTRINK agar arah keterhubungannya terbaca jelas dalam satu kesatuan ruang.
+            Susunan ini memperlihatkan bagaimana berbagai jalur keberadaan, gagasan, pemikiran, dan entitas tidak dibiarkan berjalan terpisah secara acak, melainkan dihimpun berpusat pada INFOTRINK agar ruang berkarya tetap memiliki arah yang jelas, terukur, dan saling terhubung.
         </p>
     </section>
 
@@ -646,7 +670,7 @@
     <!-- PITA KUTIPAN -->
     <section class="quote-ribbon">
         <blockquote>
-            Keberadaan yang tersebar baru benar-benar utuh ketika dihubungkan oleh satu titik pusat yang menjaga arah, keteraturan, dan kesinambungan prosesnya.
+            Semangat berkarya yang kreatif menumbuhkan daya hidup, sedangkan komitmen yang terjaga memastikan setiap langkah tetap berpijak pada arah yang utuh.
         </blockquote>
     </section>
 
@@ -656,146 +680,46 @@
             <article class="flow-row">
                 <div class="heading-inline">
                     <span class="side-num">I</span>
-                    <h2>Pusat Penghubung dalam Satu Kesatuan</h2>
+                    <h2>Ruang Berkarya yang Terpusat dan Terarah</h2>
                 </div>
                 <p>
-                    Berbagai bentuk aktivitas, gagasan, dan ruang keberadaan sering kali tumbuh di tempat yang berbeda sehingga mudah terpecah apabila tidak memiliki satu titik temu yang jelas. INFOTRINK hadir di pusat susunan ini untuk mempertemukan ragam jalur tersebut dalam satu lingkungan yang saling terhubung.
+                    Proses berkarya yang kreatif sering kali memunculkan banyak gagasan di berbagai ruang yang berbeda. Tanpa satu titik temu yang jelas, hasil pemikiran dan langkah yang lahir di tiap tempat berisiko berjalan sendiri-sendiri tanpa benang merah yang menyatukan.
                 </p>
                 <p>
-                    Setiap bagian tetap membawa karakter dan fungsinya masing-masing, namun keberadaannya tidak lagi berdiri terpisah tanpa keterkaitan dengan keseluruhan perjalanan wadah.
+                    INFOTRINK ditempatkan di pusat susunan ini agar setiap ruang tetap dapat bergerak sesuai karakternya, namun seluruhnya berpaut pada satu pusat rujukan yang menjaga keterpaduan makna dan tujuan.
                 </p>
             </article>
 
             <article class="flow-row">
                 <div class="heading-inline">
                     <span class="side-num">II</span>
-                    <h2>Kesinambungan Proses dan Perkembangan</h2>
+                    <h2>Komitmen Menjaga Kesinambungan Langkah</h2>
                 </div>
                 <p>
-                    Sebuah perjalanan tidak berhenti pada satu titik atau satu bentuk saja, melainkan terus bergerak dari proses awal, perintisan, penyempurnaan, hingga perkembangan baru yang menyertainya. Susunan yang terhubung menjaga agar setiap tahapan tetap memiliki jejak dan kesinambungan arah.
+                    Kreativitas tanpa komitmen mudah berhenti pada letupan sesaat, sementara komitmen yang hidup memberi keteguhan untuk terus merawat proses dari tahap perintisan hingga pematangan. Susunan yang terhubung ini menjadi wujud kesungguhan untuk menjaga agar setiap jejak tetap selaras.
                 </p>
                 <p>
-                    Dengan kerangka yang teratur dan terbuka terhadap pertumbuhan, penambahan ruang maupun perkembangan di kemudian hari dapat menyatu tanpa mengaburkan identitas utama INFOTRINK.
+                    Seiring waktu berjalan, kerangka yang teratur memungkinkan lahirnya pendekatan kreatif dan ruang pengembangan baru tanpa menggeser fondasi utama yang telah dibangun.
                 </p>
             </article>
         </div>
 
+        <!-- PANEL SAMPING KANAN BERBINGKAI GANDA BERKELAS -->
         <aside class="flow-right-rail">
-            <div>
-                <h2 class="rail-heading">Arah Susunan Wadah</h2>
-            </div>
-            <ul class="rail-points">
-                <li>Menyatukan keberadaan yang tersebar dalam satu titik acuan yang terarah.</li>
-                <li>Menjaga keterkaitan antara proses yang berjalan dan perkembangan yang dibentuk.</li>
-                <li>Mempertahankan keteraturan struktur saat ruang lingkup terus bertambah.</li>
-            </ul>
-            <div class="rail-footer-note">INFOTRINK Terpadu</div>
-        </aside>
-    </section>
+            <div class="rail-frame">
+                <div>
+                    <div class="rail-top-tag">Poros Wadah</div>
+                    <h2 class="rail-heading">Kreatif, Komitmen, dan Berkarya</h2>
+                </div>
 
-    <!-- PENUTUP HALAMAN -->
-    <section class="closing-strip">
-        <p>
-            Melalui keterhubungan yang terstruktur ini, setiap bagian menjadi bagian utuh dari satu perjalanan besar INFOTRINK yang saling melengkapi, terarah, dan berkesinambungan dari waktu ke waktu.
-        </p>
-    </section>
+                <div class="rail-body">
+                    <p>
+                        Setiap simpul dalam susunan ini hadir untuk memperluas ruang berkarya secara kreatif tanpa kehilangan kendali arah.
+                    </p>
+                    <p>
+                        Komitmen pada keteraturan dan kesinambungan menjadikan seluruh bagian saling menguatkan sebagai satu kesatuan yang matang.
+                    </p>
+                </div>
 
-    <footer class="copyright-bar">
-        © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
-    </footer>
-
-    <script>
-        (function () {
-            const stage = document.getElementById('networkStage');
-            const svg = document.getElementById('connectorOverlay');
-            const centerBox = document.getElementById('centerBox');
-            const boxes = document.querySelectorAll('.node-box[data-connect]');
-
-            function renderLines() {
-                if (!stage || !svg || !centerBox) return;
-
-                const sRect = stage.getBoundingClientRect();
-                const cRect = centerBox.getBoundingClientRect();
-                if (sRect.width <= 0 || sRect.height <= 0 || cRect.width <= 0) return;
-
-                const w = Math.round(sRect.width);
-                const h = Math.round(sRect.height);
-
-                svg.setAttribute('width', w);
-                svg.setAttribute('height', h);
-                svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-
-                const cLeft = Math.round(cRect.left - sRect.left);
-                const cRight = Math.round(cRect.right - sRect.left);
-                const cTop = Math.round(cRect.top - sRect.top);
-                const cBottom = Math.round(cRect.bottom - sRect.top);
-                const cMidY = Math.round((cTop + cBottom) / 2);
-                const cMidX = Math.round((cLeft + cRight) / 2);
-
-                const isStacked = window.innerWidth <= 820;
-                let markup = '';
-
-                boxes.forEach((box) => {
-                    const bRect = box.getBoundingClientRect();
-                    const side = box.getAttribute('data-connect');
-                    const slot = parseInt(box.getAttribute('data-slot') || '1', 10);
-
-                    if (!isStacked) {
-                        const bMidY = Math.round((bRect.top + bRect.bottom) / 2 - sRect.top);
-
-                        if (slot === 1) {
-                            /* Baris tengah (X & PT JRI MUNAWAR GROUP): garis lurus horizontal datar */
-                            if (side === 'left') {
-                                const startX = Math.round(bRect.right - sRect.left);
-                                markup += `<line x1="${startX}" y1="${bMidY}" x2="${cLeft}" y2="${bMidY}" stroke="#000000" stroke-width="2" />`;
-                                markup += `<circle cx="${cLeft}" cy="${bMidY}" r="3.5" fill="#000000" />`;
-                            } else {
-                                const startX = Math.round(bRect.left - sRect.left);
-                                markup += `<line x1="${startX}" y1="${bMidY}" x2="${cRight}" y2="${bMidY}" stroke="#000000" stroke-width="2" />`;
-                                markup += `<circle cx="${cRight}" cy="${bMidY}" r="3.5" fill="#000000" />`;
-                            }
-                        } else {
-                            /* Baris atas & bawah: keluar lurus lalu berbelok rapi ke sisi kotak pusat */
-                            const targetY = slot === 0 ? cMidY - 56 : cMidY + 56;
-                            if (side === 'left') {
-                                const startX = Math.round(bRect.right - sRect.left);
-                                const elbowX = Math.round((startX + cLeft) / 2);
-                                markup += `<path d="M ${startX} ${bMidY} L ${elbowX} ${bMidY} L ${elbowX} ${targetY} L ${cLeft} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
-                                markup += `<circle cx="${cLeft}" cy="${targetY}" r="3.5" fill="#000000" />`;
-                            } else {
-                                const startX = Math.round(bRect.left - sRect.left);
-                                const elbowX = Math.round((startX + cRight) / 2);
-                                markup += `<path d="M ${startX} ${bMidY} L ${elbowX} ${bMidY} L ${elbowX} ${targetY} L ${cRight} ${targetY}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
-                                markup += `<circle cx="${cRight}" cy="${targetY}" r="3.5" fill="#000000" />`;
-                            }
-                        }
-                    } else {
-                        const bTop = Math.round(bRect.top - sRect.top);
-                        const bMidX = Math.round((bRect.left + bRect.right) / 2 - sRect.left);
-                        const spreadX = cMidX + (slot - 1) * 32;
-                        const midGapY = Math.round((cBottom + bTop) / 2);
-
-                        markup += `<path d="M ${bMidX} ${bTop} L ${bMidX} ${midGapY} L ${spreadX} ${midGapY} L ${spreadX} ${cBottom}" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" />`;
-                        markup += `<circle cx="${spreadX}" cy="${cBottom}" r="3.5" fill="#000000" />`;
-                    }
-                });
-
-                svg.innerHTML = markup;
-            }
-
-            window.addEventListener('DOMContentLoaded', renderLines);
-            window.addEventListener('load', renderLines);
-            window.addEventListener('resize', renderLines);
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(renderLines);
-            }
-            if (typeof ResizeObserver !== 'undefined' && stage) {
-                const ro = new ResizeObserver(renderLines);
-                ro.observe(stage);
-            }
-            setTimeout(renderLines, 80);
-            setTimeout(renderLines, 300);
-        })();
-    </script>
-</body>
-</html>
+                <div>
+                    <div
