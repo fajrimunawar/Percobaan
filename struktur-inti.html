@@ -3,10 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cegah gambar muncul di Google Gambar, tetap izinkan halaman masuk hasil pencarian web -->
+    <meta name="robots" content="index, follow, noimageindex">
+    <meta name="googlebot" content="index, follow, noimageindex">
     <title>STRUKTUR INTI</title>
     <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
+
+    <!-- Preload seluruh gambar struktur inti agar tampil instan tanpa loading -->
+    <link rel="preload" as="image" href="logo-tiktok.png" fetchpriority="high">
+    <link rel="preload" as="image" href="logo-x.png" fetchpriority="high">
+    <link rel="preload" as="image" href="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" fetchpriority="high">
+    <link rel="preload" as="image" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" fetchpriority="high">
+    <link rel="preload" as="image" href="images.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" fetchpriority="high">
+    <link rel="preload" as="image" href="logo-instagram.png" fetchpriority="high">
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -258,6 +271,8 @@
             height: 100%;
             display: block;
             object-fit: contain;
+            opacity: 1;
+            transition: none;
         }
 
         .node-title {
@@ -609,7 +624,7 @@
         <div class="side-column">
             <a href="#tiktok" class="node-box node-tiktok" data-connect="left" data-slot="0">
                 <div class="node-thumb">
-                    <img src="logo-tiktok.png" alt="TIKTOK">
+                    <img src="logo-tiktok.png" alt="TIKTOK" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">TIKTOK</div>
                 <div class="node-cta">Klik masuk ke TIKTOK</div>
@@ -617,7 +632,7 @@
 
             <a href="#x" class="node-box node-x" data-connect="left" data-slot="1">
                 <div class="node-thumb">
-                    <img src="logo-x.png" alt="X">
+                    <img src="logo-x.png" alt="X" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">X</div>
                 <div class="node-cta">Klik masuk ke X</div>
@@ -625,7 +640,7 @@
 
             <a href="#geinia-nasional" class="node-box node-geinia" data-connect="left" data-slot="2">
                 <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL">
+                    <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="GEINIA NASIONAL" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">GEINIA NASIONAL</div>
                 <div class="node-cta">Klik masuk ke GEINIA NASIONAL</div>
@@ -636,7 +651,7 @@
         <div class="center-column">
             <a href="index.html" class="node-box node-center" id="centerBox">
                 <div class="node-thumb">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK">
+                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="INFOTRINK" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">INFOTRINK</div>
                 <div class="node-cta">Klik masuk ke inti INFOTRINK</div>
@@ -647,7 +662,7 @@
         <div class="side-column">
             <a href="#youtube" class="node-box node-youtube" data-connect="right" data-slot="0">
                 <div class="node-thumb">
-                    <img src="images.jpg" alt="YOUTUBE">
+                    <img src="images.jpg" alt="YOUTUBE" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">YOUTUBE</div>
                 <div class="node-cta">Klik masuk ke YOUTUBE</div>
@@ -655,7 +670,7 @@
 
             <a href="#pt-jri-munawar-group" class="node-box node-jri" data-connect="right" data-slot="1">
                 <div class="node-thumb">
-                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP">
+                    <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="PT JRI MUNAWAR GROUP" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">PT JRI MUNAWAR GROUP</div>
                 <div class="node-cta">Klik masuk ke PT JRI MUNAWAR GROUP</div>
@@ -663,7 +678,7 @@
 
             <a href="#instagram" class="node-box node-ig" data-connect="right" data-slot="2">
                 <div class="node-thumb">
-                    <img src="logo-instagram.png" alt="INSTAGRAM">
+                    <img src="logo-instagram.png" alt="INSTAGRAM" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="node-title">INSTAGRAM</div>
                 <div class="node-cta">Klik masuk ke INSTAGRAM</div>
