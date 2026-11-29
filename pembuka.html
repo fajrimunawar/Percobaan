@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cegah gambar muncul di Google Gambar, tetap izinkan halaman masuk hasil pencarian web -->
+    <meta name="robots" content="index, follow, noimageindex">
+    <meta name="googlebot" content="index, follow, noimageindex">
     <title>Infotrink Informasi</title>
 
     <!-- Codingan Favicon Logo INFOTRINK -->
@@ -11,9 +14,9 @@
     <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 
     <!-- Preload aset utama agar tampil instan tanpa loading -->
-    <link rel="preload" as="image" href="file_0000000005b0821198b8019f43a73116.webp">
-    <link rel="preload" as="image" href="Ruang Baca Perpustakaan Klasik.png">
-    <link rel="preload" as="image" href="Modern Study Desk with Globe and Books.png">
+    <link rel="preload" as="image" href="file_0000000005b0821198b8019f43a73116.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="Ruang Baca Perpustakaan Klasik.png" fetchpriority="high">
+    <link rel="preload" as="image" href="Modern Study Desk with Globe and Books.png" fetchpriority="high">
 
     <style>
         * {
@@ -181,6 +184,8 @@
             display: block;
             object-fit: fill;
             object-position: center;
+            opacity: 1;
+            transition: none;
         }
 
         .box-footer {
@@ -350,7 +355,7 @@
 </head>
 <body>
     <!-- Banner Gambar Atas -->
-    <div class="top-banner-bg"></div>
+    <div class="top-banner-bg" role="img" aria-label="Banner Infotrink"></div>
 
     <!-- Kalimat Berjalan -->
     <div class="ticker-wrapper" id="tickerWrapper">
@@ -375,7 +380,7 @@
             <!-- Kotak Kiri -->
             <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
                 <div class="box-media">
-                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK" decoding="sync" fetchpriority="high">
+                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">PENGETAHUAN INFOTRINK</div>
@@ -386,7 +391,7 @@
             <!-- Kotak Tengah -->
             <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" decoding="sync" fetchpriority="high">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">STRUKTUR INTI</div>
@@ -397,7 +402,7 @@
             <!-- Kotak Kanan -->
             <div class="box-card" onclick="bukaIsi('kontak.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" decoding="sync" fetchpriority="high">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" loading="eager" decoding="sync" fetchpriority="high">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">KONTAK & KONFIRMASI</div>
