@@ -6,6 +6,8 @@
     <!-- Cegah gambar muncul di Google Gambar, tetap izinkan halaman masuk hasil pencarian web -->
     <meta name="robots" content="index, follow, noimageindex">
     <meta name="googlebot" content="index, follow, noimageindex">
+    <!-- Tanpa pratinjau gambar besar pada hasil pencarian -->
+    <meta name="google" content="max-image-preview:none">
     <title>Infotrink Informasi</title>
 
     <!-- Codingan Favicon Logo INFOTRINK -->
@@ -13,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 
-    <!-- Preload aset utama agar tampil instan tanpa loading -->
+    <!-- Preload aset utama agar gambar langsung tampil instan tanpa loading -->
     <link rel="preload" as="image" href="file_0000000005b0821198b8019f43a73116.webp" fetchpriority="high">
     <link rel="preload" as="image" href="Ruang Baca Perpustakaan Klasik.png" fetchpriority="high">
     <link rel="preload" as="image" href="Modern Study Desk with Globe and Books.png" fetchpriority="high">
@@ -33,6 +35,19 @@
             font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif;
             display: flex;
             flex-direction: column;
+        }
+
+        /* Proteksi gambar: tidak bisa dipilih / diblok / di-drag (tanpa mengubah tampilan) */
+        img,
+        .top-banner-bg {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+
+        img {
+            pointer-events: none;
         }
 
         /* 1. Banner Gambar Atas */
@@ -380,7 +395,7 @@
             <!-- Kotak Kiri -->
             <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
                 <div class="box-media">
-                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="Ruang Baca Perpustakaan Klasik.png" alt="PENGETAHUAN INFOTRINK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">PENGETAHUAN INFOTRINK</div>
@@ -391,7 +406,7 @@
             <!-- Kotak Tengah -->
             <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="STRUKTUR INTI" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">STRUKTUR INTI</div>
@@ -402,7 +417,7 @@
             <!-- Kotak Kanan -->
             <div class="box-card" onclick="bukaIsi('kontak.html')">
                 <div class="box-media">
-                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" loading="eager" decoding="sync" fetchpriority="high">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
                 <div class="box-footer">
                     <div class="box-title">KONTAK & KONFIRMASI</div>
@@ -418,20 +433,60 @@
             window.location.href = halaman;
         }
 
+        /* =========================================================
+           PROTEKSI GAMBAR
+           - Klik kanan pada gambar / banner dinonaktifkan
+           - Gambar tidak bisa di-drag keluar halaman
+           - "Simpan gambar sebagai" tidak muncul karena gambar
+             tidak lagi menjadi target klik (pointer-events: none)
+           ========================================================= */
+        (function () {
+            function proteksiKlikKanan(e) {
+                var t = e.target;
+                if (t && (t.tagName === 'IMG' || (t.classList && t.classList.contains('top-banner-bg')))) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+
+            function proteksiDrag(e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+
+            document.addEventListener('contextmenu', proteksiKlikKanan);
+            document.addEventListener('dragstart', proteksiDrag);
+            document.addEventListener('copy', function (e) {
+                var t = e.target;
+                if (t && t.tagName === 'IMG') e.preventDefault();
+            });
+        })();
+
+        /* =========================================================
+           KALIMAT BERJALAN (dibungkus try/catch agar tidak pernah
+           membuat halaman error, walau terjadi kegagalan apa pun)
+           ========================================================= */
         function sesuaikanDurasiTicker() {
-            const wrapper = document.getElementById('tickerWrapper');
-            const track = document.getElementById('tickerTrack');
-            if (!wrapper || !track) return;
+            try {
+                const wrapper = document.getElementById('tickerWrapper');
+                const track = document.getElementById('tickerTrack');
+                if (!wrapper || !track) return;
 
-            const lebarLayar = Math.max(wrapper.clientWidth, 320);
-            const lebarTeks = Math.max(track.scrollWidth, lebarLayar);
-            const totalJarak = lebarLayar + lebarTeks;
-            const kecepatanPxPerDetik = 75;
-            const durasiDetik = Math.max(totalJarak / kecepatanPxPerDetik, 10);
+                const lebarLayar = Math.max(wrapper.clientWidth, 320);
+                const lebarTeks = Math.max(track.scrollWidth, lebarLayar);
+                const totalJarak = lebarLayar + lebarTeks;
+                const kecepatanPxPerDetik = 75;
+                const durasiDetik = Math.max(totalJarak / kecepatanPxPerDetik, 10);
 
-            track.style.setProperty('--ticker-start', lebarLayar + 'px');
-            track.style.setProperty('--ticker-width', lebarTeks + 'px');
-            track.style.setProperty('--ticker-duration', durasiDetik + 's');
+                track.style.setProperty('--ticker-start', lebarLayar + 'px');
+                track.style.setProperty('--ticker-width', lebarTeks + 'px');
+                track.style.setProperty('--ticker-duration', durasiDetik + 's');
+            } catch (err) {
+                /* Abaikan: ticker tetap jalan dengan durasi default, halaman tidak error */
+            }
         }
 
         sesuaikanDurasiTicker();
