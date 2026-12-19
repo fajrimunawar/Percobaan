@@ -20,6 +20,9 @@
       background: #0f172a;
       color: #f8fafc;
       transition: opacity 0.35s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     body.fade-out {
@@ -66,9 +69,32 @@
     .btn-open:active {
       transform: translateY(0);
     }
+
+    /* Layar hitam proteksi */
+    #layar-blokir {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      color: #ff4444;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      z-index: 9999;
+    }
+
+    @media print {
+      body * {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div id="layar-blokir">LAYAR DILINDUNGI</div>
+
   <div class="container">
     <h1>Selamat Datang</h1>
     <p>Klik tombol di bawah untuk membuka halaman pembuka.</p>
@@ -76,6 +102,7 @@
   </div>
 
   <script>
+    // Kode asli Anda (tidak diubah)
     const openBtn = document.getElementById("openBtn");
 
     openBtn.addEventListener("click", function (e) {
@@ -86,6 +113,46 @@
         window.location.href = this.href;
       }, 350);
     });
+
+    // Tambahan proteksi layar hitam (Android, iOS, Windows, Mac)
+    const layarBlokir = document.getElementById("layar-blokir");
+
+    function sembunyikanLayar() {
+      layarBlokir.style.display = "flex";
+    }
+
+    function tampilkanLayar() {
+      layarBlokir.style.display = "none";
+    }
+
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "PrintScreen") {
+        sembunyikanLayar();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText("").catch(() => {});
+        }
+        setTimeout(tampilkanLayar, 1500);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["s", "p", "u"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        sembunyikanLayar();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        sembunyikanLayar();
+      } else {
+        tampilkanLayar();
+      }
+    });
+
+    window.addEventListener("blur", sembunyikanLayar);
+    window.addEventListener("focus", tampilkanLayar);
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
   </script>
 </body>
 </html>
