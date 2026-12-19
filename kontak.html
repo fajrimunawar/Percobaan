@@ -500,8 +500,8 @@
         }
 
         .wechat-qr-frame {
-            width: 196px;
-            height: 196px;
+            width: 204px;
+            height: 204px;
             padding: 10px;
             background: #FFFFFF;
             border: 2px solid #1D9600;
@@ -1334,9 +1334,9 @@
 
                 <div id="wechatQrPanel" class="wechat-qr-panel" aria-live="polite">
                     <div class="wechat-qr-frame">
-                        <img id="wechatQrImg" src="1978.jpg" alt="QR Code WeChat">
+                        <img id="wechatQrImg" src="IMG-20261219-WA0005.jpg" alt="QR Code WeChat">
                     </div>
-                    <div id="IMG-20261219-WA0004.jpg" class="wechat-qr-number">+62 822-5451-2722</div>
+                    <div id="wechatQrNumber" class="wechat-qr-number">+62 822-5451-2722</div>
                     <div class="wechat-qr-caption">
                         Pindai kode QR WeChat di atas untuk jalur nomor yang dipilih.
                     </div>
@@ -1354,7 +1354,7 @@
         const MAX_UKURAN_FILE = 10 * 1024 * 1024; // 10 MB
         let daftarLampiran = [];
         let activeChatNumberFormatted = "+62 822-5451-2722";
-        let activeChatQrSrc = "1978.jpg";
+        let activeChatQrSrc = "IMG-20261219-WA0005.jpg";
 
         /* Konfigurasi tautan aplikasi chat & QR WeChat per jalur */
         const CHAT_PROFILES = {
@@ -1362,13 +1362,13 @@
                 whatsapp: "https://wa.me/6282254512722",
                 messenger: "https://m.me/Jri.munawar",
                 telegram: "https://t.me/+6282254512722",
-                wechatQr: "1978.jpg"
+                wechatQr: "IMG-20261219-WA0005.jpg"
             },
             "6288994683783": {
                 whatsapp: "https://wa.me/6288994683783",
                 messenger: "https://m.me/Jri.munawar",
                 telegram: "https://t.me/+6288994683783",
-                wechatQr: "1962.jpg"
+                wechatQr: "IMG-20261219-WA0004.jpg"
             }
         };
 
@@ -1381,7 +1381,7 @@
                 whatsapp: "https://wa.me/" + rawNumber,
                 messenger: "https://m.me/",
                 telegram: "https://t.me/+" + rawNumber,
-                wechatQr: "1978.jpg"
+                wechatQr: "IMG-20261219-WA0005.jpg"
             };
 
             activeChatNumberFormatted = formattedNumber;
