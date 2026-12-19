@@ -54,7 +54,7 @@
             opacity: 1 !important;
         }
 
-        /* 1. Banner Gambar Atas (tampil langsung tanpa jeda) */
+        /* 1. Banner Gambar Atas */
         .top-banner-bg {
             width: 100%;
             height: 265px;
@@ -66,7 +66,7 @@
             background-repeat: no-repeat;
         }
 
-        /* 2. Kalimat Berjalan (langsung terisi sejak frame pertama) */
+        /* 2. Kalimat Berjalan */
         .ticker-wrapper {
             width: 100%;
             height: 44px;
@@ -106,8 +106,8 @@
             width: max-content;
             white-space: nowrap;
             will-change: transform;
-            transform: translate3d(0px, 0, 0);
-            animation: jalanMulus var(--ticker-duration, 45s) linear infinite;
+            transform: translate3d(var(--ticker-start, 100vw), 0, 0);
+            animation: jalanDariPojokKanan var(--ticker-duration, 45s) linear infinite;
         }
 
         .ticker-item {
@@ -135,9 +135,9 @@
             margin-right: 6px;
         }
 
-        @keyframes jalanMulus {
+        @keyframes jalanDariPojokKanan {
             0% {
-                transform: translate3d(0px, 0, 0);
+                transform: translate3d(var(--ticker-start, 100vw), 0, 0);
             }
             100% {
                 transform: translate3d(calc(-1 * var(--ticker-width, 100%)), 0, 0);
@@ -183,6 +183,7 @@
         }
 
         .box-card:hover {
+            transform: translateY(-3px);
             border-color: #0e3b8c;
             box-shadow: 0 14px 28px rgba(6, 24, 56, 0.22);
         }
@@ -297,18 +298,6 @@
                     <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
                 </span>
             </span>
-            <span class="ticker-separator"></span>
-            <span class="ticker-item">
-                <span class="ticker-text">
-                    <span class="ticker-brand">INFOTRINK :</span> Perkembangan seluruh aktivitas dan pemikiran yang disatukan dalam satu lingkungan terstruktur agar setiap proses yang berlangsung dari waktu ke waktu tetap memiliki arah yang jelas dan terus bertumbuh tanpa kehilangan identitas maupun tujuan utamanya.
-                </span>
-            </span>
-            <span class="ticker-separator"></span>
-            <span class="ticker-item">
-                <span class="ticker-text">
-                    <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
-                </span>
-            </span>
         </div>
     </div>
 
@@ -356,7 +345,13 @@
             window.location.href = halaman;
         }
 
-        /* Proteksi gambar */
+        /* =========================================================
+           PROTEKSI GAMBAR
+           - Klik kanan pada gambar / banner dinonaktifkan
+           - Gambar tidak bisa di-drag keluar halaman
+           - "Simpan gambar sebagai" tidak muncul karena gambar
+             tidak lagi menjadi target klik (pointer-events: none)
+           ========================================================= */
         (function () {
             function proteksiKlikKanan(e) {
                 var t = e.target;
@@ -382,20 +377,27 @@
             });
         })();
 
-        /* Kalimat berjalan tanpa jeda awal */
+        /* =========================================================
+           KALIMAT BERJALAN (dibungkus try/catch agar tidak pernah
+           membuat halaman error, walau terjadi kegagalan apa pun)
+           ========================================================= */
         function sesuaikanDurasiTicker() {
             try {
+                const wrapper = document.getElementById('tickerWrapper');
                 const track = document.getElementById('tickerTrack');
-                if (!track) return;
+                if (!wrapper || !track) return;
 
-                const setengahLebar = Math.max(track.scrollWidth / 2, 320);
+                const lebarLayar = Math.max(wrapper.clientWidth, 320);
+                const lebarTeks = Math.max(track.scrollWidth, lebarLayar);
+                const totalJarak = lebarLayar + lebarTeks;
                 const kecepatanPxPerDetik = 75;
-                const durasiDetik = Math.max(setengahLebar / kecepatanPxPerDetik, 10);
+                const durasiDetik = Math.max(totalJarak / kecepatanPxPerDetik, 10);
 
-                track.style.setProperty('--ticker-width', setengahLebar + 'px');
+                track.style.setProperty('--ticker-start', lebarLayar + 'px');
+                track.style.setProperty('--ticker-width', lebarTeks + 'px');
                 track.style.setProperty('--ticker-duration', durasiDetik + 's');
             } catch (err) {
-                /* Abaikan */
+                /* Abaikan: ticker tetap jalan dengan durasi default, halaman tidak error */
             }
         }
 
