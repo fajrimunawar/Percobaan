@@ -39,7 +39,6 @@
             box-sizing: border-box;
         }
 
-        /* Proteksi gambar: tidak bisa dipilih / diblok / di-drag (tanpa mengubah tampilan) */
         img {
             pointer-events: none;
             user-select: none;
@@ -66,7 +65,7 @@
             color: var(--navy-dark);
         }
 
-        /* ===== TOPBAR PENUH LEBAR ===== */
+        /* ===== TOPBAR ===== */
         .topbar {
             width: 100%;
             min-height: 64px;
@@ -114,37 +113,6 @@
             box-shadow: 0 4px 16px rgba(201, 162, 39, 0.4);
         }
 
-        /* ===== VARIASI 1: PEMBUKA FULL-BLEED SPLIT ===== */
-        .band-hero {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            border-bottom: 2px solid var(--gold);
-            background: linear-gradient(135deg, var(--white) 0%, var(--cream-mid) 100%);
-        }
-
-        .hero-left {
-            width: 100%;
-            min-width: 0;
-            padding: 52px 44px;
-            border-right: 1.5px solid var(--gold);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 20px;
-            position: relative;
-        }
-
-        .hero-left::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 5px;
-            background: linear-gradient(180deg, var(--gold), var(--navy-main));
-        }
-
         .tag-line {
             width: 100%;
             font-size: 11.5px;
@@ -165,6 +133,37 @@
             background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), transparent);
         }
 
+        /* ===== 1. PEMBUKA SPLIT ===== */
+        .band-hero {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.28fr 0.72fr;
+            border-bottom: 2px solid var(--gold);
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-mid) 100%);
+        }
+
+        .hero-left {
+            width: 100%;
+            min-width: 0;
+            padding: 56px 48px;
+            border-right: 1.5px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .hero-left::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--gold), var(--navy-main));
+        }
+
         .hero-left h1 {
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(38px, 4.8vw, 64px);
@@ -172,17 +171,14 @@
             line-height: 1.04;
             color: var(--navy-main);
             text-transform: uppercase;
-            overflow-wrap: break-word;
         }
 
         .hero-left p {
-            width: 100%;
             font-size: 16px;
-            line-height: 1.88;
+            line-height: 1.92;
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
-            overflow-wrap: break-word;
         }
 
         .hero-right {
@@ -197,14 +193,10 @@
 
         .hero-frame {
             width: 100%;
-            height: auto;
             background: var(--navy-main);
             border: 2px solid var(--gold);
             padding: 12px;
             box-shadow: 0 22px 48px rgba(15, 41, 66, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .hero-frame img {
@@ -212,41 +204,31 @@
             height: auto;
             object-fit: contain;
             display: block;
-            opacity: 1;
-            transition: none;
         }
 
-        /* ===== VARIASI 2: PITA PERNYATAAN MELEBAR PENUH ===== */
+        /* ===== 2. PITA PERNYATAAN ===== */
         .band-quote {
             width: 100%;
-            padding: 44px 44px;
+            padding: 44px 48px;
             background: linear-gradient(110deg, var(--navy-dark) 0%, var(--navy-main) 52%, var(--navy-accent) 100%);
             border-bottom: 2px solid var(--gold);
             position: relative;
         }
 
-        .band-quote::before {
-            content: "";
-            position: absolute;
-            top: 7px;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.7), transparent);
-        }
-
+        .band-quote::before,
         .band-quote::after {
             content: "";
             position: absolute;
-            bottom: 7px;
             left: 0;
             right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.7), transparent);
         }
 
+        .band-quote::before { top: 7px; }
+        .band-quote::after { bottom: 7px; }
+
         .quote-header {
-            width: 100%;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.25em;
@@ -256,7 +238,6 @@
         }
 
         .band-quote blockquote {
-            width: 100%;
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             font-size: clamp(24px, 2.8vw, 35px);
@@ -265,7 +246,6 @@
             color: #F7EED3;
             text-align: justify;
             text-justify: inter-word;
-            overflow-wrap: break-word;
         }
 
         .band-quote blockquote::before {
@@ -275,186 +255,169 @@
             margin-right: 10px;
         }
 
-        /* ===== VARIASI 3: DUA KOLOM BERTINGKAT PENUH LEBAR ===== */
-        .band-dual {
+        /* ===== 3. KONTRAS DUA LAJUR ASIMETRIS ===== */
+        .band-contrast {
             width: 100%;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 0.92fr 1.08fr;
             border-bottom: 2px solid var(--gold);
             background: var(--white);
         }
 
-        .dual-panel {
-            width: 100%;
-            min-width: 0;
-            padding: 48px 44px;
+        .contrast-left {
+            padding: 50px 48px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8F4EA 100%);
+            border-right: 1.5px solid rgba(201, 162, 39, 0.65);
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
-        .dual-panel:first-child {
-            border-right: 1.5px solid rgba(201, 162, 39, 0.65);
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
-        }
-
-        .dual-panel:last-child {
-            background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
-        }
-
-        .panel-meta {
-            width: 100%;
+        .contrast-right {
+            padding: 50px 48px;
+            background: linear-gradient(180deg, #FAF7F0 0%, #EFE8D8 100%);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding-bottom: 12px;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .kicker-gold {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #8E6D10;
+            padding-bottom: 10px;
             border-bottom: 1.5px solid var(--gold);
         }
 
-        .panel-num {
+        .band-contrast h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
+            font-size: clamp(28px, 3vw, 40px);
             font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 0.14em;
-        }
-
-        .panel-sub {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
+            line-height: 1.14;
             color: var(--navy-main);
         }
 
-        .dual-panel h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(28px, 3vw, 38px);
-            font-weight: 700;
-            line-height: 1.15;
-            color: var(--navy-main);
-            overflow-wrap: break-word;
-        }
-
-        .dual-panel p {
-            width: 100%;
-            font-size: 15.8px;
-            line-height: 1.88;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-            overflow-wrap: break-word;
-        }
-
-        /* ===== VARIASI 4: ALUR EDITORIAL BERLAPIS (TANPA KOTAK / TANPA ANGKA) ===== */
-        .band-editorial {
-            width: 100%;
-            border-bottom: 2px solid var(--gold);
-            background: linear-gradient(180deg, #FAF7F0 0%, #F4EFE4 100%);
-        }
-
-        .editorial-lead {
-            width: 100%;
-            padding: 44px 44px 36px;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.55);
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 100%);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .editorial-lead .tag-line {
-            color: var(--gold-bright);
-        }
-
-        .editorial-lead .tag-line::after {
-            background: linear-gradient(90deg, rgba(232, 201, 106, 0.65), transparent);
-        }
-
-        .editorial-lead h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(32px, 3.6vw, 46px);
-            font-weight: 700;
-            line-height: 1.12;
-            color: #F7EED3;
-            overflow-wrap: break-word;
-        }
-
-        .editorial-lead p {
-            width: 100%;
-            font-size: 16px;
-            line-height: 1.88;
-            color: rgba(244, 233, 200, 0.9);
-            text-align: justify;
-            text-justify: inter-word;
-            overflow-wrap: break-word;
-        }
-
-        .editorial-stream {
-            width: 100%;
-            padding: 16px 44px;
-        }
-
-        .editorial-row {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 0.34fr 0.66fr;
-            gap: 36px;
-            padding: 32px 0;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.45);
-            align-items: start;
-        }
-
-        .editorial-row:last-child {
-            border-bottom: none;
-        }
-
-        .editorial-heading {
-            position: relative;
-            padding-left: 18px;
-            border-left: 3px solid var(--gold);
-        }
-
-        .editorial-heading h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(25px, 2.5vw, 31px);
-            font-weight: 700;
-            line-height: 1.18;
-            color: var(--navy-main);
-            overflow-wrap: break-word;
-        }
-
-        .editorial-body {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .editorial-body p {
-            width: 100%;
+        .band-contrast p {
             font-size: 15.8px;
             line-height: 1.9;
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
-            overflow-wrap: break-word;
         }
 
-        /* ===== VARIASI 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS ===== */
+        /* ===== 4. LEMBARAN MONOGRAFI BERLAPIS (BUKAN GRID KOTAK / BUKAN 4 PILAR) ===== */
+        .band-monograph {
+            width: 100%;
+            border-bottom: 2px solid var(--gold);
+            background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
+        }
+
+        .monograph-header {
+            padding: 46px 48px;
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-accent) 100%);
+            border-bottom: 2px solid var(--gold);
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            gap: 36px;
+            align-items: end;
+        }
+
+        .monograph-header .tag-line {
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .monograph-header .tag-line::after {
+            background: linear-gradient(90deg, rgba(232, 201, 106, 0.7), transparent);
+        }
+
+        .monograph-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 3.6vw, 46px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #F7EED3;
+        }
+
+        .monograph-header p {
+            font-size: 15.8px;
+            line-height: 1.86;
+            color: rgba(244, 233, 200, 0.92);
+            text-align: justify;
+            text-justify: inter-word;
+            border-left: 3px solid var(--gold);
+            padding-left: 22px;
+        }
+
+        .monograph-sheet {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 18px 48px 54px;
+        }
+
+        .chapter-strip {
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.5);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .chapter-strip:last-child {
+            border-bottom: none;
+            padding-bottom: 12px;
+        }
+
+        .chapter-title {
+            position: sticky;
+            top: 84px;
+            padding-right: 18px;
+        }
+
+        .chapter-title span {
+            display: block;
+            width: 44px;
+            height: 3px;
+            background: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .chapter-title h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(26px, 2.5vw, 33px);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--navy-main);
+        }
+
+        .chapter-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chapter-copy p {
+            font-size: 16px;
+            line-height: 1.94;
+            color: var(--ink-soft);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* ===== 5. NARASI PANJANG & PANEL EMBLEM ===== */
         .band-identity {
             width: 100%;
             display: grid;
-            grid-template-columns: 1.32fr 0.68fr;
+            grid-template-columns: 1.35fr 0.65fr;
             border-bottom: 2px solid var(--gold);
             background: var(--white);
         }
 
         .identity-main {
-            width: 100%;
-            min-width: 0;
-            padding: 48px 44px;
+            padding: 54px 48px;
             border-right: 1.5px solid var(--gold);
             display: flex;
             flex-direction: column;
@@ -464,21 +427,18 @@
 
         .identity-main h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(30px, 3.4vw, 42px);
+            font-size: clamp(30px, 3.4vw, 44px);
             font-weight: 700;
-            line-height: 1.15;
+            line-height: 1.14;
             color: var(--navy-main);
-            overflow-wrap: break-word;
         }
 
         .identity-main p {
-            width: 100%;
             font-size: 16px;
-            line-height: 1.88;
+            line-height: 1.92;
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
-            overflow-wrap: break-word;
         }
 
         .identity-main p:first-of-type::first-letter {
@@ -492,9 +452,7 @@
         }
 
         .identity-aside {
-            width: 100%;
-            min-width: 0;
-            padding: 42px 36px;
+            padding: 46px 38px;
             background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-main) 100%);
             display: flex;
             flex-direction: column;
@@ -514,7 +472,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
 
         .emblem-box::before {
@@ -530,8 +487,6 @@
             height: 100%;
             object-fit: contain;
             display: block;
-            opacity: 1;
-            transition: none;
         }
 
         .aside-label {
@@ -567,7 +522,6 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            overflow-wrap: break-word;
         }
 
         .aside-pills li::before {
@@ -579,16 +533,15 @@
             flex-shrink: 0;
         }
 
-        /* ===== VARIASI 6: PENUTUP MELEBAR PENUH ===== */
+        /* ===== 6. PENUTUP & FOOTER ===== */
         .band-closing {
             width: 100%;
-            padding: 40px 44px;
+            padding: 40px 48px;
             background: linear-gradient(90deg, #F6F1E6 0%, #FFFDF8 50%, #F6F1E6 100%);
             border-top: 1.5px solid var(--gold);
         }
 
         .closing-tag {
-            width: 100%;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.24em;
@@ -598,17 +551,14 @@
         }
 
         .band-closing p {
-            width: 100%;
             font-size: 16px;
             line-height: 1.88;
             font-weight: 500;
             color: var(--navy-main);
             text-align: justify;
             text-justify: inter-word;
-            overflow-wrap: break-word;
         }
 
-        /* ===== FOOTER HAK CIPTA ===== */
         .copyright-bar {
             width: 100%;
             padding: 19px 32px;
@@ -620,128 +570,46 @@
             text-transform: uppercase;
             color: var(--gold-bright);
             text-align: center;
-            overflow-wrap: break-word;
         }
 
-        /* ===== RESPONSIF TABLET & MOBILE ===== */
+        /* ===== RESPONSIF ===== */
         @media (max-width: 960px) {
-            .topbar {
-                padding: 10px 20px;
-                min-height: 56px;
-            }
-
+            .topbar { padding: 10px 20px; min-height: 56px; }
             .band-hero,
-            .band-dual,
-            .editorial-row,
+            .band-contrast,
+            .monograph-header,
+            .chapter-strip,
             .band-identity {
                 grid-template-columns: 1fr;
             }
-
-            .editorial-row {
-                gap: 16px;
-                padding: 28px 0;
-            }
-
-            .hero-left,
-            .dual-panel:first-child,
-            .identity-main {
+            .chapter-title { position: static; padding-right: 0; }
+            .monograph-header p { border-left: none; border-top: 2px solid var(--gold); padding-left: 0; padding-top: 16px; }
+            .hero-left, .contrast-left, .identity-main {
                 border-right: none;
                 border-bottom: 1.5px solid var(--gold);
             }
-
-            .hero-left,
-            .hero-right,
-            .band-quote,
-            .dual-panel,
-            .editorial-lead,
-            .editorial-stream,
-            .identity-main,
-            .identity-aside,
-            .band-closing {
+            .hero-left, .hero-right, .band-quote, .contrast-left, .contrast-right,
+            .monograph-header, .monograph-sheet, .identity-main, .identity-aside, .band-closing {
                 padding: 32px 22px;
             }
         }
 
         @media (max-width: 540px) {
-            .topbar {
-                padding: 8px 14px;
-            }
-
-            .brand {
-                font-size: 12px;
-                letter-spacing: 0.2em;
-            }
-
-            .back-btn {
-                padding: 6px 13px;
-                font-size: 10px;
-                letter-spacing: 0.14em;
-            }
-
-            .tag-line {
-                font-size: 10.5px;
-                letter-spacing: 0.18em;
-            }
-
-            .hero-left,
-            .hero-right,
-            .band-quote,
-            .dual-panel,
-            .editorial-lead,
-            .editorial-stream,
-            .identity-main,
-            .identity-aside,
-            .band-closing {
+            .topbar { padding: 8px 14px; }
+            .brand { font-size: 12px; letter-spacing: 0.2em; }
+            .back-btn { padding: 6px 13px; font-size: 10px; letter-spacing: 0.14em; }
+            .hero-left, .hero-right, .band-quote, .contrast-left, .contrast-right,
+            .monograph-header, .monograph-sheet, .identity-main, .identity-aside, .band-closing {
                 padding: 22px 15px;
             }
-
-            .hero-left p,
-            .dual-panel p,
-            .editorial-lead p,
-            .editorial-body p,
-            .identity-main p,
-            .band-closing p {
+            .hero-left p, .band-contrast p, .monograph-header p, .chapter-copy p,
+            .identity-main p, .band-closing p {
                 font-size: 14.5px;
-                line-height: 1.78;
+                line-height: 1.82;
             }
-
-            .identity-main p:first-of-type::first-letter {
-                font-size: 44px;
-                padding: 4px 10px 0 0;
-            }
-
-            .emblem-box {
-                width: 124px;
-                height: 124px;
-                padding: 12px;
-            }
-
-            .copyright-bar {
-                padding: 16px 14px;
-                font-size: 10px;
-                letter-spacing: 0.13em;
-            }
-        }
-
-        /* Penyesuaian khusus layar rotasi / lanskap pendek (HP & tablet) */
-        @media (max-height: 520px) and (orientation: landscape) {
-            .topbar {
-                min-height: 48px;
-                padding: 6px 20px;
-            }
-
-            .hero-left,
-            .hero-right,
-            .band-quote,
-            .dual-panel,
-            .editorial-lead,
-            .editorial-stream,
-            .identity-main,
-            .identity-aside,
-            .band-closing {
-                padding-top: 24px;
-                padding-bottom: 24px;
-            }
+            .identity-main p:first-of-type::first-letter { font-size: 44px; padding: 4px 10px 0 0; }
+            .emblem-box { width: 124px; height: 124px; padding: 12px; }
+            .copyright-bar { padding: 16px 14px; font-size: 10px; letter-spacing: 0.13em; }
         }
     </style>
 </head>
@@ -752,16 +620,16 @@
     </header>
 
     <main>
-        <!-- BAGIAN 1: PEMBUKA FULL-BLEED SPLIT -->
+        <!-- BAGIAN 1: PEMBUKA -->
         <section class="band-hero">
             <div class="hero-left">
-                <span class="tag-line">Identitas Digital INFOTRINK</span>
+                <span class="tag-line">Pengenalan INFOTRINK</span>
                 <h1>APA ITU INFOTRINK?</h1>
                 <p>
-                    INFOTRINK adalah nama dan identitas digital mandiri yang hadir sebagai satu kesatuan pengenalan di ruang internet. Keberadaannya tidak berhenti pada penyebutan alamat situs web, tautan akses, maupun label untuk menyebut satu jenis kegiatan tertentu, melainkan berdiri sebagai subjek utama yang memiliki nama, karakter, pembawaan, dan arah pengenalannya sendiri.
+                    INFOTRINK adalah nama utama sekaligus wujud keberadaan INFOTRINK di ranah internet yang berdiri sebagai satu subjek mandiri. Penyebutannya tidak merujuk pada sekadar alamat tautan, folder halaman, atau label sementara untuk satu jenis kegiatan, melainkan menunjuk pada sebuah nama yang memiliki batas pengenalan, pembawaan, dan kejelasan jati diri sendiri sejak pertama kali dibaca.
                 </p>
                 <p>
-                    Halaman situs web hanyalah pintu masuk tempat INFOTRINK dilihat, dibuka, dan dikenali secara visual. Identitas aslinya berada di balik layar—tetap utuh, jelas, dan konsisten meskipun tata letak, warna, tipografi, atau susunan halaman mengalami pembaruan seiring perubahan zaman.
+                    Situs web hanya berperan sebagai pintu masuk agar INFOTRINK dapat dibuka dan dilihat oleh pengunjung. Di balik susunan warna, huruf, dan tata letak yang tampil di layar, INFOTRINK tetap menjadi rujukan utamanya—sehingga pembaruan desain atau perpindahan halaman tidak pernah menghapus makna dasar tentang siapa INFOTRINK itu sebenarnya.
                 </p>
             </div>
             <div class="hero-right">
@@ -771,113 +639,112 @@
             </div>
         </section>
 
-        <!-- BAGIAN 2: PITA PERNYATAAN MELEBAR PENUH -->
+        <!-- BAGIAN 2: PITA PERNYATAAN -->
         <section class="band-quote">
-            <div class="quote-header">Inti Pengenalan INFOTRINK</div>
+            <div class="quote-header">Garis Tegas INFOTRINK</div>
             <blockquote>
-                Situs web hanya menunjukkan tempatnya tampil; nama, karakter, dan kejelasan jati dirilah yang menentukan siapa INFOTRINK.
+                Halaman menunjukkan tempat INFOTRINK dibuka; nama, ketegasan karakter, dan keutuhan jati dirilah yang menentukan siapa INFOTRINK.
             </blockquote>
         </section>
 
-        <!-- BAGIAN 3: DUA KOLOM BERTINGKAT PENUH LEBAR -->
-        <section class="band-dual">
-            <article class="dual-panel">
-                <div class="panel-meta">
-                    <span class="panel-num">PENANDA</span>
-                    <span class="panel-sub">Nama Utama</span>
-                </div>
-                <h2>Penanda yang Tidak Tertukar</h2>
+        <!-- BAGIAN 3: KONTRAS DUA LAJUR ASIMETRIS -->
+        <section class="band-contrast">
+            <div class="contrast-left">
+                <div class="kicker-gold">Nama &amp; Batas Rujukan</div>
+                <h2>Berdiri Sendiri di Balik Sebutan</h2>
                 <p>
-                    Di ruang digital, banyak nama hanya berfungsi sebagai penunjuk tautan agar suatu halaman bisa dibuka oleh pembaca. INFOTRINK menempatkan namanya sebagai pembeda utama yang langsung dikenali sebelum seseorang menilai hal-hal lain yang berada di sekitarnya.
+                    Sebagian besar nama di internet hanya menempel pada tautan agar suatu alamat dapat diklik. INFOTRINK memposisikan namanya sebagai pembeda yang langsung dikenali sebelum pembaca menilai unsur apa pun di sekelilingnya.
                 </p>
                 <p>
-                    Karena berdiri sebagai satu nama yang jelas, penyebutan INFOTRINK merujuk langsung pada satu kesatuan identitas—tidak disamakan dengan istilah umum, kategori topik, ataupun sekumpulan aktivitas yang menempel padanya.
-                </p>
-            </article>
-
-            <article class="dual-panel">
-                <div class="panel-meta">
-                    <span class="panel-num">WUJUD</span>
-                    <span class="panel-sub">Batas Pengertian</span>
-                </div>
-                <h2>Lebih Luas dari Tampilan Layar</h2>
-                <p>
-                    Desain, susunan huruf, dan pembagian halaman merupakan cara memperkenalkan INFOTRINK ke hadapan publik. Unsur-unsur tersebut dapat diperbarui mengikuti perkembangan teknologi tanpa menggeser makna dasar dari nama yang diusung.
-                </p>
-                <p>
-                    Menilai INFOTRINK hanya dari satu layar membuat pemahamannya terlalu sempit, seolah identitasnya selesai di batas guliran halaman.
-                </p>
-            </article>
-        </section>
-
-        <!-- BAGIAN 4: ALUR EDITORIAL BERLAPIS (TANPA KOTAK / TANPA ANGKA / TANPA PILAR) -->
-        <section class="band-editorial">
-            <div class="editorial-lead">
-                <span class="tag-line">Uraian Mendalam</span>
-                <h2>Bagaimana INFOTRINK Dipahami sebagai Satu Nama</h2>
-                <p>
-                    Penjelasan berikut menguraikan hakikat INFOTRINK dalam satu alur yang runtut dan terarah—bukan daftar fitur, bukan pembagian empat pilar, dan bukan pula ringkasan portofolio.
+                    Karena memiliki batas yang tegas, menyebut INFOTRINK berarti menunjuk satu nama yang utuh—bukan istilah umum, kategori topik, ataupun kumpulan aktivitas yang sekadar menumpang lewat.
                 </p>
             </div>
 
-            <div class="editorial-stream">
-                <article class="editorial-row">
-                    <div class="editorial-heading">
-                        <h3>Kesatuan yang Berdiri Sendiri</h3>
+            <div class="contrast-right">
+                <div class="kicker-gold">Ruang Tampil &amp; Perubahan</div>
+                <h2>Tidak Habis di Satu Tampilan Layar</h2>
+                <p>
+                    Tata letak, tipografi, dan pembagian bagian adalah cara INFOTRINK diperkenalkan ke hadapan publik. Semua unsur visual tersebut dapat disempurnakan dari waktu ke waktu tanpa menggeser inti nama yang dibawa oleh INFOTRINK.
+                </p>
+                <p>
+                    Membatasi pemahaman INFOTRINK hanya pada satu layar membuat maknanya terlalu sempit, seolah keberadaan INFOTRINK selesai tepat di batas guliran halaman.
+                </p>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: LEMBARAN MONOGRAFI BERLAPIS -->
+        <section class="band-monograph">
+            <div class="monograph-header">
+                <div>
+                    <span class="tag-line">Uraian Runtut</span>
+                    <h2>Arah Membaca INFOTRINK</h2>
+                </div>
+                <p>
+                    Penjelasan berikut menelusuri INFOTRINK secara langsung sebagai satu nama yang utuh—mengurai bagaimana INFOTRINK menjaga batas, karakter, dan kesinambungannya tanpa memecahnya menjadi daftar fitur atau pilar.
+                </p>
+            </div>
+
+            <div class="monograph-sheet">
+                <article class="chapter-strip">
+                    <div class="chapter-title">
+                        <span></span>
+                        <h3>Keutuhan Nama yang Tidak Terpecah</h3>
                     </div>
-                    <div class="editorial-body">
+                    <div class="chapter-copy">
                         <p>
-                            INFOTRINK dibaca sebagai satu nama utuh yang memiliki batas pengenalan sendiri, bukan pecahan dari beberapa istilah atau sekadar ringkasan topik. Ketika nama ini disebut, rujukannya langsung tertuju pada satu subjek yang jelas.
+                            INFOTRINK hadir sebagai satu nama yang berdiri utuh, bukan gabungan potongan istilah yang dirangkai sekadar untuk merangkum suatu topik. Ketika nama ini disebut di tengah percakapan atau penelusuran, pembaca langsung diarahkan pada satu subjek yang jelas dan memiliki batas pengenalan tersendiri.
                         </p>
                         <p>
-                            Kejelasan batas ini membuat INFOTRINK tidak larut ke dalam nama-nama lain yang beredar di internet, sekaligus menjaga agar pengertiannya tetap tegas meski berada di tengah arus informasi yang padat.
+                            Keutuhan tersebut menjaga agar INFOTRINK tidak tenggelam di antara penamaan yang terlalu umum maupun istilah yang mudah tertukar dengan nama lain di internet.
                         </p>
                     </div>
                 </article>
 
-                <article class="editorial-row">
-                    <div class="editorial-heading">
-                        <h3>Karakter dan Ketegasan Batas</h3>
+                <article class="chapter-strip">
+                    <div class="chapter-title">
+                        <span></span>
+                        <h3>Pembawaan dan Ketegasan Sikap</h3>
                     </div>
-                    <div class="editorial-body">
+                    <div class="chapter-copy">
                         <p>
-                            Sebuah nama baru benar-benar hidup sebagai identitas ketika memiliki pembawaan yang konsisten. Pada INFOTRINK, karakter tersebut tercermin dari cara nama ini diperkenalkan, dijaga, dan dibedakan dari istilah umum.
+                            Sebuah nama baru terasa nyata ketika memiliki pembawaan yang konsisten dari awal hingga akhir. Pada INFOTRINK, ketegasan itu tampak dari cara INFOTRINK menjaga jarak antara identitas utamanya dan berbagai hal yang hanya bersifat pelengkap di sekitarnya.
                         </p>
                         <p>
-                            Berbagai hal yang mungkin bersinggungan dengan INFOTRINK tidak menggeser arti pokoknya. Identitas utamanya tetap menjadi pusat rujukan yang tidak berubah oleh perubahan bentuk luar.
+                            Segala sesuatu yang bersinggungan dengan INFOTRINK tidak mengubah arti pokok tentang siapa INFOTRINK. Pusat pengenalannya tetap berada pada nama dan karakter yang tidak mudah goyah oleh perubahan permukaan.
                         </p>
                     </div>
                 </article>
 
-                <article class="editorial-row">
-                    <div class="editorial-heading">
-                        <h3>Keberlanjutan di Tengah Zaman</h3>
+                <article class="chapter-strip">
+                    <div class="chapter-title">
+                        <span></span>
+                        <h3>Daya Bertahan Melintasi Waktu</h3>
                     </div>
-                    <div class="editorial-body">
+                    <div class="chapter-copy">
                         <p>
-                            Keberadaan INFOTRINK tidak dikunci pada tren satu masa atau format satu halaman saja. Ruang geraknya terbuka untuk mengikuti perubahan zaman selama jati diri utamanya tetap terjaga.
+                            INFOTRINK tidak diikat pada tren satu musim atau satu format penyajian saja. Keberadaannya cukup lapang untuk mengikuti perkembangan zaman, selama arah dasar dan jati diri yang menopangnya tetap dipertahankan.
                         </p>
                         <p>
-                            Dengan demikian, INFOTRINK tetap dapat dikenali secara konsisten dari waktu ke waktu—baik saat pertama kali diperkenalkan maupun ketika berkembang ke berbagai bentuk kehadiran baru.
+                            Dengan demikian, INFOTRINK tetap dapat dikenali secara wajar dan konsisten—baik saat pertama kali diperkenalkan maupun ketika menjangkau bentuk kehadiran yang lebih luas di kemudian hari.
                         </p>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- BAGIAN 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS -->
+        <!-- BAGIAN 5: NARASI PANJANG & PANEL EMBLEM -->
         <section class="band-identity">
             <div class="identity-main">
-                <span class="tag-line">Hakikat Nama INFOTRINK</span>
-                <h2>Keberadaan yang Menjadi Pusat Rujukan</h2>
+                <span class="tag-line">Kedudukan INFOTRINK</span>
+                <h2>Pusat Rujukan yang Melampaui Mediumnya</h2>
                 <p>
-                    Dalam kehidupan modern, nama sering kali tertukar dengan medium yang membawanya. Orang mudah mengira domain, akun, atau tata letak antarmuka adalah segalanya, padahal seluruhnya hanyalah perantara yang dapat berpindah atau berganti rupa seiring waktu.
+                    Dalam keseharian internet, nama sering kali disalahartikan sebagai wadah yang menampungnya. Banyak orang mengira domain, akun, atau susunan antarmuka adalah segalanya, padahal seluruhnya hanyalah perantara yang dapat berpindah, diganti, atau disesuaikan seiring perjalanan waktu.
                 </p>
                 <p>
-                    INFOTRINK ditempatkan pada posisi yang jauh lebih jelas: nama dan jati dirinya menjadi pusat pengenalan yang utuh, sedangkan setiap sarana akses di sekelilingnya hanya berfungsi sebagai penghubung agar INFOTRINK dapat dijangkau dan dibaca oleh publik secara berkesinambungan.
+                    INFOTRINK ditempatkan pada kedudukan yang lebih jelas: nama dan jati diri INFOTRINK menjadi pusat pengenalan yang utuh, sedangkan setiap sarana akses di sekelilingnya hanya berfungsi sebagai penghubung agar INFOTRINK dapat dijangkau dan dipahami secara berkesinambungan.
                 </p>
                 <p>
-                    Dengan cara pandang tersebut, pembicaraan mengenai INFOTRINK selalu kembali pada esensinya—sebuah nama dengan kedudukan mandiri yang tetap relevan tanpa harus bergantung pada satu bentuk tampilan tunggal.
+                    Melalui cara pandang tersebut, setiap pembahasan mengenai INFOTRINK selalu kembali pada intinya—sebuah nama mandiri yang tetap relevan, terarah, dan dapat dikenali tanpa bergantung pada satu bentuk tampilan tunggal.
                 </p>
             </div>
 
@@ -888,18 +755,18 @@
                 <div class="aside-label">IDENTITAS INFOTRINK</div>
                 <ul class="aside-pills">
                     <li>Nama Mandiri</li>
-                    <li>Karakter Jelas</li>
-                    <li>Makna Tetap</li>
+                    <li>Karakter Tegas</li>
+                    <li>Inti Konsisten</li>
                     <li>Lintas Wadah</li>
                 </ul>
             </aside>
         </section>
 
-        <!-- BAGIAN 6: PENUTUP MELEBAR PENUH -->
+        <!-- BAGIAN 6: PENUTUP -->
         <section class="band-closing">
-            <div class="closing-tag">Inti Jawaban</div>
+            <div class="closing-tag">Ringkasan Utama</div>
             <p>
-                INFOTRINK adalah identitas digital mandiri yang dikenal melalui nama, karakter, dan jati dirinya sendiri—bukan sekadar halaman web yang sedang dibuka.
+                INFOTRINK adalah nama dan jati diri mandiri yang dikenal melalui karakter serta kejelasan keberadaannya sendiri—bukan sekadar halaman web yang sedang dibuka.
             </p>
         </section>
     </main>
@@ -909,15 +776,6 @@
     </footer>
 
     <script>
-        /* =========================================================
-           PROTEKSI GAMBAR
-           - Klik kanan dimatikan di SELURUH halaman: tidak ada
-             menu apa pun yang muncul
-           - Gambar tidak bisa di-drag keluar halaman
-           - Salin gambar (copy) dinonaktifkan
-           - "Simpan gambar sebagai" tidak muncul karena gambar
-             tidak lagi menjadi target klik (pointer-events: none)
-           ========================================================= */
         (function () {
             document.addEventListener('contextmenu', function (e) {
                 e.preventDefault();
