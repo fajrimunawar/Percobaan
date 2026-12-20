@@ -348,110 +348,94 @@
             overflow-wrap: break-word;
         }
 
-        /* ===== VARIASI 4: INTI POKOK PINTU MASUK (FULL-BLEED GRID) ===== */
-        .band-pillars {
+        /* ===== VARIASI 4: ALUR EDITORIAL BERLAPIS (TANPA KOTAK / TANPA ANGKA) ===== */
+        .band-editorial {
             width: 100%;
             border-bottom: 2px solid var(--gold);
-            background: var(--cream-light);
+            background: linear-gradient(180deg, #FAF7F0 0%, #F4EFE4 100%);
         }
 
-        .pillars-banner-head {
+        .editorial-lead {
             width: 100%;
-            padding: 34px 44px;
-            background: linear-gradient(90deg, #EFE9DC 0%, #F9F6EE 50%, #EFE9DC 100%);
-            border-bottom: 1.5px solid rgba(201, 162, 39, 0.65);
+            padding: 44px 44px 36px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.55);
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 100%);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .pillars-banner-head h2 {
+        .editorial-lead .tag-line {
+            color: var(--gold-bright);
+        }
+
+        .editorial-lead .tag-line::after {
+            background: linear-gradient(90deg, rgba(232, 201, 106, 0.65), transparent);
+        }
+
+        .editorial-lead h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(30px, 3.4vw, 42px);
+            font-size: clamp(32px, 3.6vw, 46px);
             font-weight: 700;
-            line-height: 1.15;
-            color: var(--navy-main);
-            text-transform: uppercase;
+            line-height: 1.12;
+            color: #F7EED3;
             overflow-wrap: break-word;
         }
 
-        .pillars-banner-head p {
+        .editorial-lead p {
             width: 100%;
-            font-size: 15.5px;
-            line-height: 1.8;
-            color: var(--ink-soft);
+            font-size: 16px;
+            line-height: 1.88;
+            color: rgba(244, 233, 200, 0.9);
             text-align: justify;
             text-justify: inter-word;
             overflow-wrap: break-word;
         }
 
-        .pillars-full-grid {
+        .editorial-stream {
+            width: 100%;
+            padding: 16px 44px;
+        }
+
+        .editorial-row {
             width: 100%;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .pillar-cell {
-            width: 100%;
-            min-width: 0;
-            padding: 40px 44px;
+            grid-template-columns: 0.34fr 0.66fr;
+            gap: 36px;
+            padding: 32px 0;
             border-bottom: 1px solid rgba(201, 162, 39, 0.45);
-            border-right: 1px solid rgba(201, 162, 39, 0.45);
-            background: var(--white);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            transition: background 0.25s ease;
+            align-items: start;
         }
 
-        .pillar-cell:nth-child(even) {
-            border-right: none;
-            background: #FCFBF7;
-        }
-
-        .pillar-cell:nth-last-child(-n+2) {
+        .editorial-row:last-child {
             border-bottom: none;
         }
 
-        .pillar-cell:hover {
-            background: #F7F2E6;
+        .editorial-heading {
+            position: relative;
+            padding-left: 18px;
+            border-left: 3px solid var(--gold);
         }
 
-        .pillar-cell-top {
-            width: 100%;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .pillar-cell h3 {
+        .editorial-heading h3 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(24px, 2.4vw, 27px);
+            font-size: clamp(25px, 2.5vw, 31px);
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.18;
             color: var(--navy-main);
-            flex: 1 1 200px;
             overflow-wrap: break-word;
         }
 
-        .pillar-tag {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            color: var(--navy-main);
-            background: rgba(201, 162, 39, 0.22);
-            border: 1px solid rgba(201, 162, 39, 0.6);
-            padding: 5px 12px;
-            white-space: nowrap;
-            flex-shrink: 0;
+        .editorial-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .pillar-cell p {
+        .editorial-body p {
             width: 100%;
-            font-size: 15.5px;
-            line-height: 1.86;
+            font-size: 15.8px;
+            line-height: 1.9;
             color: var(--ink-soft);
             text-align: justify;
             text-justify: inter-word;
@@ -648,9 +632,14 @@
 
             .band-hero,
             .band-dual,
-            .pillars-full-grid,
+            .editorial-row,
             .band-identity {
                 grid-template-columns: 1fr;
+            }
+
+            .editorial-row {
+                gap: 16px;
+                padding: 28px 0;
             }
 
             .hero-left,
@@ -664,22 +653,12 @@
             .hero-right,
             .band-quote,
             .dual-panel,
-            .pillars-banner-head,
-            .pillar-cell,
+            .editorial-lead,
+            .editorial-stream,
             .identity-main,
             .identity-aside,
             .band-closing {
                 padding: 32px 22px;
-            }
-
-            .pillar-cell,
-            .pillar-cell:nth-child(even) {
-                border-right: none;
-                border-bottom: 1px solid rgba(201, 162, 39, 0.45);
-            }
-
-            .pillar-cell:last-child {
-                border-bottom: none;
             }
         }
 
@@ -708,8 +687,8 @@
             .hero-right,
             .band-quote,
             .dual-panel,
-            .pillars-banner-head,
-            .pillar-cell,
+            .editorial-lead,
+            .editorial-stream,
             .identity-main,
             .identity-aside,
             .band-closing {
@@ -718,8 +697,8 @@
 
             .hero-left p,
             .dual-panel p,
-            .pillars-banner-head p,
-            .pillar-cell p,
+            .editorial-lead p,
+            .editorial-body p,
             .identity-main p,
             .band-closing p {
                 font-size: 14.5px;
@@ -755,8 +734,8 @@
             .hero-right,
             .band-quote,
             .dual-panel,
-            .pillars-banner-head,
-            .pillar-cell,
+            .editorial-lead,
+            .editorial-stream,
             .identity-main,
             .identity-aside,
             .band-closing {
@@ -776,13 +755,13 @@
         <!-- BAGIAN 1: PEMBUKA FULL-BLEED SPLIT -->
         <section class="band-hero">
             <div class="hero-left">
-                <span class="tag-line">Pengertian Utama</span>
+                <span class="tag-line">Identitas Digital INFOTRINK</span>
                 <h1>APA ITU INFOTRINK?</h1>
                 <p>
-                    INFOTRINK adalah sebuah nama dan identitas digital mandiri yang hadir sebagai satu kesatuan pengenalan di internet. Penyebutannya menunjuk langsung pada satu subjek yang berdiri sendiri, bukan sekadar alamat tautan atau label untuk satu jenis kegiatan.
+                    INFOTRINK adalah nama dan identitas digital mandiri yang hadir sebagai satu kesatuan pengenalan di ruang internet. Keberadaannya tidak berhenti pada penyebutan alamat situs web, tautan akses, maupun label untuk menyebut satu jenis kegiatan tertentu, melainkan berdiri sebagai subjek utama yang memiliki nama, karakter, pembawaan, dan arah pengenalannya sendiri.
                 </p>
                 <p>
-                    Halaman situs web hanyalah pintu masuk tempat INFOTRINK dilihat dan dibuka. Identitasnya berada di balik layar—tetap utuh meskipun tata letak, warna, atau struktur halamannya berganti.
+                    Halaman situs web hanyalah pintu masuk tempat INFOTRINK dilihat, dibuka, dan dikenali secara visual. Identitas aslinya berada di balik layar—tetap utuh, jelas, dan konsisten meskipun tata letak, warna, tipografi, atau susunan halaman mengalami pembaruan seiring perubahan zaman.
                 </p>
             </div>
             <div class="hero-right">
@@ -794,7 +773,7 @@
 
         <!-- BAGIAN 2: PITA PERNYATAAN MELEBAR PENUH -->
         <section class="band-quote">
-            <div class="quote-header">Garis Besar</div>
+            <div class="quote-header">Inti Pengenalan INFOTRINK</div>
             <blockquote>
                 Situs web hanya menunjukkan tempatnya tampil; nama, karakter, dan kejelasan jati dirilah yang menentukan siapa INFOTRINK.
             </blockquote>
@@ -804,15 +783,15 @@
         <section class="band-dual">
             <article class="dual-panel">
                 <div class="panel-meta">
-                    <span class="panel-num">NAMA</span>
-                    <span class="panel-sub">Dasar Pengenalan</span>
+                    <span class="panel-num">PENANDA</span>
+                    <span class="panel-sub">Nama Utama</span>
                 </div>
                 <h2>Penanda yang Tidak Tertukar</h2>
                 <p>
-                    Di ruang digital, banyak nama sekadar menempel pada tautan agar halaman bisa diakses. INFOTRINK menempatkan namanya sebagai pembeda utama yang langsung dikenali sebelum seseorang menilai hal lain di sekitarnya.
+                    Di ruang digital, banyak nama hanya berfungsi sebagai penunjuk tautan agar suatu halaman bisa dibuka oleh pembaca. INFOTRINK menempatkan namanya sebagai pembeda utama yang langsung dikenali sebelum seseorang menilai hal-hal lain yang berada di sekitarnya.
                 </p>
                 <p>
-                    Karena berdiri sebagai satu nama yang jelas, INFOTRINK tidak disamakan dengan istilah umum, kategori topik, maupun sekumpulan aktivitas yang menempel padanya.
+                    Karena berdiri sebagai satu nama yang jelas, penyebutan INFOTRINK merujuk langsung pada satu kesatuan identitas—tidak disamakan dengan istilah umum, kategori topik, ataupun sekumpulan aktivitas yang menempel padanya.
                 </p>
             </article>
 
@@ -823,7 +802,7 @@
                 </div>
                 <h2>Lebih Luas dari Tampilan Layar</h2>
                 <p>
-                    Desain, susunan huruf, dan pembagian halaman merupakan cara memperkenalkan INFOTRINK ke publik. Unsur-unsur tersebut dapat diperbarui mengikuti kebutuhan zaman tanpa menggeser makna dasarnya.
+                    Desain, susunan huruf, dan pembagian halaman merupakan cara memperkenalkan INFOTRINK ke hadapan publik. Unsur-unsur tersebut dapat diperbarui mengikuti perkembangan teknologi tanpa menggeser makna dasar dari nama yang diusung.
                 </p>
                 <p>
                     Menilai INFOTRINK hanya dari satu layar membuat pemahamannya terlalu sempit, seolah identitasnya selesai di batas guliran halaman.
@@ -831,55 +810,57 @@
             </article>
         </section>
 
-        <!-- BAGIAN 4: INTI POKOK PINTU MASUK -->
-        <section class="band-pillars">
-            <div class="pillars-banner-head">
-                <span class="tag-line">Cara Memahami</span>
-                <h2>Makna yang Melekat pada INFOTRINK</h2>
+        <!-- BAGIAN 4: ALUR EDITORIAL BERLAPIS (TANPA KOTAK / TANPA ANGKA / TANPA PILAR) -->
+        <section class="band-editorial">
+            <div class="editorial-lead">
+                <span class="tag-line">Uraian Mendalam</span>
+                <h2>Bagaimana INFOTRINK Dipahami sebagai Satu Nama</h2>
                 <p>
-                    Uraian berikut menyoroti bagaimana INFOTRINK dibaca sebagai satu entitas—bukan rincian fitur, daftar program, ataupun portofolio.
+                    Penjelasan berikut menguraikan hakikat INFOTRINK dalam satu alur yang runtut dan terarah—bukan daftar fitur, bukan pembagian empat pilar, dan bukan pula ringkasan portofolio.
                 </p>
             </div>
 
-            <div class="pillars-full-grid">
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Kesatuan Subjek</h3>
-                        <span class="pillar-tag">IDENTITAS</span>
+            <div class="editorial-stream">
+                <article class="editorial-row">
+                    <div class="editorial-heading">
+                        <h3>Kesatuan yang Berdiri Sendiri</h3>
                     </div>
-                    <p>
-                        INFOTRINK dipahami sebagai satu nama utama yang utuh, bukan gabungan potongan istilah atau ringkasan dari beberapa bidang.
-                    </p>
+                    <div class="editorial-body">
+                        <p>
+                            INFOTRINK dibaca sebagai satu nama utuh yang memiliki batas pengenalan sendiri, bukan pecahan dari beberapa istilah atau sekadar ringkasan topik. Ketika nama ini disebut, rujukannya langsung tertuju pada satu subjek yang jelas.
+                        </p>
+                        <p>
+                            Kejelasan batas ini membuat INFOTRINK tidak larut ke dalam nama-nama lain yang beredar di internet, sekaligus menjaga agar pengertiannya tetap tegas meski berada di tengah arus informasi yang padat.
+                        </p>
+                    </div>
                 </article>
 
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Pembawaan Khusus</h3>
-                        <span class="pillar-tag">KARAKTER</span>
+                <article class="editorial-row">
+                    <div class="editorial-heading">
+                        <h3>Karakter dan Ketegasan Batas</h3>
                     </div>
-                    <p>
-                        Keberadaannya memiliki ciri dan ketegasan batas tersendiri agar mudah dikenali di tengah ramainya nama digital.
-                    </p>
+                    <div class="editorial-body">
+                        <p>
+                            Sebuah nama baru benar-benar hidup sebagai identitas ketika memiliki pembawaan yang konsisten. Pada INFOTRINK, karakter tersebut tercermin dari cara nama ini diperkenalkan, dijaga, dan dibedakan dari istilah umum.
+                        </p>
+                        <p>
+                            Berbagai hal yang mungkin bersinggungan dengan INFOTRINK tidak menggeser arti pokoknya. Identitas utamanya tetap menjadi pusat rujukan yang tidak berubah oleh perubahan bentuk luar.
+                        </p>
+                    </div>
                 </article>
 
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Pusat Rujukan</h3>
-                        <span class="pillar-tag">JATI DIRI</span>
+                <article class="editorial-row">
+                    <div class="editorial-heading">
+                        <h3>Keberlanjutan di Tengah Zaman</h3>
                     </div>
-                    <p>
-                        Berbagai hal yang mungkin berkaitan dengannya tidak mengubah arti pokok tentang siapa atau apa INFOTRINK.
-                    </p>
-                </article>
-
-                <article class="pillar-cell">
-                    <div class="pillar-cell-top">
-                        <h3>Daya Bertahan</h3>
-                        <span class="pillar-tag">KEBERADAAN</span>
+                    <div class="editorial-body">
+                        <p>
+                            Keberadaan INFOTRINK tidak dikunci pada tren satu masa atau format satu halaman saja. Ruang geraknya terbuka untuk mengikuti perubahan zaman selama jati diri utamanya tetap terjaga.
+                        </p>
+                        <p>
+                            Dengan demikian, INFOTRINK tetap dapat dikenali secara konsisten dari waktu ke waktu—baik saat pertama kali diperkenalkan maupun ketika berkembang ke berbagai bentuk kehadiran baru.
+                        </p>
                     </div>
-                    <p>
-                        Identitasnya terbuka mengikuti perkembangan zaman tanpa kehilangan arah dasar yang menjaga pengenalannya tetap konsisten.
-                    </p>
                 </article>
             </div>
         </section>
@@ -887,13 +868,16 @@
         <!-- BAGIAN 5: IDENTITAS & EMBLEM FULL-BLEED ASIMETRIS -->
         <section class="band-identity">
             <div class="identity-main">
-                <span class="tag-line">Kedudukan Digital</span>
-                <h2>Identitas yang Berdiri di Balik Wadahnya</h2>
+                <span class="tag-line">Hakikat Nama INFOTRINK</span>
+                <h2>Keberadaan yang Menjadi Pusat Rujukan</h2>
                 <p>
-                    Dalam kehidupan digital modern, identitas sering disalahartikan sebagai domain, akun, atau tata letak antarmuka. Padahal seluruhnya hanyalah sarana penyampaian yang dapat berpindah atau berubah bentuk seiring waktu.
+                    Dalam kehidupan modern, nama sering kali tertukar dengan medium yang membawanya. Orang mudah mengira domain, akun, atau tata letak antarmuka adalah segalanya, padahal seluruhnya hanyalah perantara yang dapat berpindah atau berganti rupa seiring waktu.
                 </p>
                 <p>
-                    INFOTRINK ditempatkan pada kedudukan yang lebih tegas: nama dan karakternya menjadi pusat pengenalan, sementara setiap wadah di sekelilingnya hanya berfungsi sebagai perantara agar identitas tersebut dapat dijangkau.
+                    INFOTRINK ditempatkan pada posisi yang jauh lebih jelas: nama dan jati dirinya menjadi pusat pengenalan yang utuh, sedangkan setiap sarana akses di sekelilingnya hanya berfungsi sebagai penghubung agar INFOTRINK dapat dijangkau dan dibaca oleh publik secara berkesinambungan.
+                </p>
+                <p>
+                    Dengan cara pandang tersebut, pembicaraan mengenai INFOTRINK selalu kembali pada esensinya—sebuah nama dengan kedudukan mandiri yang tetap relevan tanpa harus bergantung pada satu bentuk tampilan tunggal.
                 </p>
             </div>
 
