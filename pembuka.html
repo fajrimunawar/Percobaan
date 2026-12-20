@@ -55,15 +55,15 @@
             opacity: 1 !important;
         }
 
-        /* 1. Banner Gambar Atas */
+        /* 1. Banner Gambar Atas (kembali ke ukuran & rasio semula) */
         .top-banner-bg {
             width: 100%;
-            height: 220px;
+            height: 265px;
             flex-shrink: 0;
             background-color: #07193a;
             background-image: url('file_0000000005b0821198b8019f43a73116.webp');
-            background-size: cover;
-            background-position: center;
+            background-size: 100% 100%;
+            background-position: top center;
             background-repeat: no-repeat;
         }
 
@@ -145,7 +145,7 @@
             }
         }
 
-        /* 3. Area 3 Kotak (Laptop/PC & Default) */
+        /* 3. Area 3 Kotak (kembali ke ukuran semula: max-height 295px) */
         .boxes-container {
             flex: 1;
             width: 100%;
@@ -160,7 +160,7 @@
             width: 100%;
             max-width: 1380px;
             height: 100%;
-            max-height: 360px;
+            max-height: 295px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
@@ -203,7 +203,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: cover;
+            object-fit: fill;
             object-position: center;
             opacity: 1;
             transition: none;
@@ -242,7 +242,7 @@
            TABLET LANDSCAPE (1 Layar Penuh Tanpa Scroll)
            ========================================================= */
         @media (hover: none) and (pointer: coarse) and (min-width: 700px) and (orientation: landscape) {
-            .top-banner-bg { height: 260px; }
+            .top-banner-bg { height: 315px; }
             .ticker-wrapper { height: 46px; line-height: 42px; }
             .ticker-text, .ticker-brand { font-size: 16px; }
             .boxes-container { padding: 12px 20px 14px; align-items: stretch; }
@@ -256,7 +256,7 @@
            TABLET PORTRAIT (Tegak: Atas - Tengah - Bawah, 1 Layar Penuh)
            ========================================================= */
         @media (hover: none) and (pointer: coarse) and (min-width: 600px) and (orientation: portrait) {
-            .top-banner-bg { height: 185px; }
+            .top-banner-bg { height: 215px; }
             .ticker-wrapper { height: 42px; line-height: 38px; }
             .ticker-text, .ticker-brand { font-size: 15px; }
             .boxes-container { padding: 10px 16px 12px; align-items: stretch; }
@@ -270,7 +270,7 @@
            LAYAR KECIL / HP (1 Layar Penuh Tanpa Scroll)
            ========================================================= */
         @media (max-width: 599px) {
-            .top-banner-bg { height: 125px; }
+            .top-banner-bg { height: 145px; }
             .ticker-wrapper { height: 38px; line-height: 34px; }
             .ticker-text, .ticker-brand { font-size: 13.5px; }
             .boxes-container { padding: 8px 12px 10px; align-items: stretch; }
