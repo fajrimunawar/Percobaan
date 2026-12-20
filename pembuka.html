@@ -8,793 +8,404 @@
     <meta name="googlebot" content="index, follow, noimageindex">
     <!-- Tanpa pratinjau gambar besar pada hasil pencarian -->
     <meta name="google" content="max-image-preview:none">
-    <title>PENGETAHUAN INFOTRINK</title>
+    <title>Infotrink Informasi</title>
+
+    <!-- Codingan Favicon Logo INFOTRINK -->
     <link rel="icon" type="image/png" sizes="32x32" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="icon" type="image/png" sizes="192x192" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
     <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 
-    <!-- Preload aset utama agar tampil instan tanpa loading -->
-    <link rel="preload" as="image" href="file_0000000039808211a18d1f162a558569.png" fetchpriority="high">
-    <link rel="preload" as="image" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" fetchpriority="high">
+    <!-- Preload aset utama agar gambar langsung tampil instan tanpa loading -->
+    <link rel="preload" as="image" href="Home_20261220_163754_0000.png" fetchpriority="high">
+    <link rel="preload" as="image" href="file_000000009d008211acd7cd3899ca80b5.png" fetchpriority="high">
+    <link rel="preload" as="image" href="2_20261220_163754_0001.png" fetchpriority="high">
+    <link rel="preload" as="image" href="Modern Study Desk with Globe and Books.png" fetchpriority="high">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-        :root {
-            --navy-dark: #071629;
-            --navy-main: #0F2942;
-            --navy-accent: #14375A;
-            --gold: #C9A227;
-            --gold-bright: #E8C96A;
-            --cream-light: #FCFBF7;
-            --cream-mid: #F4EFE4;
-            --white: #FFFFFF;
-            --ink: #172638;
-            --ink-soft: #2D3E54;
-        }
-
-        *, *::before, *::after {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        img {
-            pointer-events: none;
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #eef3fa;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Proteksi gambar: tidak bisa dipilih / diblok / di-drag (tanpa animasi/transisi) */
+        img,
+        .top-banner-bg {
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
             -webkit-user-drag: none;
+            animation: none !important;
+            transition: none !important;
+            content-visibility: visible !important;
         }
 
-        html {
-            scroll-behavior: smooth;
+        img {
+            pointer-events: none;
+            opacity: 1 !important;
         }
 
-        html, body {
+        /* 1. Banner Gambar Atas */
+        .top-banner-bg {
             width: 100%;
-            min-height: 100vh;
-            background: var(--cream-light);
-            color: var(--ink);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
+            height: 265px;
+            flex-shrink: 0;
+            background-color: #07193a;
+            background-image: url('Home_20261220_163754_0000.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
-        ::selection {
-            background: var(--gold);
-            color: var(--navy-dark);
-        }
-
-        /* ===== TOPBAR ===== */
-        .topbar {
+        /* 2. Kalimat Berjalan */
+        .ticker-wrapper {
             width: 100%;
-            min-height: 64px;
-            padding: 10px 36px;
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-accent) 100%);
-            border-bottom: 2px solid var(--gold);
-            box-shadow: 0 6px 24px rgba(7, 22, 41, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            position: sticky;
+            height: 44px;
+            flex-shrink: 0;
+            background: linear-gradient(90deg, #05132e 0%, #0a285f 30%, #0e3b8c 50%, #0a285f 70%, #05132e 100%);
+            border-top: 2px solid #38bdf8;
+            border-bottom: 2px solid #0284c7;
+            box-shadow: 0 4px 14px rgba(5, 19, 46, 0.22);
+            overflow: hidden;
+            position: relative;
+            line-height: 40px;
+        }
+
+        .ticker-wrapper::before {
+            content: "";
+            position: absolute;
             top: 0;
-            z-index: 100;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            z-index: 2;
         }
 
-        .brand {
-            font-size: 14.5px;
-            font-weight: 800;
-            letter-spacing: 0.32em;
-            color: #F4E9C8;
-            text-decoration: none;
-            text-transform: uppercase;
+        .ticker-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #05132e 0%, transparent 2.5%, transparent 97.5%, #05132e 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .ticker-track {
             display: inline-flex;
             align-items: center;
+            width: max-content;
+            white-space: nowrap;
+            will-change: transform;
+            transform: translate3d(var(--ticker-start, 100vw), 0, 0);
+            animation: jalanDariPojokKanan var(--ticker-duration, 45s) linear infinite;
         }
 
-        .back-btn {
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            color: #F4E9C8;
-            text-decoration: none;
-            text-transform: uppercase;
-            border: 1.5px solid rgba(212, 175, 55, 0.85);
-            padding: 8px 22px;
-            border-radius: 999px;
-            transition: all 0.25s ease;
+        .ticker-item {
+            display: inline-block;
             flex-shrink: 0;
         }
 
-        .back-btn:hover {
-            background: var(--gold);
-            color: var(--navy-dark);
-            box-shadow: 0 4px 16px rgba(201, 162, 39, 0.4);
+        .ticker-separator {
+            display: inline-block;
+            width: 120px;
+            flex-shrink: 0;
         }
 
-        .tag-line {
-            width: 100%;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--navy-main);
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .ticker-text {
+            color: #f8fafc;
+            font-size: 14.5px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
         }
 
-        .tag-line::after {
-            content: "";
+        .ticker-brand {
+            color: #38bdf8;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-right: 6px;
+        }
+
+        @keyframes jalanDariPojokKanan {
+            0% {
+                transform: translate3d(var(--ticker-start, 100vw), 0, 0);
+            }
+            100% {
+                transform: translate3d(calc(-1 * var(--ticker-width, 100%)), 0, 0);
+            }
+        }
+
+        /* 3. Area 3 Kotak (Laptop/PC & Default) */
+        .boxes-container {
             flex: 1;
-            min-width: 24px;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), transparent);
-        }
-
-        /* ===== 1. PEMBUKA SPLIT ===== */
-        .band-hero {
             width: 100%;
-            display: grid;
-            grid-template-columns: 1.28fr 0.72fr;
-            border-bottom: 2px solid var(--gold);
-            background: linear-gradient(135deg, var(--white) 0%, var(--cream-mid) 100%);
-        }
-
-        .hero-left {
-            width: 100%;
-            min-width: 0;
-            padding: 56px 48px;
-            border-right: 1.5px solid var(--gold);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
+            padding: 12px 20px;
+            min-height: 0;
+        }
+
+        .boxes-section {
+            width: 100%;
+            max-width: 1380px;
+            height: 100%;
+            max-height: 295px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
-            position: relative;
+            align-items: stretch;
         }
 
-        .hero-left::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 5px;
-            background: linear-gradient(180deg, var(--gold), var(--navy-main));
-        }
-
-        .hero-left h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 4.8vw, 64px);
-            font-weight: 700;
-            line-height: 1.04;
-            color: var(--navy-main);
-            text-transform: uppercase;
-        }
-
-        .hero-left p {
-            font-size: 16px;
-            line-height: 1.92;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .hero-right {
-            width: 100%;
-            min-width: 0;
-            padding: 36px;
-            background: linear-gradient(180deg, rgba(15, 41, 66, 0.04) 0%, rgba(15, 41, 66, 0.12) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-frame {
-            width: 100%;
-            background: var(--navy-main);
-            border: 2px solid var(--gold);
-            padding: 12px;
-            box-shadow: 0 22px 48px rgba(15, 41, 66, 0.22);
-        }
-
-        .hero-frame img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        /* ===== 2. PITA PERNYATAAN ===== */
-        .band-quote {
-            width: 100%;
-            padding: 44px 48px;
-            background: linear-gradient(110deg, var(--navy-dark) 0%, var(--navy-main) 52%, var(--navy-accent) 100%);
-            border-bottom: 2px solid var(--gold);
-            position: relative;
-        }
-
-        .band-quote::before,
-        .band-quote::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(232, 201, 106, 0.7), transparent);
-        }
-
-        .band-quote::before { top: 7px; }
-        .band-quote::after { bottom: 7px; }
-
-        .quote-header {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gold-bright);
-            margin-bottom: 12px;
-        }
-
-        .band-quote blockquote {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: clamp(24px, 2.8vw, 35px);
-            line-height: 1.38;
-            font-weight: 600;
-            color: #F7EED3;
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .band-quote blockquote::before {
-            content: "\201C";
-            font-style: normal;
-            color: var(--gold);
-            margin-right: 10px;
-        }
-
-        /* ===== 3. KONTRAS DUA LAJUR ASIMETRIS ===== */
-        .band-contrast {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
-            border-bottom: 2px solid var(--gold);
-            background: var(--white);
-        }
-
-        .contrast-left {
-            padding: 50px 48px;
-            background: linear-gradient(180deg, #FFFFFF 0%, #F8F4EA 100%);
-            border-right: 1.5px solid rgba(201, 162, 39, 0.65);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .contrast-right {
-            padding: 50px 48px;
-            background: linear-gradient(180deg, #FAF7F0 0%, #EFE8D8 100%);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .kicker-gold {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: #8E6D10;
-            padding-bottom: 10px;
-            border-bottom: 1.5px solid var(--gold);
-        }
-
-        .band-contrast h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(28px, 3vw, 40px);
-            font-weight: 700;
-            line-height: 1.14;
-            color: var(--navy-main);
-        }
-
-        .band-contrast p {
-            font-size: 15.8px;
-            line-height: 1.9;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        /* ===== 4. LEMBARAN MONOGRAFI BERLAPIS ===== */
-        .band-monograph {
-            width: 100%;
-            border-bottom: 2px solid var(--gold);
-            background: linear-gradient(180deg, #FBF9F4 0%, #F2ECE0 100%);
-        }
-
-        .monograph-header {
-            padding: 46px 48px;
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-accent) 100%);
-            border-bottom: 2px solid var(--gold);
-            display: grid;
-            grid-template-columns: 0.72fr 1.28fr;
-            gap: 36px;
-            align-items: end;
-        }
-
-        .monograph-header .tag-line {
-            color: var(--gold-bright);
-            margin-bottom: 10px;
-        }
-
-        .monograph-header .tag-line::after {
-            background: linear-gradient(90deg, rgba(232, 201, 106, 0.7), transparent);
-        }
-
-        .monograph-header h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(32px, 3.6vw, 46px);
-            font-weight: 700;
-            line-height: 1.1;
-            color: #F7EED3;
-        }
-
-        .monograph-header p {
-            font-size: 15.8px;
-            line-height: 1.86;
-            color: rgba(244, 233, 200, 0.92);
-            text-align: justify;
-            text-justify: inter-word;
-            border-left: 3px solid var(--gold);
-            padding-left: 22px;
-        }
-
-        .monograph-sheet {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 18px 48px 54px;
-        }
-
-        .chapter-strip {
-            padding: 40px 0;
-            border-bottom: 1px solid rgba(201, 162, 39, 0.5);
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 44px;
-            align-items: start;
-        }
-
-        .chapter-strip:last-child {
-            border-bottom: none;
-            padding-bottom: 12px;
-        }
-
-        .chapter-title {
-            position: sticky;
-            top: 84px;
-            padding-right: 18px;
-        }
-
-        .chapter-title span {
-            display: block;
-            width: 44px;
-            height: 3px;
-            background: var(--gold);
-            margin-bottom: 14px;
-        }
-
-        .chapter-title h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(26px, 2.5vw, 33px);
-            font-weight: 700;
-            line-height: 1.15;
-            color: var(--navy-main);
-        }
-
-        .chapter-copy {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .chapter-copy p {
-            font-size: 16px;
-            line-height: 1.94;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        /* ===== 5. NARASI PANJANG & PANEL EMBLEM ===== */
-        .band-identity {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1.35fr 0.65fr;
-            border-bottom: 2px solid var(--gold);
-            background: var(--white);
-        }
-
-        .identity-main {
-            padding: 54px 48px;
-            border-right: 1.5px solid var(--gold);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .identity-main h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(30px, 3.4vw, 44px);
-            font-weight: 700;
-            line-height: 1.14;
-            color: var(--navy-main);
-        }
-
-        .identity-main p {
-            font-size: 16px;
-            line-height: 1.92;
-            color: var(--ink-soft);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .identity-main p:first-of-type::first-letter {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            font-size: 56px;
-            line-height: 0.82;
-            color: var(--navy-main);
-            float: left;
-            padding: 6px 14px 0 0;
-        }
-
-        .identity-aside {
-            padding: 46px 38px;
-            background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-main) 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
-        }
-
-        .emblem-box {
-            width: 152px;
-            height: 152px;
-            background: var(--white);
-            border: 2px solid var(--gold);
-            padding: 16px;
-            position: relative;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .emblem-box::before {
-            content: "";
-            position: absolute;
-            inset: 5px;
-            border: 1px solid rgba(15, 41, 66, 0.25);
-            pointer-events: none;
-        }
-
-        .emblem-box img {
+        .box-card {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .aside-label {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            color: #F4E9C8;
-            text-align: center;
-        }
-
-        .aside-pills {
-            width: 100%;
-            list-style: none;
+            min-height: 0;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 8px 20px rgba(6, 24, 56, 0.12);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            transition: none;
         }
 
-        .aside-pills li {
+        .box-card:hover {
+            transform: translateY(-3px);
+            border-color: #0e3b8c;
+            box-shadow: 0 14px 28px rgba(6, 24, 56, 0.22);
+        }
+
+        .box-media {
+            flex: 1;
             width: 100%;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--gold-bright);
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border-left: 3px solid var(--gold);
-            border-top: 1px solid rgba(201, 162, 39, 0.25);
-            border-right: 1px solid rgba(201, 162, 39, 0.25);
-            border-bottom: 1px solid rgba(201, 162, 39, 0.25);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+            background: #07193a;
         }
 
-        .aside-pills li::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            transform: rotate(45deg);
+        .box-media img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            opacity: 1;
+            transition: none;
+        }
+
+        .box-footer {
             flex-shrink: 0;
-        }
-
-        /* ===== 6. PENUTUP & FOOTER ===== */
-        .band-closing {
-            width: 100%;
-            padding: 40px 48px;
-            background: linear-gradient(90deg, #F6F1E6 0%, #FFFDF8 50%, #F6F1E6 100%);
-            border-top: 1.5px solid var(--gold);
-        }
-
-        .closing-tag {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--navy-main);
-            margin-bottom: 10px;
-        }
-
-        .band-closing p {
-            font-size: 16px;
-            line-height: 1.88;
-            font-weight: 500;
-            color: var(--navy-main);
-            text-align: justify;
-            text-justify: inter-word;
-        }
-
-        .copyright-bar {
-            width: 100%;
-            padding: 19px 32px;
-            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 50%, var(--navy-accent) 100%);
-            border-top: 2px solid var(--gold);
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--gold-bright);
+            background: linear-gradient(180deg, #081e46 0%, #05122b 100%);
+            border-top: 2px solid #38bdf8;
+            padding: 12px 14px;
             text-align: center;
         }
 
-        /* ===== RESPONSIF ===== */
-        @media (max-width: 960px) {
-            .topbar { padding: 10px 20px; min-height: 56px; }
-            .band-hero,
-            .band-contrast,
-            .monograph-header,
-            .chapter-strip,
-            .band-identity {
-                grid-template-columns: 1fr;
-            }
-            .chapter-title { position: static; padding-right: 0; }
-            .monograph-header p { border-left: none; border-top: 2px solid var(--gold); padding-left: 0; padding-top: 16px; }
-            .hero-left, .contrast-left, .identity-main {
-                border-right: none;
-                border-bottom: 1.5px solid var(--gold);
-            }
-            .hero-left, .hero-right, .band-quote, .contrast-left, .contrast-right,
-            .monograph-header, .monograph-sheet, .identity-main, .identity-aside, .band-closing {
-                padding: 32px 22px;
-            }
+        .box-title {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
         }
 
-        @media (max-width: 540px) {
-            .topbar { padding: 8px 14px; }
-            .brand { font-size: 12px; letter-spacing: 0.2em; }
-            .back-btn { padding: 6px 13px; font-size: 10px; letter-spacing: 0.14em; }
-            .hero-left, .hero-right, .band-quote, .contrast-left, .contrast-right,
-            .monograph-header, .monograph-sheet, .identity-main, .identity-aside, .band-closing {
-                padding: 22px 15px;
-            }
-            .hero-left p, .band-contrast p, .monograph-header p, .chapter-copy p,
-            .identity-main p, .band-closing p {
-                font-size: 14.5px;
-                line-height: 1.82;
-            }
-            .identity-main p:first-of-type::first-letter { font-size: 44px; padding: 4px 10px 0 0; }
-            .emblem-box { width: 124px; height: 124px; padding: 12px; }
-            .copyright-bar { padding: 16px 14px; font-size: 10px; letter-spacing: 0.13em; }
+        .box-action {
+            color: #7dd3fc;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            transition: none;
+        }
+
+        .box-card:hover .box-action {
+            color: #fde047;
+        }
+
+        /* =========================================================
+           TABLET LANDSCAPE (1 Layar Penuh Tanpa Scroll)
+           ========================================================= */
+        @media (hover: none) and (pointer: coarse) and (min-width: 700px) and (orientation: landscape) {
+            .top-banner-bg { height: 315px; }
+            .ticker-wrapper { height: 46px; line-height: 42px; }
+            .ticker-text, .ticker-brand { font-size: 16px; }
+            .boxes-container { padding: 12px 20px 14px; align-items: stretch; }
+            .boxes-section { max-width: 100%; height: 100%; max-height: none; gap: 16px; }
+            .box-footer { padding: 11px 14px; }
+            .box-title { font-size: 17px; }
+            .box-action { font-size: 14px; }
+        }
+
+        /* =========================================================
+           TABLET PORTRAIT (Tegak: Atas - Tengah - Bawah, 1 Layar Penuh)
+           ========================================================= */
+        @media (hover: none) and (pointer: coarse) and (min-width: 600px) and (orientation: portrait) {
+            .top-banner-bg { height: 215px; }
+            .ticker-wrapper { height: 42px; line-height: 38px; }
+            .ticker-text, .ticker-brand { font-size: 15px; }
+            .boxes-container { padding: 10px 16px 12px; align-items: stretch; }
+            .boxes-section { max-width: 100%; height: 100%; max-height: none; grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            .box-footer { padding: 8px 12px; }
+            .box-title { font-size: 15.5px; margin-bottom: 1px; }
+            .box-action { font-size: 13px; }
+        }
+
+        /* =========================================================
+           LAYAR KECIL / HP (1 Layar Penuh Tanpa Scroll)
+           ========================================================= */
+        @media (max-width: 599px) {
+            .top-banner-bg { height: 145px; }
+            .ticker-wrapper { height: 38px; line-height: 34px; }
+            .ticker-text, .ticker-brand { font-size: 13.5px; }
+            .boxes-container { padding: 8px 12px 10px; align-items: stretch; }
+            .boxes-section { max-width: 100%; height: 100%; max-height: none; grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
+            .box-footer { padding: 6px 10px; }
+            .box-title { font-size: 13.5px; margin-bottom: 0; }
+            .box-action { font-size: 11.5px; }
         }
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <a href="index.html" class="brand">INFOTRINK</a>
-        <a href="pembuka.html" class="back-btn">KEMBALI</a>
-    </header>
+    <!-- Banner Gambar Atas -->
+    <div class="top-banner-bg" role="img" aria-label="Banner Infotrink"></div>
 
-    <main>
-        <!-- BAGIAN 1: PEMBUKA -->
-        <section class="band-hero">
-            <div class="hero-left">
-                <span class="tag-line">Profil Nama &amp; Posisi</span>
-                <h1>APA ITU INFOTRINK?</h1>
-                <p>
-                    INFOTRINK merupakan penamaan utama yang berdiri sebagai satu subjek mandiri dengan batas pengenalan yang terukur. Bukan sekadar alamat tautan, direktori halaman, atau label sementara untuk satu aktivitas, INFOTRINK diposisikan sebagai nama yang memiliki presensi, karakter, serta arah rujukan yang jelas sejak pertama kali dibaca.
-                </p>
-                <p>
-                    Antarmuka web berfungsi sebagai titik akses untuk menyajikan INFOTRINK secara visual. Di balik komposisi warna, tipografi, dan tata letak yang tampil, INFOTRINK tetap mempertahankan inti penamaannya—sehingga pembaruan desain maupun pergantian halaman tidak menggeser makna pokok dari nama tersebut.
-                </p>
-            </div>
-            <div class="hero-right">
-                <div class="hero-frame">
-                    <img src="file_0000000039808211a18d1f162a558569.png" alt="Meja belajar dengan bola dunia dan buku" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
+    <!-- Kalimat Berjalan -->
+    <div class="ticker-wrapper" id="tickerWrapper">
+        <div class="ticker-track" id="tickerTrack">
+            <span class="ticker-item">
+                <span class="ticker-text">
+                    <span class="ticker-brand">INFOTRINK :</span> Perkembangan seluruh aktivitas dan pemikiran yang disatukan dalam satu lingkungan terstruktur agar setiap proses yang berlangsung dari waktu ke waktu tetap memiliki arah yang jelas dan terus bertumbuh tanpa kehilangan identitas maupun tujuan utamanya.
+                </span>
+            </span>
+            <span class="ticker-separator"></span>
+            <span class="ticker-item">
+                <span class="ticker-text">
+                    <span class="ticker-brand">HAK CIPTA &copy; 2026 INFOTRINK :</span> Seluruh hak cipta dilindungi undang-undang.
+                </span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 3 Kotak: Kiri, Tengah, Kanan -->
+    <main class="boxes-container">
+        <div class="boxes-section">
+            <!-- Kotak Kiri -->
+            <div class="box-card" onclick="bukaIsi('pengetahuan.html')">
+                <div class="box-media">
+                    <img src="file_000000009d008211acd7cd3899ca80b5.png" alt="PENGETAHUAN INFOTRINK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
+                </div>
+                <div class="box-footer">
+                    <div class="box-title">PENGETAHUAN INFOTRINK</div>
+                    <div class="box-action">Klik masuk isinya</div>
                 </div>
             </div>
-        </section>
 
-        <!-- BAGIAN 2: PITA PERNYATAAN -->
-        <section class="band-quote">
-            <div class="quote-header">Pernyataan Posisi</div>
-            <blockquote>
-                Wadah menentukan cara INFOTRINK diakses; ketegasan nama, karakter, dan konsistensi rujukan menentukan siapa INFOTRINK.
-            </blockquote>
-        </section>
-
-        <!-- BAGIAN 3: KONTRAS DUA LAJUR ASIMETRIS -->
-        <section class="band-contrast">
-            <div class="contrast-left">
-                <div class="kicker-gold">Identitas Rujukan</div>
-                <h2>Penamaan yang Berdiri Mandiri</h2>
-                <p>
-                    Dalam banyak kasus daring, nama hanya menempel pada tautan agar suatu alamat dapat dibuka. INFOTRINK menempatkan namanya sebagai pembeda utama yang langsung dikenali sebelum unsur lain di sekitarnya diperiksa.
-                </p>
-                <p>
-                    Batas penamaan yang tegas membuat rujukan INFOTRINK tetap tunggal—tidak dileburkan ke dalam istilah umum, kategori topik, maupun aktivitas yang sekadar melintas.
-                </p>
-            </div>
-
-            <div class="contrast-right">
-                <div class="kicker-gold">Arsitektur Tampil</div>
-                <h2>Fleksibilitas di Luar Satu Layar</h2>
-                <p>
-                    Struktur halaman, proporsi huruf, dan ritme visual merupakan instrumen penyajian agar INFOTRINK terbaca rapi. Seluruh elemen tersebut dapat diperbarui sesuai standar masa kini tanpa mengubah inti nama yang diusung.
-                </p>
-                <p>
-                    Membaca INFOTRINK hanya dari satu tangkapan layar mempersempit konteksnya, seolah substansi nama berhenti pada batas guliran.
-                </p>
-            </div>
-        </section>
-
-        <!-- BAGIAN 4: LEMBARAN MONOGRAFI BERLAPIS -->
-        <section class="band-monograph">
-            <div class="monograph-header">
-                <div>
-                    <span class="tag-line">Kerangka Uraian</span>
-                    <h2> Anatomi Pengenalan INFOTRINK</h2>
+            <!-- Kotak Tengah -->
+            <div class="box-card" onclick="bukaIsi('struktur-inti.html')">
+                <div class="box-media">
+                    <img src="2_20261220_163754_0001.png" alt="STRUKTUR INTI" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
                 </div>
-                <p>
-                    Uraian berikut menata pemahaman INFOTRINK secara sistematis sebagai satu nama utuh—menjabarkan kejelasan batas, pembawaan, dan kesinambungannya tanpa reduksi menjadi daftar fitur.
-                </p>
-            </div>
-
-            <div class="monograph-sheet">
-                <article class="chapter-strip">
-                    <div class="chapter-title">
-                        <span></span>
-                        <h3>Presisi Batas Penamaan</h3>
-                    </div>
-                    <div class="chapter-copy">
-                        <p>
-                            INFOTRINK dibaca sebagai satu kesatuan nama dengan ruang pengenalan yang jelas, bukan komposit dari beberapa istilah yang dirangkai untuk merangkum tema tertentu. Ketika nama ini muncul dalam rujukan, pembaca langsung mengarah pada satu subjek yang terdefinisi.
-                        </p>
-                        <p>
-                            Presisi tersebut mencegah terjadinya tumpang tindih dengan penamaan generik sekaligus menjaga keterbacaan nama di tengah kepadatan ruang daring.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="chapter-strip">
-                    <div class="chapter-title">
-                        <span></span>
-                        <h3>Konsistensi Nada &amp; Karakter</h3>
-                    </div>
-                    <div class="chapter-copy">
-                        <p>
-                            Kredibilitas sebuah nama terbentuk dari konsistensi pembawaan. Pada INFOTRINK, karakter terlihat dari ketegasan pemisah antara inti nama dan elemen pelengkap yang menyertainya di setiap permukaan.
-                        </p>
-                        <p>
-                            Variasi konteks yang bersinggungan dengan INFOTRINK tidak menggantikan arti pokoknya. Pusat pengenalan tetap bertumpu pada nama yang stabil terhadap perubahan tampilan.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="chapter-strip">
-                    <div class="chapter-title">
-                        <span></span>
-                        <h3>Kontinuitas Lintas Periode</h3>
-                    </div>
-                    <div class="chapter-copy">
-                        <p>
-                            INFOTRINK tidak dikunci pada format satu musim atau konvensi antarmuka tunggal. Ruang adaptasinya terbuka untuk mengikuti evolusi medium selama fondasi penamaan tetap terjaga.
-                        </p>
-                        <p>
-                            Pendekatan ini menjaga agar INFOTRINK tetap teridentifikasi secara koheren—dari fase pengenalan awal hingga cakupan kehadiran yang lebih luas.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- BAGIAN 5: NARASI PANJANG & PANEL EMBLEM -->
-        <section class="band-identity">
-            <div class="identity-main">
-                <span class="tag-line">Kemandirian Substansi</span>
-                <h2>Inti yang Melampaui Medium Penyajian</h2>
-                <p>
-                    Dalam praktik digital, nama kerap disamakan dengan wadah yang menampungnya. Domain, akun, maupun tata letak sering dianggap sebagai hakikatnya, padahal seluruhnya merupakan medium perantara yang dapat berpindah, diganti, atau dikalibrasi ulang.
-                </p>
-                <p>
-                    INFOTRINK ditempatkan pada posisi yang lebih lugas: nama dan keutuhan rujukannya menjadi jangkar utama, sementara setiap kanal akses di sekelilingnya berfungsi sebagai jembatan agar INFOTRINK dapat ditelusuri secara berkelanjutan.
-                </p>
-                <p>
-                    Melalui kerangka tersebut, setiap rujukan terhadap INFOTRINK kembali pada satu titik yang konsisten—nama mandiri yang tetap relevan tanpa bergantung pada satu wujud visual.
-                </p>
-            </div>
-
-            <aside class="identity-aside">
-                <div class="emblem-box">
-                    <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
+                <div class="box-footer">
+                    <div class="box-title">STRUKTUR INTI</div>
+                    <div class="box-action">Klik masuk isinya</div>
                 </div>
-                <div class="aside-label">IDENTITAS INFOTRINK</div>
-                <ul class="aside-pills">
-                    <li>Subjek Mandiri</li>
-                    <li>Batas Presisi</li>
-                    <li>Nada Konsisten</li>
-                    <li>Lintas Medium</li>
-                </ul>
-            </aside>
-        </section>
+            </div>
 
-        <!-- BAGIAN 6: PENUTUP -->
-        <section class="band-closing">
-            <div class="closing-tag">Ringkasan Eksekutif</div>
-            <p>
-                INFOTRINK adalah nama dan subjek mandiri yang dikenal melalui presisi karakter serta konsistensi rujukannya—bukan sekadar halaman web yang sedang dibuka.
-            </p>
-        </section>
+            <!-- Kotak Kanan -->
+            <div class="box-card" onclick="bukaIsi('kontak.html')">
+                <div class="box-media">
+                    <img src="Modern Study Desk with Globe and Books.png" alt="KONTAK & KONFIRMASI" loading="eager" decoding="sync" fetchpriority="high" draggable="false" oncontextmenu="return false">
+                </div>
+                <div class="box-footer">
+                    <div class="box-title">KONTAK & KONFIRMASI</div>
+                    <div class="box-action">Klik masuk isinya</div>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <footer class="copyright-bar">
-        © 2026 INFOTRINK. SELURUH HAK CIPTA DILINDUNGI UNDANG-UNDANG.
-    </footer>
-
     <script>
-        (function () {
-            document.addEventListener('contextmenu', function (e) {
-                e.preventDefault();
-                return false;
-            });
+        function bukaIsi(halaman) {
+            if (!halaman) return;
+            window.location.href = halaman;
+        }
 
-            document.addEventListener('dragstart', function (e) {
+        /* =========================================================
+           PROTEKSI GAMBAR
+           - Klik kanan pada gambar / banner dinonaktifkan
+           - Gambar tidak bisa di-drag keluar halaman
+           - "Simpan gambar sebagai" tidak muncul karena gambar
+             tidak lagi menjadi target klik (pointer-events: none)
+           ========================================================= */
+        (function () {
+            function proteksiKlikKanan(e) {
+                var t = e.target;
+                if (t && (t.tagName === 'IMG' || (t.classList && t.classList.contains('top-banner-bg')))) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+
+            function proteksiDrag(e) {
                 var t = e.target;
                 if (t && t.tagName === 'IMG') {
                     e.preventDefault();
                     return false;
                 }
-            });
+            }
 
+            document.addEventListener('contextmenu', proteksiKlikKanan);
+            document.addEventListener('dragstart', proteksiDrag);
             document.addEventListener('copy', function (e) {
                 var t = e.target;
                 if (t && t.tagName === 'IMG') e.preventDefault();
             });
         })();
+
+        /* =========================================================
+           KALIMAT BERJALAN (dibungkus try/catch agar tidak pernah
+           membuat halaman error, walau terjadi kegagalan apa pun)
+           ========================================================= */
+        function sesuaikanDurasiTicker() {
+            try {
+                const wrapper = document.getElementById('tickerWrapper');
+                const track = document.getElementById('tickerTrack');
+                if (!wrapper || !track) return;
+
+                const lebarLayar = Math.max(wrapper.clientWidth, 320);
+                const lebarTeks = Math.max(track.scrollWidth, lebarLayar);
+                const totalJarak = lebarLayar + lebarTeks;
+                const kecepatanPxPerDetik = 75;
+                const durasiDetik = Math.max(totalJarak / kecepatanPxPerDetik, 10);
+
+                track.style.setProperty('--ticker-start', lebarLayar + 'px');
+                track.style.setProperty('--ticker-width', lebarTeks + 'px');
+                track.style.setProperty('--ticker-duration', durasiDetik + 's');
+            } catch (err) {
+                /* Abaikan: ticker tetap jalan dengan durasi default, halaman tidak error */
+            }
+        }
+
+        sesuaikanDurasiTicker();
+        window.addEventListener('load', sesuaikanDurasiTicker);
+        window.addEventListener('resize', sesuaikanDurasiTicker);
+        window.addEventListener('orientationchange', sesuaikanDurasiTicker);
     </script>
 </body>
 </html>
