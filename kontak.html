@@ -1034,6 +1034,39 @@
             .chat-app-grid {
                 grid-template-columns: 1fr;
             }
+
+            /* Scroll atas-bawah khusus modal di HP agar header & tombol tutup selalu bisa dijangkau */
+            .chat-picker-backdrop.is-open {
+                align-items: flex-start;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 12px;
+            }
+
+            .chat-picker-modal {
+                max-height: calc(100dvh - 24px);
+                display: flex;
+                flex-direction: column;
+                margin: auto 0;
+            }
+
+            .chat-picker-header {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                flex-shrink: 0;
+            }
+
+            .chat-picker-body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+
+            .wechat-qr-frame {
+                width: 168px;
+                height: 168px;
+            }
         }
 
         @media (max-width: 400px) {
