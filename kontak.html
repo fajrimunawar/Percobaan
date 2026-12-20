@@ -391,6 +391,13 @@
             gap: 14px;
         }
 
+        .chat-picker-main {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
         .chat-picker-meta {
             display: flex;
             align-items: center;
@@ -487,12 +494,14 @@
             display: none;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             padding: 16px;
             border-radius: 12px;
             border: 1.5px solid rgba(29, 150, 0, 0.45);
             background: linear-gradient(180deg, #F6FDF5 0%, #FFFFFF 100%);
             text-align: center;
+            min-width: 0;
         }
 
         .wechat-qr-panel.is-open {
@@ -975,6 +984,57 @@
             line-height: 1.55;
         }
 
+        /* DESKTOP / LAPTOP & PC: MODAL LEBAR MENYAMPING KIRI-KANAN (HP & TABLET TIDAK DIUBAH) */
+        @media (min-width: 961px) {
+            .chat-picker-backdrop.is-open {
+                align-items: flex-start;
+                padding: 96px 28px 24px;
+                overflow-y: auto;
+            }
+
+            .chat-picker-modal {
+                max-width: 780px;
+                max-height: calc(100dvh - 120px);
+                display: flex;
+                flex-direction: column;
+                border-radius: 18px;
+                box-shadow: 0 28px 70px rgba(6, 19, 36, 0.45), 0 0 0 4px rgba(201, 162, 39, 0.34);
+            }
+
+            .chat-picker-header {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                flex-shrink: 0;
+                padding: 16px 24px;
+            }
+
+            .chat-picker-body {
+                display: block;
+                padding: 20px 24px 22px;
+                overflow-y: auto;
+            }
+
+            .chat-picker-modal.has-qr .chat-picker-body {
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(245px, 0.95fr);
+                gap: 20px;
+                align-items: stretch;
+            }
+
+            .chat-picker-modal.has-qr .wechat-qr-panel.is-open {
+                margin: 0;
+                padding: 18px;
+                border-radius: 14px;
+                box-shadow: inset 0 0 0 1px rgba(29, 150, 0, 0.14);
+            }
+
+            .chat-picker-modal.has-qr .wechat-qr-frame {
+                width: 210px;
+                height: 210px;
+            }
+        }
+
         /* TABLET & LAYAR MENENGAH */
         @media (max-width: 1080px) {
             .quick-grid {
@@ -1311,58 +1371,64 @@
                 <button type="button" class="chat-picker-close" aria-label="Tutup" onclick="tutupPilihanChat()">&times;</button>
             </div>
             <div class="chat-picker-body">
-                <div class="chat-picker-meta">
-                    <span>Nomor Tujuan</span>
-                    <span id="chatPickerNumber" class="chat-picker-number">+62 822-5451-2722</span>
-                </div>
-                <div class="chat-app-grid">
-                    <a id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
-                        <span class="chat-app-icon wa" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.24-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.19 6.46 6.62 2.03 12.08 2.03c2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.46-4.43 9.89-9.87 9.89zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-                            </svg>
-                        </span>
-                        <span class="chat-app-label-wrap">
-                            <span class="chat-app-name">WhatsApp</span>
-                            <span class="chat-app-sub">Buka chat WA</span>
-                        </span>
-                    </a>
+                <div class="chat-picker-main">
+                    <div class="chat-picker-meta">
+                        <span>Nomor Tujuan</span>
+                        <span id="chatPickerNumber" class="chat-picker-number">+62 822-5451-2722</span>
+                    </div>
+                    <div class="chat-app-grid">
+                        <a id="linkWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
+                            <span class="chat-app-icon wa" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.24-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.19 6.46 6.62 2.03 12.08 2.03c2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.46-4.43 9.89-9.87 9.89zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                                </svg>
+                            </span>
+                            <span class="chat-app-label-wrap">
+                                <span class="chat-app-name">WhatsApp</span>
+                                <span class="chat-app-sub">Buka chat WA</span>
+                            </span>
+                        </a>
 
-                    <a id="linkMessenger" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
-                        <span class="chat-app-icon msg" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 0C5.28 0 0 4.97 0 11.68c0 3.51 1.44 6.54 3.79 8.64.2.18.32.43.33.7l.07 2.18c.02.7.74 1.15 1.38.86l2.43-1.07c.24-.11.51-.13.77-.06 1.18.32 2.44.5 3.77.5 6.72 0 12-4.97 12-11.68S18.72 0 12 0zm1.2 15.72l-3.05-3.25-5.96 3.25 6.55-6.95 3.12 3.25 5.89-3.25-6.55 6.95z"/>
-                            </svg>
-                        </span>
-                        <span class="chat-app-label-wrap">
-                            <span class="chat-app-name">Messenger</span>
-                            <span class="chat-app-sub">Buka chat Meta</span>
-                        </span>
-                    </a>
+                        <a id="linkMessenger" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
+                            <span class="chat-app-icon msg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 0C5.28 0 0 4.97 0 11.68c0 3.51 1.44 6.54 3.79 8.64.2.18.32.43.33.7l.07 2.18c.02.7.74 1.15 1.38.86l2.43-1.07c.24-.11.51-.13.77-.06 1.18.32 2.44.5 3.77.5 6.72 0 12-4.97 12-11.68S18.72 0 12 0zm1.2 15.72l-3.05-3.25-5.96 3.25 6.55-6.95 3.12 3.25 5.89-3.25-6.55 6.95z"/>
+                                </svg>
+                            </span>
+                            <span class="chat-app-label-wrap">
+                                <span class="chat-app-name">Messenger</span>
+                                <span class="chat-app-sub">Buka chat Meta</span>
+                            </span>
+                        </a>
 
-                    <a id="linkTelegram" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
-                        <span class="chat-app-icon tg" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M23.91 3.79L20.3 20.84c-.27 1.21-.98 1.51-1.99.94l-5.5-4.05-2.65 2.55c-.29.3-.54.54-1.11.54l.4-5.64 10.26-9.27c.45-.4-.1-.62-.69-.22L7.34 13.38l-5.46-1.71c-1.19-.37-1.21-1.19.25-1.76L22.48 1.66c.99-.37 1.86.23 1.43 2.13z"/>
-                            </svg>
-                        </span>
-                        <span class="chat-app-label-wrap">
-                            <span class="chat-app-name">Telegram</span>
-                            <span class="chat-app-sub">Buka chat TG</span>
-                        </span>
-                    </a>
+                        <a id="linkTelegram" href="#" target="_blank" rel="noopener noreferrer" class="chat-app-btn">
+                            <span class="chat-app-icon tg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M23.91 3.79L20.3 20.84c-.27 1.21-.98 1.51-1.99.94l-5.5-4.05-2.65 2.55c-.29.3-.54.54-1.11.54l.4-5.64 10.26-9.27c.45-.4-.1-.62-.69-.22L7.34 13.38l-5.46-1.71c-1.19-.37-1.21-1.19.25-1.76L22.48 1.66c.99-.37 1.86.23 1.43 2.13z"/>
+                                </svg>
+                            </span>
+                            <span class="chat-app-label-wrap">
+                                <span class="chat-app-name">Telegram</span>
+                                <span class="chat-app-sub">Buka chat TG</span>
+                            </span>
+                        </a>
 
-                    <button id="btnWeChat" type="button" class="chat-app-btn" onclick="tampilkanQrWeChat()">
-                        <span class="chat-app-icon wc" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M8.69 4C4.44 4 1 6.84 1 10.35c0 1.98 1.1 3.75 2.82 4.91l-.71 2.13 2.26-1.13c1.04.29 2.15.46 3.32.46.32 0 .64-.02.95-.05-.21-.68-.33-1.4-.33-2.15 0-3.79 3.49-6.86 7.8-6.86.24 0 .48.01.71.03C15.96 5.56 12.63 4 8.69 4zm-2.5 4.2a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm5.2 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm5.26 1.56c-3.54 0-6.41 2.47-6.41 5.51s2.87 5.51 6.41 5.51c.86 0 1.69-.15 2.44-.42l1.86.93-.58-1.75c1.38-.94 2.28-2.38 2.28-4.02 0-3.04-2.87-5.51-6.41-5.51zm-2.12 3.42a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm4.24 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>
-                            </svg>
-                        </span>
-                        <span class="chat-app-label-wrap">
-                            <span class="chat-app-name">WeChat</span>
-                            <span class="chat-app-sub">Tampilkan QR</span>
-                        </span>
-                    </button>
+                        <button id="btnWeChat" type="button" class="chat-app-btn" onclick="tampilkanQrWeChat()">
+                            <span class="chat-app-icon wc" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8.69 4C4.44 4 1 6.84 1 10.35c0 1.98 1.1 3.75 2.82 4.91l-.71 2.13 2.26-1.13c1.04.29 2.15.46 3.32.46.32 0 .64-.02.95-.05-.21-.68-.33-1.4-.33-2.15 0-3.79 3.49-6.86 7.8-6.86.24 0 .48.01.71.03C15.96 5.56 12.63 4 8.69 4zm-2.5 4.2a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm5.2 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zm5.26 1.56c-3.54 0-6.41 2.47-6.41 5.51s2.87 5.51 6.41 5.51c.86 0 1.69-.15 2.44-.42l1.86.93-.58-1.75c1.38-.94 2.28-2.38 2.28-4.02 0-3.04-2.87-5.51-6.41-5.51zm-2.12 3.42a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm4.24 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>
+                                </svg>
+                            </span>
+                            <span class="chat-app-label-wrap">
+                                <span class="chat-app-name">WeChat</span>
+                                <span class="chat-app-sub">Tampilkan QR</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="chat-picker-note">
+                        WhatsApp &amp; Telegram langsung mengarah ke nomor tujuan. Untuk WeChat, klik tombol WeChat untuk menampilkan QR sesuai nomor (822 atau 8899).
+                    </div>
                 </div>
 
                 <div id="wechatQrPanel" class="wechat-qr-panel" aria-live="polite">
@@ -1373,10 +1439,6 @@
                     <div class="wechat-qr-caption">
                         Pindai kode QR WeChat di atas untuk jalur nomor yang dipilih.
                     </div>
-                </div>
-
-                <div class="chat-picker-note">
-                    WhatsApp &amp; Telegram langsung mengarah ke nomor tujuan. Untuk WeChat, klik tombol WeChat untuk menampilkan QR sesuai nomor (822 atau 8899).
                 </div>
             </div>
         </div>
@@ -1407,6 +1469,7 @@
 
         function bukaPilihanChat(label, rawNumber, formattedNumber) {
             const modal = document.getElementById('chatPickerModal');
+            const dialog = modal.querySelector('.chat-picker-modal');
             const kicker = document.getElementById('chatPickerKicker');
             const numberEl = document.getElementById('chatPickerNumber');
             const qrPanel = document.getElementById('wechatQrPanel');
@@ -1428,10 +1491,13 @@
             document.getElementById('linkTelegram').href = profile.telegram;
 
             qrPanel.classList.remove('is-open');
+            dialog.classList.remove('has-qr');
             modal.classList.add('is-open');
         }
 
         function tampilkanQrWeChat() {
+            const modal = document.getElementById('chatPickerModal');
+            const dialog = modal.querySelector('.chat-picker-modal');
             const qrPanel = document.getElementById('wechatQrPanel');
             const qrImg = document.getElementById('wechatQrImg');
             const qrNumber = document.getElementById('wechatQrNumber');
@@ -1440,11 +1506,15 @@
             qrImg.alt = "QR Code WeChat " + activeChatNumberFormatted;
             qrNumber.textContent = activeChatNumberFormatted;
             qrPanel.classList.add('is-open');
+            dialog.classList.add('has-qr');
         }
 
         function tutupPilihanChat() {
+            const modal = document.getElementById('chatPickerModal');
+            const dialog = modal.querySelector('.chat-picker-modal');
             document.getElementById('wechatQrPanel').classList.remove('is-open');
-            document.getElementById('chatPickerModal').classList.remove('is-open');
+            dialog.classList.remove('has-qr');
+            modal.classList.remove('is-open');
         }
 
         function tutupPilihanChatBackdrop(event) {
