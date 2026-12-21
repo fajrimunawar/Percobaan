@@ -696,10 +696,10 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
             </a>
             <nav class="site-nav">
               <a class="nav-link" href="#" data-nav="Beranda">Beranda</a>
-              <a class="nav-link" href="#" data-nav="Publikasi">Publikasi</a>
-              <a class="nav-link" href="#" data-nav="Informasi">Informasi</a>
-              <a class="nav-link" href="#" data-nav="Galeri">Galeri</a>
-              <a class="nav-link" href="#" data-nav="Mengenal INFOTRINK"><span translate="no">Mengenal INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Katalog &amp; Jejak">Katalog &amp; Jejak</a>
+              <a class="nav-link" href="#" data-nav="Peta Lini">Peta Lini</a>
+              <a class="nav-link" href="#" data-nav="Jejak Visual">Jejak Visual</a>
+              <a class="nav-link" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
             </nav>
           </header>
 
@@ -1138,10 +1138,10 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
               <h4>NAVIGASI</h4>
               <ul>
                 <li><a href="#" data-nav="Beranda">Beranda</a></li>
-                <li><a href="#" data-nav="Publikasi">Publikasi</a></li>
-                <li><a href="#" data-nav="Informasi">Informasi</a></li>
-                <li><a href="#" data-nav="Galeri">Galeri</a></li>
-                <li><a href="#" data-nav="Mengenal INFOTRINK"><span translate="no">Mengenal INFOTRINK</span></a></li>
+                <li><a href="#" data-nav="Katalog &amp; Jejak">Katalog &amp; Jejak</a></li>
+                <li><a href="#" data-nav="Peta Lini">Peta Lini</a></li>
+                <li><a href="#" data-nav="Jejak Visual">Jejak Visual</a></li>
+                <li><a href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a></li>
               </ul>
             </div>
             <div>
@@ -1213,21 +1213,33 @@ var FLOW_STAGES = [
 ];
 
 var SUB_MENUS = {
-  Publikasi:{ description:"Pusat seluruh konten yang diterbitkan.", items:["Media Informasi & Penjelasan","Hasil Riset dan Penelitian","Kajian dan Analisis","Laporan & Catatan Perkembangan","Data dan Referensi","Gagasan & Konsep Pengembangan"] },
-  Informasi:{ description:"Pengelompokan informasi berdasarkan bidang.", items:["Media Digital","Pembangunan","Personal","Bidang lainnya"] },
-  Galeri:{ description:"Arsip visual dan dokumentasi.", items:["Dokumentasi riset","Dokumentasi media digital","Dokumentasi pembangunan","Dokumentasi personal","Visual dan infografis"] },
-  "Mengenal INFOTRINK":{ description:"Menjelaskan konsep dan keberadaan INFOTRINK sebagai sebuah wadah, bukan profil perusahaan atau lembaga.", items:["Pengenalan INFOTRINK","Latar Belakang","Tujuan dan Fungsi","Ruang Lingkup","Prinsip Pengelolaan"] }
+  "Katalog & Jejak":{
+    description:"Pusat indeks entitas, catatan berjalan, arsip kajian, log pembaruan, rujukan sumber, dan rintisan awal.",
+    items:["Indeks Entitas & Proyek","Catatan Tahap Berjalan","Arsip Riset & Kajian","Log Perubahan & Pembaruan","Rujukan & Sumber Asli","Konsep & Rintisan Awal"]
+  },
+  "Peta Lini":{
+    description:"Pembagian jalur dan batasan peran lintas bidang tanpa melebur pengelolaan masing-masing pihak.",
+    items:["Ruang Digital & Kanal","Lini Pengelolaan","Ruang Karya","Lini Perluasan & Sinergi"]
+  },
+  "Jejak Visual":{
+    description:"Arsip bukti rupa, rekaman aktivitas, tampilan sistem, bagan, serta identitas visual.",
+    items:["Dokumentasi Kegiatan & Lapangan","Tangkapan Sistem & Antarmuka","Bagan, Denah & Infografis","Identitas & Aset Rupa"]
+  },
+  "Tentang INFOTRINK":{
+    description:"Penjelasan konsep, batas peran, alur pencatatan, kejujuran status, dan hak kelola wadah INFOTRINK.",
+    items:["Apa Itu INFOTRINK","Batas Peran & Wadah","Alur 7 Tahap Pencatatan","Prinsip Kejujuran Status","Hak Kelola & Rujukan Resmi"]
+  }
 };
-var NAV_X = { Publikasi:910, Informasi:1000, Galeri:1085, "Mengenal INFOTRINK":1190 };
+var NAV_X = { "Katalog & Jejak":910, "Peta Lini":1000, "Jejak Visual":1085, "Tentang INFOTRINK":1190 };
 /* Posisi papan daftar isi versi desktop (harus sama dengan .ov-box pada CSS) */
 var OV_LEFT = 60;
 var OV_TOP = 124;
 /* Ornamen ujung garis bervariasi per menu: [warna bead & aksen, warna cincin] */
 var OV_ACCENTS = {
-  "Publikasi":["#D9B45B","#0B6E6A"],
-  "Informasi":["#0B6E6A","#D9B45B"],
-  "Galeri":["#0B3B3A","#D9B45B"],
-  "Mengenal INFOTRINK":["#D9B45B","#0B3B3A"]
+  "Katalog & Jejak":["#D9B45B","#0B6E6A"],
+  "Peta Lini":["#0B6E6A","#D9B45B"],
+  "Jejak Visual":["#0B3B3A","#D9B45B"],
+  "Tentang INFOTRINK":["#D9B45B","#0B3B3A"]
 };
 
 var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0 };
