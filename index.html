@@ -37,6 +37,10 @@ body.menu-locked #container{overflow:hidden}
 @keyframes marqueeHero{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes marqueeFoot{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
+/* Tombol Hamburger & Drawer Mobile (sembunyi di Desktop) */
+.mob-menu-toggle{display:none}
+.mob-drawer{display:none}
+
 /* ============ HERO SLIDE ============ */
 .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
 .hero-dim{transition:opacity .35s ease}
@@ -80,7 +84,7 @@ body.menu-locked #container{overflow:hidden}
 .photo-bl{top:279px;left:0}
 .photo-br{top:299px;left:294px}
 
-/* ============ DAFTAR ISI OVERLAY ============ */
+/* ============ DAFTAR ISI OVERLAY (DESKTOP) ============ */
 .overlay-menu{
   position:absolute;
   inset:0;
@@ -108,7 +112,6 @@ body.menu-locked #container{overflow:hidden}
   transform-box:fill-box;
   transition:opacity .18s ease 1.38s, transform .18s ease 1.38s;
 }
-/* Ornamen ujung garis: seragam dengan warna garis umum (teal & teal-deep) */
 .ov-bead{
   fill:var(--teal);
   stroke:var(--teal-deep);
@@ -552,18 +555,406 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
    ========================================================= */
 @media (max-width: 768px) {
   body { overflow: auto !important; overflow-x: hidden !important; }
+  body.mob-drawer-open { overflow: hidden !important; }
   #container { position: relative !important; inset: auto !important; height: auto !important; min-height: 100vh !important; overflow: visible !important; overflow-x: hidden !important; }
   #wrapper { height: auto !important; overflow: visible !important; overflow-x: hidden !important; }
   #content { position: relative !important; width: 100% !important; transform: none !important; zoom: 1 !important; }
 
   .slide { width: 100% !important; height: auto !important; padding: 16px 16px 32px !important; overflow: visible !important; }
-  .site-header { position: relative !important; top: 0 !important; left: 0 !important; right: 0 !important; flex-direction: column !important; align-items: stretch !important; gap: 12px; padding: 0 !important; margin-bottom: 20px; }
-  .logo-pill { align-self: flex-start; padding: 6px 16px 6px 8px; gap: 8px; }
+
+  /* HEADER HP: Logo kiri & tombol garis tiga kanan sejajar */
+  .site-header {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    padding: 0 !important;
+    margin-bottom: 22px;
+  }
+  .logo-pill {
+    padding: 6px 16px 6px 8px;
+    gap: 8px;
+    height: 46px;
+    align-items: center;
+  }
   .logo-pill .icon { width: 32px; height: 32px; }
-  .logo-pill .text { width: 96px; height: 30px; }
-  .site-nav { width: 100% !important; justify-content: flex-start !important; gap: 12px; padding: 10px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 16px; }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .nav-link { font-size: 12.5px !important; white-space: nowrap; flex-shrink: 0; }
+  .logo-pill .text { width: 96px; height: 28px; }
+  .site-nav { display: none !important; }
+
+  /* Tombol Hamburger (Garis Tiga) sejajar dengan logo-pill */
+  .mob-menu-toggle {
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(11,110,106,.18);
+    box-shadow: 0 4px 16px rgba(11,59,58,.14);
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .mob-menu-toggle:active { transform: scale(.93); }
+  .mob-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: var(--teal-deep);
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  /* ================= DRAWER DAFTAR ISI & SUB-MENU HP ================= */
+  .mob-drawer {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 16px 14px;
+    background: rgba(11,59,58,.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .26s ease, visibility 0s linear .26s;
+  }
+  .mob-drawer.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .26s ease, visibility 0s linear 0s;
+  }
+  .mob-drawer-panel {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(6,34,33,.38);
+    border: 1px solid rgba(11,110,106,.16);
+    transform: translateY(18px) scale(.97);
+    transition: transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .mob-drawer.open .mob-drawer-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Header Drawer */
+  .mob-dr-head {
+    background: linear-gradient(135deg, #0B3B3A 0%, #0E5E5A 100%);
+    padding: 18px 18px 16px;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid var(--cyan);
+  }
+  .mob-dr-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .mob-dr-brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .mob-dr-head-text { min-width: 0; }
+  .mob-dr-eyebrow {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .mob-dr-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mob-dr-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .2s ease;
+  }
+  .mob-dr-close:active { background: #d32f2f; }
+
+  .mob-dr-body { padding: 18px 16px 20px; }
+
+  /* Tampilan Grid 2 Kolom (1-2, 3-4, 5-6) */
+  .mob-menu-intro {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--teal-soft);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+  .mob-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .mob-menu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 118px;
+    padding: 13px 12px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(11,110,106,.16);
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    font-family: var(--font);
+    box-shadow: 0 4px 12px rgba(11,59,58,.06);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .mob-menu-card:active { transform: scale(.97); }
+  .mob-menu-card::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    opacity: .16;
+    pointer-events: none;
+  }
+  /* Variasi warna berwibawa tiap kartu */
+  .mob-menu-card--1 { background: linear-gradient(145deg,#F0FAF8,#D8F3EC); border-top: 3px solid #0B3B3A; }
+  .mob-menu-card--1::after { background: #0B3B3A; }
+  .mob-menu-card--2 { background: linear-gradient(145deg,#EDF8F7,#D5EFEA); border-top: 3px solid #0B6E6A; }
+  .mob-menu-card--2::after { background: #0B6E6A; }
+  .mob-menu-card--3 { background: linear-gradient(145deg,#F3F8FB,#DCEAF4); border-top: 3px solid #1E5F74; }
+  .mob-menu-card--3::after { background: #1E5F74; }
+  .mob-menu-card--4 { background: linear-gradient(145deg,#F8F6EE,#ECE5CD); border-top: 3px solid #B68F34; }
+  .mob-menu-card--4::after { background: #B68F34; }
+  .mob-menu-card--5 { background: linear-gradient(145deg,#F2F6F5,#DCE6E4); border-top: 3px solid #2A5C5A; }
+  .mob-menu-card--5::after { background: #2A5C5A; }
+  .mob-menu-card--6 { background: linear-gradient(145deg,#EEF7FA,#D6EAF2); border-top: 3px solid #0F766E; }
+  .mob-menu-card--6::after { background: #0F766E; }
+
+  .mob-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .mob-card-num {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    color: var(--teal-deep);
+    background: rgba(255,255,255,.78);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(11,59,58,.1);
+  }
+  .mob-card-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(11,59,58,.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal-deep);
+  }
+  .mob-card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--teal-deep);
+    line-height: 1.28;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .mob-card-meta {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Tampilan Sub-Menu */
+  .mob-sub-view { display: none; }
+  .mob-sub-view.active { display: block; animation: mobFadeSlide .25s ease forwards; }
+  .mob-main-view.hidden { display: none; }
+
+  @keyframes mobFadeSlide {
+    from { opacity: 0; transform: translateX(14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .mob-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(11,110,106,.24);
+    background: #F1FAF8;
+    color: var(--teal-deep);
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background .2s ease;
+  }
+  .mob-back-btn:active { background: #DCF2EC; }
+
+  .mob-sub-hero {
+    background: linear-gradient(145deg, #0B3B3A 0%, #0E5C58 100%);
+    color: #fff;
+    padding: 16px 16px 15px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--cyan);
+    box-shadow: 0 8px 20px rgba(11,59,58,.18);
+  }
+  .mob-sub-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .mob-sub-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  .mob-sub-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.84);
+    margin: 0;
+  }
+
+  .mob-sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mob-sub-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    background: linear-gradient(135deg, #F6FCFA 0%, #E7F6F1 100%);
+    border: 1px solid rgba(11,110,106,.16);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--teal-deep);
+    box-shadow: 0 3px 10px rgba(11,59,58,.05);
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .mob-sub-item:active { transform: scale(.98); border-color: var(--teal); }
+  .mob-sub-item-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .mob-sub-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--teal-deep);
+    color: var(--cyan);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mob-sub-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    line-height: 1.3;
+  }
+  .mob-sub-go {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mob-dr-foot {
+    padding: 12px 16px 16px;
+    border-top: 1px solid rgba(11,110,106,.1);
+    text-align: center;
+    font-size: 11px;
+    color: var(--teal-soft);
+    background: #F8FCFB;
+    border-radius: 0 0 24px 24px;
+  }
+
+  /* Overlay desktop disembunyikan di HP */
+  .overlay-menu { display: none !important; }
 
   .hero-text { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; margin-top: 6px; }
   .hero-title { font-size: 22px !important; line-height: 1.3 !important; text-align: left !important; }
@@ -664,17 +1055,6 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   .footer-bottom { padding: 16px !important; flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
   .footer-rule { display: none !important; }
   .footer-legal { flex-wrap: wrap; }
-
-  .overlay-menu { position: fixed !important; inset: 0 !important; background: rgba(11,59,58,.45); backdrop-filter: blur(4px); }
-  .ov-box { left: 12px !important; top: 16px !important; width: calc(100% - 24px) !important; height: auto !important; max-height: calc(100vh - 32px) !important; overflow-y: auto !important; padding: 20px 16px 24px !important; border-radius: 18px !important; border-top: 1px solid rgba(11,110,106,.18) !important; }
-  .ov-head { padding-right: 44px !important; }
-  .ov-h2 { font-size: 20px !important; }
-  .ov-desc { font-size: 13px !important; }
-  .ov-x { left: auto !important; right: 24px !important; top: 28px !important; width: 34px !important; height: 34px !important; z-index: 30 !important; }
-  .ov-cards { grid-template-columns: 1fr !important; gap: 10px !important; }
-  .ov-card { width: 100% !important; padding: 12px 14px !important; }
-  .ov-title { min-height: 0 !important; margin-bottom: 8px !important; font-size: 14px !important; }
-  .ov-svg { display: none !important; }
 }
 </style>
 </head>
@@ -699,6 +1079,12 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
               <a class="nav-link" href="#" data-nav="Jejak INFOTRINK">Jejak <span translate="no">INFOTRINK</span></a>
               <a class="nav-link" href="#" data-nav="Media Digital">Media Digital</a>
             </nav>
+            <!-- Tombol Garis Tiga Khusus HP -->
+            <button type="button" class="mob-menu-toggle" id="mobMenuOpen" aria-label="Buka daftar isi menu" aria-controls="mobDrawer" aria-expanded="false">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
           </header>
 
           <div class="hero-text">
@@ -1171,6 +1557,45 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   </div>
 </main>
 
+<!-- ============ DRAWER MENU & SUB-MENU KHUSUS HP ============ -->
+<div class="mob-drawer" id="mobDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daftar Isi Menu INFOTRINK">
+  <div class="mob-drawer-panel">
+    <div class="mob-dr-head">
+      <div class="mob-dr-brand">
+        <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+        <div class="mob-dr-head-text">
+          <span class="mob-dr-eyebrow" id="mobDrEyebrow">NAVIGASI UTAMA</span>
+          <h3 class="mob-dr-title" id="mobDrTitle">Daftar Isi <span translate="no">INFOTRINK</span></h3>
+        </div>
+      </div>
+      <button type="button" class="mob-dr-close" id="mobMenuClose" aria-label="Tutup menu">✕</button>
+    </div>
+
+    <div class="mob-dr-body">
+      <!-- TAMPILAN 1: DAFTAR ISI 2 KOLOM (1,2 / 3,4 / 5,6) -->
+      <div class="mob-main-view" id="mobMainView">
+        <p class="mob-menu-intro">Pilih salah satu menu di bawah ini untuk menelusuri halaman dan dokumentasi <span translate="no">INFOTRINK</span> secara terstruktur.</p>
+        <div class="mob-menu-grid" id="mobMenuGrid"></div>
+      </div>
+
+      <!-- TAMPILAN 2: SUB-MENU DENGAN TOMBOL KEMBALI -->
+      <div class="mob-sub-view" id="mobSubView">
+        <button type="button" class="mob-back-btn" id="mobBackBtn">← Kembali ke Daftar Isi</button>
+        <div class="mob-sub-hero">
+          <span class="mob-sub-kicker" id="mobSubKicker">SUB-MENU</span>
+          <h4 class="mob-sub-title" id="mobSubTitle"></h4>
+          <p class="mob-sub-desc" id="mobSubDesc"></p>
+        </div>
+        <div class="mob-sub-list" id="mobSubList"></div>
+      </div>
+    </div>
+
+    <div class="mob-dr-foot">
+      © 2026 <span translate="no">INFOTRINK</span> • JRI MUNAWAR GROUP
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -1228,6 +1653,17 @@ var SUB_MENUS = {
     items:["Media Sosial","Media Pembangunan","Media Karya"]
   }
 };
+
+/* Konfigurasi 6 Menu Utama untuk Drawer HP (2 kolom: 1-2, 3-4, 5-6) */
+var MOB_MENUS = [
+  { key:"Beranda", label:"Beranda", meta:"Halaman Utama", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>' },
+  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' },
+  { key:"Ruang INFOTRINK", label:"Ruang INFOTRINK", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
+  { key:"Pengembangan INFOTRINK", label:"Pengembangan INFOTRINK", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>' },
+  { key:"Jejak INFOTRINK", label:"Jejak INFOTRINK", meta:"4 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
+  { key:"Media Digital", label:"Media Digital", meta:"3 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>' }
+];
+
 var NAV_X = { "Tentang INFOTRINK":640, "Ruang INFOTRINK":775, "Pengembangan INFOTRINK":935, "Jejak INFOTRINK":1075, "Media Digital":1175 };
 var OV_LEFT = 60;
 var OV_TOP = 124;
@@ -1286,6 +1722,102 @@ function renderOverlays(){
       + '</div>';
   }
   host.innerHTML = html;
+}
+
+/* ============ DRAWER MENU HP (2 KOLOM + SUB-MENU) ============ */
+function renderMobileMenuGrid(){
+  var grid = $("#mobMenuGrid"); if(!grid) return;
+  var html = "";
+  for(var i=0;i<MOB_MENUS.length;i++){
+    var m = MOB_MENUS[i];
+    var num = String(i+1).padStart(2,"0");
+    html += '<button type="button" class="mob-menu-card mob-menu-card--'+(i+1)+'" data-mob-nav="'+esc(m.key)+'">'
+      + '<div class="mob-card-top">'
+      + '<span class="mob-card-num">'+num+'</span>'
+      + '<span class="mob-card-ico">'+m.icon+'</span>'
+      + '</div>'
+      + '<div class="mob-card-title">'+brand(m.label)+'</div>'
+      + '<div class="mob-card-meta">'+esc(m.meta)+'</div>'
+      + '</button>';
+  }
+  grid.innerHTML = html;
+}
+
+function showMobMainView(){
+  var mainView = $("#mobMainView");
+  var subView = $("#mobSubView");
+  var eyebrow = $("#mobDrEyebrow");
+  var title = $("#mobDrTitle");
+  if(mainView) mainView.classList.remove("hidden");
+  if(subView) subView.classList.remove("active");
+  if(eyebrow) eyebrow.textContent = "NAVIGASI UTAMA";
+  if(title) title.innerHTML = 'Daftar Isi <span translate="no">INFOTRINK</span>';
+}
+
+function showMobSubView(menuKey){
+  var data = SUB_MENUS[menuKey];
+  if(!data){ closeMobDrawer(); goBeranda(); return; }
+  var mainView = $("#mobMainView");
+  var subView = $("#mobSubView");
+  var eyebrow = $("#mobDrEyebrow");
+  var title = $("#mobDrTitle");
+  var subTitle = $("#mobSubTitle");
+  var subDesc = $("#mobSubDesc");
+  var subKicker = $("#mobSubKicker");
+  var subList = $("#mobSubList");
+
+  if(eyebrow) eyebrow.textContent = "SUB-MENU";
+  if(title) title.innerHTML = brand(menuKey);
+  if(subKicker) subKicker.textContent = data.items.length + " HALAMAN TERSEDIA";
+  if(subTitle) subTitle.innerHTML = brand(menuKey);
+  if(subDesc) subDesc.textContent = data.description;
+
+  var html = "";
+  for(var i=0;i<data.items.length;i++){
+    var itemTitle = data.items[i];
+    html += '<a class="mob-sub-item" href="halaman/'+slug(menuKey)+'/'+slug(itemTitle)+'.html">'
+      + '<span class="mob-sub-item-left">'
+      + '<span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span>'
+      + '<span class="mob-sub-name">'+brand(itemTitle)+'</span>'
+      + '</span>'
+      + '<span class="mob-sub-go">→</span>'
+      + '</a>';
+  }
+  if(subList) subList.innerHTML = html;
+
+  if(mainView) mainView.classList.add("hidden");
+  if(subView){
+    subView.classList.remove("active");
+    void subView.offsetWidth;
+    subView.classList.add("active");
+  }
+  var panel = $(".mob-drawer-panel");
+  if(panel) panel.scrollTop = 0;
+}
+
+function openMobDrawer(targetMenu){
+  var drawer = $("#mobDrawer");
+  var toggle = $("#mobMenuOpen");
+  if(!drawer) return;
+  if(targetMenu && SUB_MENUS[targetMenu]){
+    showMobSubView(targetMenu);
+  } else {
+    showMobMainView();
+  }
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  if(toggle) toggle.setAttribute("aria-expanded", "true");
+  document.body.classList.add("mob-drawer-open");
+}
+
+function closeMobDrawer(){
+  var drawer = $("#mobDrawer");
+  var toggle = $("#mobMenuOpen");
+  if(!drawer) return;
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  if(toggle) toggle.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("mob-drawer-open");
 }
 
 function renderFlowStages(){
@@ -1368,6 +1900,7 @@ var navHighlightTimer = null;
 function scheduleNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = setTimeout(updateNavHighlight, NAV_AFTER_CLOSE_MS); }
 function cancelNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = null; }
 function openMenu(item){
+  if(window.innerWidth <= 768){ openMobDrawer(item); return; }
   var slide = $("[data-slide]"); if(!slide) return;
   if(state.activeMenu === item){ closeMenu(); return; }
   if(state.activeMenu){ var old = getOverlay(slide, state.activeMenu); if(old) old.classList.remove("open"); }
@@ -1393,6 +1926,7 @@ function closeMenu(){
 function goBeranda(){
   if(state.activeMenu) closeMenu();
   if(window.innerWidth <= 768){
+    closeMobDrawer();
     window.scrollTo({top:0, behavior:"smooth"});
   } else {
     var c = $("#container"); if(c) c.scrollTop = 0;
@@ -1486,6 +2020,33 @@ function initShowcaseSlider(){
 }
 
 function onClick(e){
+  if(e.target.closest("#mobMenuOpen")){
+    e.preventDefault();
+    openMobDrawer();
+    return;
+  }
+  if(e.target.closest("#mobMenuClose")){
+    e.preventDefault();
+    closeMobDrawer();
+    return;
+  }
+  if(e.target.closest("#mobBackBtn")){
+    e.preventDefault();
+    showMobMainView();
+    return;
+  }
+  var mobNavBtn = e.target.closest("[data-mob-nav]");
+  if(mobNavBtn){
+    e.preventDefault();
+    var mKey = mobNavBtn.getAttribute("data-mob-nav");
+    if(mKey === "Beranda") goBeranda(); else showMobSubView(mKey);
+    return;
+  }
+  if(e.target.id === "mobDrawer"){
+    closeMobDrawer();
+    return;
+  }
+
   var navEl = e.target.closest("[data-nav]");
   if(navEl){
     e.preventDefault();
@@ -1497,13 +2058,19 @@ function onClick(e){
   var a = e.target.closest('a[href="#"]');
   if(a) e.preventDefault();
 }
-function onKeydown(e){ if(e.key === "Escape") closeMenu(); }
+function onKeydown(e){
+  if(e.key === "Escape"){
+    closeMenu();
+    closeMobDrawer();
+  }
+}
 function onResize(){
   if(window.innerWidth <= 768){
     var c = $("#content"); if(c){ c.style.zoom = ""; c.style.transform = ""; }
     var w = $("#wrapper"); if(w){ w.style.height = ""; }
     return;
   }
+  closeMobDrawer();
   if(state.layoutFrame) return;
   state.layoutFrame = requestAnimationFrame(function(){
     state.layoutFrame = 0;
@@ -1513,6 +2080,7 @@ function onResize(){
 
 function init(){
   renderOverlays();
+  renderMobileMenuGrid();
   renderFlowStages();
   initShowcaseSlider();
   if(window.innerWidth > 768){
