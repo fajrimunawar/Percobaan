@@ -46,12 +46,12 @@ body.menu-locked #container{overflow:hidden}
 .hero-dim{transition:opacity .35s ease}
 .slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
 
-.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10}
-.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer}
+.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10;gap:16px}
+.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer;flex-shrink:0}
 .logo-pill .icon{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(11,59,58,.15))}
 .logo-pill .text{width:125px;height:40px;object-fit:contain}
-.site-nav{display:flex;align-items:center;gap:32px;padding:10px 26px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
-.nav-link{font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.2px;cursor:pointer;display:inline-block;transition:color .2s,border-color .2s}
+.site-nav{display:flex;align-items:center;gap:18px;padding:10px 22px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
+.nav-link{font-size:13.5px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.15px;cursor:pointer;display:inline-block;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav-link:hover{color:var(--teal)}
 .nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
 
@@ -696,10 +696,11 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
             </a>
             <nav class="site-nav">
               <a class="nav-link" href="#" data-nav="Beranda">Beranda</a>
-              <a class="nav-link" href="#" data-nav="Katalog &amp; Jejak">Katalog &amp; Jejak</a>
-              <a class="nav-link" href="#" data-nav="Peta Lini">Peta Lini</a>
-              <a class="nav-link" href="#" data-nav="Jejak Visual">Jejak Visual</a>
               <a class="nav-link" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Ruang INFOTRINK">Ruang <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Pengembangan INFOTRINK">Pengembangan <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Jejak INFOTRINK">Jejak <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Media Digital">Media Digital</a>
             </nav>
           </header>
 
@@ -1138,10 +1139,11 @@ a.ov-status:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
               <h4>NAVIGASI</h4>
               <ul>
                 <li><a href="#" data-nav="Beranda">Beranda</a></li>
-                <li><a href="#" data-nav="Katalog &amp; Jejak">Katalog &amp; Jejak</a></li>
-                <li><a href="#" data-nav="Peta Lini">Peta Lini</a></li>
-                <li><a href="#" data-nav="Jejak Visual">Jejak Visual</a></li>
                 <li><a href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a></li>
+                <li><a href="#" data-nav="Ruang INFOTRINK">Ruang <span translate="no">INFOTRINK</span></a></li>
+                <li><a href="#" data-nav="Pengembangan INFOTRINK">Pengembangan <span translate="no">INFOTRINK</span></a></li>
+                <li><a href="#" data-nav="Jejak INFOTRINK">Jejak <span translate="no">INFOTRINK</span></a></li>
+                <li><a href="#" data-nav="Media Digital">Media Digital</a></li>
               </ul>
             </div>
             <div>
@@ -1213,33 +1215,38 @@ var FLOW_STAGES = [
 ];
 
 var SUB_MENUS = {
-  "Katalog & Jejak":{
-    description:"Pusat indeks entitas, catatan berjalan, arsip kajian, log pembaruan, rujukan sumber, dan rintisan awal.",
-    items:["Indeks Entitas & Proyek","Catatan Tahap Berjalan","Arsip Riset & Kajian","Log Perubahan & Pembaruan","Rujukan & Sumber Asli","Konsep & Rintisan Awal"]
-  },
-  "Peta Lini":{
-    description:"Pembagian jalur dan batasan peran lintas bidang tanpa melebur pengelolaan masing-masing pihak.",
-    items:["Ruang Digital & Kanal","Lini Pengelolaan","Ruang Karya","Lini Perluasan & Sinergi"]
-  },
-  "Jejak Visual":{
-    description:"Arsip bukti rupa, rekaman aktivitas, tampilan sistem, bagan, serta identitas visual.",
-    items:["Dokumentasi Kegiatan & Lapangan","Tangkapan Sistem & Antarmuka","Bagan, Denah & Infografis","Identitas & Aset Rupa"]
-  },
   "Tentang INFOTRINK":{
-    description:"Penjelasan konsep, batas peran, alur pencatatan, kejujuran status, dan hak kelola wadah INFOTRINK.",
-    items:["Apa Itu INFOTRINK","Batas Peran & Wadah","Alur 7 Tahap Pencatatan","Prinsip Kejujuran Status","Hak Kelola & Rujukan Resmi"]
+    description:"Mengenal identitas dasar, latar belakang, tujuan, filosofi, serta visi dan arah perjalanan INFOTRINK.",
+    items:["Mengenal INFOTRINK","Latar Belakang","Tujuan dan Maksud","Filosofi INFOTRINK","Visi dan Arah"]
+  },
+  "Ruang INFOTRINK":{
+    description:"Pusat informasi, wawasan, pemikiran, karya kreasi, serta materi pengetahuan dan pembelajaran.",
+    items:["Informasi dan Penjelasan","Wawasan dan Pemahaman","Ide dan Pemikiran","Karya dan Kreasi","Pengetahuan dan Pembelajaran"]
+  },
+  "Pengembangan INFOTRINK":{
+    description:"Inisiatif penguatan identitas, ekosistem digital, kreativitas, bidang garapan, dan rencana pengembangan.",
+    items:["Pengembangan Identitas","Pengembangan Digital","Pengembangan Kreativitas","Pengembangan Bidang","Rencana Pengembangan"]
+  },
+  "Jejak INFOTRINK":{
+    description:"Rekam jejak dari awal pembentukan, perjalanan, pencapaian perkembangan, hingga tonggak penting.",
+    items:["Awal Pembentukan","Perjalanan INFOTRINK","Pencapaian Perkembangan","Tonggak Perjalanan"]
+  },
+  "Media Digital":{
+    description:"Direktori kanal digital yang terhubung dalam ekosistem media sosial, pembangunan, dan karya.",
+    items:["Media Sosial","Media Pembangunan","Media Karya"]
   }
 };
-var NAV_X = { "Katalog & Jejak":910, "Peta Lini":1000, "Jejak Visual":1085, "Tentang INFOTRINK":1190 };
+var NAV_X = { "Tentang INFOTRINK":640, "Ruang INFOTRINK":775, "Pengembangan INFOTRINK":935, "Jejak INFOTRINK":1075, "Media Digital":1175 };
 /* Posisi papan daftar isi versi desktop (harus sama dengan .ov-box pada CSS) */
 var OV_LEFT = 60;
 var OV_TOP = 124;
 /* Ornamen ujung garis bervariasi per menu: [warna bead & aksen, warna cincin] */
 var OV_ACCENTS = {
-  "Katalog & Jejak":["#D9B45B","#0B6E6A"],
-  "Peta Lini":["#0B6E6A","#D9B45B"],
-  "Jejak Visual":["#0B3B3A","#D9B45B"],
-  "Tentang INFOTRINK":["#D9B45B","#0B3B3A"]
+  "Tentang INFOTRINK":["#D9B45B","#0B3B3A"],
+  "Ruang INFOTRINK":["#0B6E6A","#D9B45B"],
+  "Pengembangan INFOTRINK":["#0B3B3A","#D9B45B"],
+  "Jejak INFOTRINK":["#D9B45B","#0B6E6A"],
+  "Media Digital":["#0B6E6A","#0B3B3A"]
 };
 
 var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0 };
